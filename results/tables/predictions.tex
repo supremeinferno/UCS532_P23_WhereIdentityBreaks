@@ -1,0 +1,11 @@
+\begin{tabular}{p{1.6cm}p{3.9cm}p{3.1cm}p{7.6cm}}
+\toprule
+Data & Prediction (proposal, Oct) & Outcome & Evidence \\
+\midrule
+DanceTrack (val subset) & P1 ByteTrack beats SORT on MOTA and IDF1 & HELD & MOTA: b 85.0 vs a 82.7, a' 83.1; IDF1: b 40.3 vs a 33.9, a' 33.8 \\
+DanceTrack (val subset) & P2 advantage concentrated in partial occlusions & DID NOT HOLD & S(b)-S(a') partial +0.007 (351 events), full +0.067 (205 events) \\
+DanceTrack (val subset) & P3 advantage vanishes with oracle boxes & DID NOT HOLD & S(b)-S(a') YOLOv8 +0.029 (CI low +0.009); oracle +0.138 (95\% CI +0.104 to +0.171) \\
+DanceTrack (val subset) & P4 removing the 2nd association lowers survival & INCONCLUSIVE (95\% CI includes 0) & S(b)-S(c) +0.000 (95\% CI -0.015 to +0.016, 553 events) \\
+DanceTrack (val subset) & Pre-registered criterion (b vs a') & NOT MET & ByteTrack did not reduce switches against a' (339 vs 320) \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,14 @@
+# Tested with Python 3.12 (Google Colab) and 3.13. The tracker and metric code
+# (SORT, ByteTrack, OC-SORT, TrackEval) is cloned at pinned commits by p23/core.py.
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+opencv-python-headless>=4.9
+pyyaml>=6.0
+ultralytics>=8.3.0      # YOLOv8 (evaluation), RT-DETR (annotation help), YOLO11 (UVH-26 weights)
+lap>=0.5.12             # used by OC-SORT and SORT
+filterpy>=1.4.5         # Kalman filter used by SORT and OC-SORT
+huggingface_hub>=0.24   # DanceTrack and UVH-26 downloads
+gdown>=5.0              # our clip's video (Google Drive link)
+python-pptx>=1.0        # slides/make_slides.py

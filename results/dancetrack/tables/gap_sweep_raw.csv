@@ -1,0 +1,949 @@
+seq,gt_id,cls,k,arm,outcome
+dancetrack0004,3,1,0,"SORT, default (1 frame)",kept
+dancetrack0004,3,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0004,3,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,3,1,0,"SORT, 90 frames",kept
+dancetrack0004,3,1,0,"ByteTrack, 90 frames",kept
+dancetrack0004,3,1,0,"OC-SORT, 90 frames",kept
+dancetrack0004,3,1,2,"SORT, default (1 frame)",switched
+dancetrack0004,3,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0004,3,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,3,1,2,"SORT, 90 frames",kept
+dancetrack0004,3,1,2,"ByteTrack, 90 frames",kept
+dancetrack0004,3,1,2,"OC-SORT, 90 frames",kept
+dancetrack0004,3,1,5,"SORT, default (1 frame)",switched
+dancetrack0004,3,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0004,3,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,3,1,5,"SORT, 90 frames",kept
+dancetrack0004,3,1,5,"ByteTrack, 90 frames",kept
+dancetrack0004,3,1,5,"OC-SORT, 90 frames",kept
+dancetrack0004,3,1,10,"SORT, default (1 frame)",switched
+dancetrack0004,3,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0004,3,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,3,1,10,"SORT, 90 frames",kept
+dancetrack0004,3,1,10,"ByteTrack, 90 frames",kept
+dancetrack0004,3,1,10,"OC-SORT, 90 frames",kept
+dancetrack0004,3,1,20,"SORT, default (1 frame)",switched
+dancetrack0004,3,1,20,"ByteTrack, default (20 frames)",lost
+dancetrack0004,3,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,3,1,20,"SORT, 90 frames",kept
+dancetrack0004,3,1,20,"ByteTrack, 90 frames",lost
+dancetrack0004,3,1,20,"OC-SORT, 90 frames",kept
+dancetrack0004,3,1,30,"SORT, default (1 frame)",switched
+dancetrack0004,3,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0004,3,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0004,3,1,30,"SORT, 90 frames",switched
+dancetrack0004,3,1,30,"ByteTrack, 90 frames",switched
+dancetrack0004,3,1,30,"OC-SORT, 90 frames",kept
+dancetrack0004,3,1,60,"SORT, default (1 frame)",switched
+dancetrack0004,3,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0004,3,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0004,3,1,60,"SORT, 90 frames",switched
+dancetrack0004,3,1,60,"ByteTrack, 90 frames",switched
+dancetrack0004,3,1,60,"OC-SORT, 90 frames",switched
+dancetrack0004,1,1,0,"SORT, default (1 frame)",kept
+dancetrack0004,1,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0004,1,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,1,1,0,"SORT, 90 frames",kept
+dancetrack0004,1,1,0,"ByteTrack, 90 frames",kept
+dancetrack0004,1,1,0,"OC-SORT, 90 frames",kept
+dancetrack0004,1,1,2,"SORT, default (1 frame)",switched
+dancetrack0004,1,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0004,1,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,1,1,2,"SORT, 90 frames",kept
+dancetrack0004,1,1,2,"ByteTrack, 90 frames",kept
+dancetrack0004,1,1,2,"OC-SORT, 90 frames",kept
+dancetrack0004,1,1,5,"SORT, default (1 frame)",switched
+dancetrack0004,1,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0004,1,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,1,1,5,"SORT, 90 frames",kept
+dancetrack0004,1,1,5,"ByteTrack, 90 frames",kept
+dancetrack0004,1,1,5,"OC-SORT, 90 frames",kept
+dancetrack0004,1,1,10,"SORT, default (1 frame)",switched
+dancetrack0004,1,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0004,1,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,1,1,10,"SORT, 90 frames",kept
+dancetrack0004,1,1,10,"ByteTrack, 90 frames",kept
+dancetrack0004,1,1,10,"OC-SORT, 90 frames",kept
+dancetrack0004,1,1,20,"SORT, default (1 frame)",switched
+dancetrack0004,1,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0004,1,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,1,1,20,"SORT, 90 frames",switched
+dancetrack0004,1,1,20,"ByteTrack, 90 frames",kept
+dancetrack0004,1,1,20,"OC-SORT, 90 frames",kept
+dancetrack0004,1,1,60,"SORT, default (1 frame)",switched
+dancetrack0004,1,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0004,1,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0004,1,1,60,"SORT, 90 frames",switched
+dancetrack0004,1,1,60,"ByteTrack, 90 frames",kept
+dancetrack0004,1,1,60,"OC-SORT, 90 frames",switched
+dancetrack0004,0,1,0,"SORT, default (1 frame)",kept
+dancetrack0004,0,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0004,0,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,0,1,0,"SORT, 90 frames",kept
+dancetrack0004,0,1,0,"ByteTrack, 90 frames",kept
+dancetrack0004,0,1,0,"OC-SORT, 90 frames",kept
+dancetrack0004,0,1,2,"SORT, default (1 frame)",switched
+dancetrack0004,0,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0004,0,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,0,1,2,"SORT, 90 frames",kept
+dancetrack0004,0,1,2,"ByteTrack, 90 frames",kept
+dancetrack0004,0,1,2,"OC-SORT, 90 frames",kept
+dancetrack0004,0,1,5,"SORT, default (1 frame)",switched
+dancetrack0004,0,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0004,0,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,0,1,5,"SORT, 90 frames",kept
+dancetrack0004,0,1,5,"ByteTrack, 90 frames",kept
+dancetrack0004,0,1,5,"OC-SORT, 90 frames",kept
+dancetrack0004,0,1,10,"SORT, default (1 frame)",switched
+dancetrack0004,0,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0004,0,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,0,1,10,"SORT, 90 frames",switched
+dancetrack0004,0,1,10,"ByteTrack, 90 frames",kept
+dancetrack0004,0,1,10,"OC-SORT, 90 frames",kept
+dancetrack0004,0,1,20,"SORT, default (1 frame)",switched
+dancetrack0004,0,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0004,0,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0004,0,1,20,"SORT, 90 frames",switched
+dancetrack0004,0,1,20,"ByteTrack, 90 frames",kept
+dancetrack0004,0,1,20,"OC-SORT, 90 frames",kept
+dancetrack0004,0,1,30,"SORT, default (1 frame)",switched
+dancetrack0004,0,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0004,0,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0004,0,1,30,"SORT, 90 frames",switched
+dancetrack0004,0,1,30,"ByteTrack, 90 frames",kept
+dancetrack0004,0,1,30,"OC-SORT, 90 frames",kept
+dancetrack0004,0,1,60,"SORT, default (1 frame)",switched
+dancetrack0004,0,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0004,0,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0004,0,1,60,"SORT, 90 frames",switched
+dancetrack0004,0,1,60,"ByteTrack, 90 frames",switched
+dancetrack0004,0,1,60,"OC-SORT, 90 frames",switched
+dancetrack0005,2,1,0,"SORT, default (1 frame)",kept
+dancetrack0005,2,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0005,2,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,2,1,0,"SORT, 90 frames",kept
+dancetrack0005,2,1,0,"ByteTrack, 90 frames",kept
+dancetrack0005,2,1,0,"OC-SORT, 90 frames",kept
+dancetrack0005,2,1,2,"SORT, default (1 frame)",switched
+dancetrack0005,2,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0005,2,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,2,1,2,"SORT, 90 frames",kept
+dancetrack0005,2,1,2,"ByteTrack, 90 frames",kept
+dancetrack0005,2,1,2,"OC-SORT, 90 frames",kept
+dancetrack0005,2,1,5,"SORT, default (1 frame)",switched
+dancetrack0005,2,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0005,2,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,2,1,5,"SORT, 90 frames",kept
+dancetrack0005,2,1,5,"ByteTrack, 90 frames",kept
+dancetrack0005,2,1,5,"OC-SORT, 90 frames",kept
+dancetrack0005,2,1,10,"SORT, default (1 frame)",switched
+dancetrack0005,2,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0005,2,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,2,1,10,"SORT, 90 frames",kept
+dancetrack0005,2,1,10,"ByteTrack, 90 frames",kept
+dancetrack0005,2,1,10,"OC-SORT, 90 frames",kept
+dancetrack0005,2,1,20,"SORT, default (1 frame)",switched
+dancetrack0005,2,1,20,"ByteTrack, default (20 frames)",switched
+dancetrack0005,2,1,20,"OC-SORT, matched (20 frames)",switched
+dancetrack0005,2,1,20,"SORT, 90 frames",switched
+dancetrack0005,2,1,20,"ByteTrack, 90 frames",switched
+dancetrack0005,2,1,20,"OC-SORT, 90 frames",switched
+dancetrack0005,2,1,30,"SORT, default (1 frame)",switched
+dancetrack0005,2,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0005,2,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0005,2,1,30,"SORT, 90 frames",switched
+dancetrack0005,2,1,30,"ByteTrack, 90 frames",switched
+dancetrack0005,2,1,30,"OC-SORT, 90 frames",switched
+dancetrack0005,3,1,0,"SORT, default (1 frame)",kept
+dancetrack0005,3,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0005,3,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,3,1,0,"SORT, 90 frames",kept
+dancetrack0005,3,1,0,"ByteTrack, 90 frames",kept
+dancetrack0005,3,1,0,"OC-SORT, 90 frames",kept
+dancetrack0005,3,1,2,"SORT, default (1 frame)",switched
+dancetrack0005,3,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0005,3,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,3,1,2,"SORT, 90 frames",kept
+dancetrack0005,3,1,2,"ByteTrack, 90 frames",kept
+dancetrack0005,3,1,2,"OC-SORT, 90 frames",kept
+dancetrack0005,3,1,5,"SORT, default (1 frame)",switched
+dancetrack0005,3,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0005,3,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,3,1,5,"SORT, 90 frames",kept
+dancetrack0005,3,1,5,"ByteTrack, 90 frames",kept
+dancetrack0005,3,1,5,"OC-SORT, 90 frames",kept
+dancetrack0005,3,1,10,"SORT, default (1 frame)",switched
+dancetrack0005,3,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0005,3,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,3,1,10,"SORT, 90 frames",kept
+dancetrack0005,3,1,10,"ByteTrack, 90 frames",kept
+dancetrack0005,3,1,10,"OC-SORT, 90 frames",kept
+dancetrack0005,3,1,20,"SORT, default (1 frame)",switched
+dancetrack0005,3,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0005,3,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,3,1,20,"SORT, 90 frames",kept
+dancetrack0005,3,1,20,"ByteTrack, 90 frames",kept
+dancetrack0005,3,1,20,"OC-SORT, 90 frames",kept
+dancetrack0005,3,1,30,"SORT, default (1 frame)",switched
+dancetrack0005,3,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0005,3,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0005,3,1,30,"SORT, 90 frames",switched
+dancetrack0005,3,1,30,"ByteTrack, 90 frames",kept
+dancetrack0005,3,1,30,"OC-SORT, 90 frames",kept
+dancetrack0005,3,1,60,"SORT, default (1 frame)",switched
+dancetrack0005,3,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0005,3,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0005,3,1,60,"SORT, 90 frames",switched
+dancetrack0005,3,1,60,"ByteTrack, 90 frames",kept
+dancetrack0005,3,1,60,"OC-SORT, 90 frames",kept
+dancetrack0005,1,1,0,"SORT, default (1 frame)",kept
+dancetrack0005,1,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0005,1,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,1,1,0,"SORT, 90 frames",kept
+dancetrack0005,1,1,0,"ByteTrack, 90 frames",kept
+dancetrack0005,1,1,0,"OC-SORT, 90 frames",kept
+dancetrack0005,1,1,2,"SORT, default (1 frame)",switched
+dancetrack0005,1,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0005,1,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,1,1,2,"SORT, 90 frames",kept
+dancetrack0005,1,1,2,"ByteTrack, 90 frames",kept
+dancetrack0005,1,1,2,"OC-SORT, 90 frames",kept
+dancetrack0005,1,1,5,"SORT, default (1 frame)",switched
+dancetrack0005,1,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0005,1,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,1,1,5,"SORT, 90 frames",kept
+dancetrack0005,1,1,5,"ByteTrack, 90 frames",kept
+dancetrack0005,1,1,5,"OC-SORT, 90 frames",kept
+dancetrack0005,1,1,10,"SORT, default (1 frame)",switched
+dancetrack0005,1,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0005,1,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,1,1,10,"SORT, 90 frames",kept
+dancetrack0005,1,1,10,"ByteTrack, 90 frames",kept
+dancetrack0005,1,1,10,"OC-SORT, 90 frames",kept
+dancetrack0005,1,1,20,"SORT, default (1 frame)",switched
+dancetrack0005,1,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0005,1,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,1,1,20,"SORT, 90 frames",kept
+dancetrack0005,1,1,20,"ByteTrack, 90 frames",kept
+dancetrack0005,1,1,20,"OC-SORT, 90 frames",kept
+dancetrack0005,1,1,30,"SORT, default (1 frame)",switched
+dancetrack0005,1,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0005,1,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0005,1,1,30,"SORT, 90 frames",kept
+dancetrack0005,1,1,30,"ByteTrack, 90 frames",kept
+dancetrack0005,1,1,30,"OC-SORT, 90 frames",kept
+dancetrack0005,1,1,60,"SORT, default (1 frame)",switched
+dancetrack0005,1,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0005,1,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0005,1,1,60,"SORT, 90 frames",kept
+dancetrack0005,1,1,60,"ByteTrack, 90 frames",kept
+dancetrack0005,1,1,60,"OC-SORT, 90 frames",kept
+dancetrack0005,0,1,0,"SORT, default (1 frame)",kept
+dancetrack0005,0,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0005,0,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,0,1,0,"SORT, 90 frames",kept
+dancetrack0005,0,1,0,"ByteTrack, 90 frames",kept
+dancetrack0005,0,1,0,"OC-SORT, 90 frames",kept
+dancetrack0005,0,1,2,"SORT, default (1 frame)",switched
+dancetrack0005,0,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0005,0,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,0,1,2,"SORT, 90 frames",kept
+dancetrack0005,0,1,2,"ByteTrack, 90 frames",kept
+dancetrack0005,0,1,2,"OC-SORT, 90 frames",kept
+dancetrack0005,0,1,5,"SORT, default (1 frame)",switched
+dancetrack0005,0,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0005,0,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,0,1,5,"SORT, 90 frames",kept
+dancetrack0005,0,1,5,"ByteTrack, 90 frames",kept
+dancetrack0005,0,1,5,"OC-SORT, 90 frames",kept
+dancetrack0005,0,1,10,"SORT, default (1 frame)",switched
+dancetrack0005,0,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0005,0,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,0,1,10,"SORT, 90 frames",switched
+dancetrack0005,0,1,10,"ByteTrack, 90 frames",kept
+dancetrack0005,0,1,10,"OC-SORT, 90 frames",kept
+dancetrack0005,0,1,20,"SORT, default (1 frame)",switched
+dancetrack0005,0,1,20,"ByteTrack, default (20 frames)",switched
+dancetrack0005,0,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0005,0,1,20,"SORT, 90 frames",switched
+dancetrack0005,0,1,20,"ByteTrack, 90 frames",switched
+dancetrack0005,0,1,20,"OC-SORT, 90 frames",kept
+dancetrack0007,6,1,0,"SORT, default (1 frame)",kept
+dancetrack0007,6,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0007,6,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,6,1,0,"SORT, 90 frames",kept
+dancetrack0007,6,1,0,"ByteTrack, 90 frames",kept
+dancetrack0007,6,1,0,"OC-SORT, 90 frames",kept
+dancetrack0007,6,1,2,"SORT, default (1 frame)",switched
+dancetrack0007,6,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0007,6,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,6,1,2,"SORT, 90 frames",kept
+dancetrack0007,6,1,2,"ByteTrack, 90 frames",kept
+dancetrack0007,6,1,2,"OC-SORT, 90 frames",kept
+dancetrack0007,6,1,5,"SORT, default (1 frame)",switched
+dancetrack0007,6,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0007,6,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,6,1,5,"SORT, 90 frames",kept
+dancetrack0007,6,1,5,"ByteTrack, 90 frames",kept
+dancetrack0007,6,1,5,"OC-SORT, 90 frames",kept
+dancetrack0007,6,1,10,"SORT, default (1 frame)",switched
+dancetrack0007,6,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0007,6,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,6,1,10,"SORT, 90 frames",kept
+dancetrack0007,6,1,10,"ByteTrack, 90 frames",kept
+dancetrack0007,6,1,10,"OC-SORT, 90 frames",kept
+dancetrack0007,6,1,20,"SORT, default (1 frame)",switched
+dancetrack0007,6,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0007,6,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,6,1,20,"SORT, 90 frames",kept
+dancetrack0007,6,1,20,"ByteTrack, 90 frames",kept
+dancetrack0007,6,1,20,"OC-SORT, 90 frames",kept
+dancetrack0007,6,1,30,"SORT, default (1 frame)",switched
+dancetrack0007,6,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0007,6,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,6,1,30,"SORT, 90 frames",kept
+dancetrack0007,6,1,30,"ByteTrack, 90 frames",kept
+dancetrack0007,6,1,30,"OC-SORT, 90 frames",kept
+dancetrack0007,6,1,60,"SORT, default (1 frame)",switched
+dancetrack0007,6,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0007,6,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,6,1,60,"SORT, 90 frames",kept
+dancetrack0007,6,1,60,"ByteTrack, 90 frames",kept
+dancetrack0007,6,1,60,"OC-SORT, 90 frames",kept
+dancetrack0007,2,1,0,"SORT, default (1 frame)",kept
+dancetrack0007,2,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0007,2,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,2,1,0,"SORT, 90 frames",kept
+dancetrack0007,2,1,0,"ByteTrack, 90 frames",kept
+dancetrack0007,2,1,0,"OC-SORT, 90 frames",kept
+dancetrack0007,2,1,2,"SORT, default (1 frame)",switched
+dancetrack0007,2,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0007,2,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,2,1,2,"SORT, 90 frames",kept
+dancetrack0007,2,1,2,"ByteTrack, 90 frames",kept
+dancetrack0007,2,1,2,"OC-SORT, 90 frames",kept
+dancetrack0007,1,1,0,"SORT, default (1 frame)",kept
+dancetrack0007,1,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0007,1,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,1,1,0,"SORT, 90 frames",kept
+dancetrack0007,1,1,0,"ByteTrack, 90 frames",kept
+dancetrack0007,1,1,0,"OC-SORT, 90 frames",kept
+dancetrack0007,1,1,2,"SORT, default (1 frame)",switched
+dancetrack0007,1,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0007,1,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,1,1,2,"SORT, 90 frames",kept
+dancetrack0007,1,1,2,"ByteTrack, 90 frames",kept
+dancetrack0007,1,1,2,"OC-SORT, 90 frames",kept
+dancetrack0007,7,1,0,"SORT, default (1 frame)",kept
+dancetrack0007,7,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0007,7,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,7,1,0,"SORT, 90 frames",kept
+dancetrack0007,7,1,0,"ByteTrack, 90 frames",kept
+dancetrack0007,7,1,0,"OC-SORT, 90 frames",kept
+dancetrack0007,7,1,2,"SORT, default (1 frame)",switched
+dancetrack0007,7,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0007,7,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,7,1,2,"SORT, 90 frames",kept
+dancetrack0007,7,1,2,"ByteTrack, 90 frames",kept
+dancetrack0007,7,1,2,"OC-SORT, 90 frames",kept
+dancetrack0007,7,1,5,"SORT, default (1 frame)",switched
+dancetrack0007,7,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0007,7,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,7,1,5,"SORT, 90 frames",kept
+dancetrack0007,7,1,5,"ByteTrack, 90 frames",kept
+dancetrack0007,7,1,5,"OC-SORT, 90 frames",kept
+dancetrack0007,7,1,10,"SORT, default (1 frame)",switched
+dancetrack0007,7,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0007,7,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,7,1,10,"SORT, 90 frames",kept
+dancetrack0007,7,1,10,"ByteTrack, 90 frames",kept
+dancetrack0007,7,1,10,"OC-SORT, 90 frames",kept
+dancetrack0007,7,1,20,"SORT, default (1 frame)",switched
+dancetrack0007,7,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0007,7,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,7,1,20,"SORT, 90 frames",kept
+dancetrack0007,7,1,20,"ByteTrack, 90 frames",kept
+dancetrack0007,7,1,20,"OC-SORT, 90 frames",kept
+dancetrack0007,7,1,30,"SORT, default (1 frame)",switched
+dancetrack0007,7,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0007,7,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,7,1,30,"SORT, 90 frames",kept
+dancetrack0007,7,1,30,"ByteTrack, 90 frames",kept
+dancetrack0007,7,1,30,"OC-SORT, 90 frames",kept
+dancetrack0007,7,1,60,"SORT, default (1 frame)",switched
+dancetrack0007,7,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0007,7,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,7,1,60,"SORT, 90 frames",kept
+dancetrack0007,7,1,60,"ByteTrack, 90 frames",kept
+dancetrack0007,7,1,60,"OC-SORT, 90 frames",kept
+dancetrack0007,3,1,0,"SORT, default (1 frame)",kept
+dancetrack0007,3,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0007,3,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,3,1,0,"SORT, 90 frames",kept
+dancetrack0007,3,1,0,"ByteTrack, 90 frames",kept
+dancetrack0007,3,1,0,"OC-SORT, 90 frames",kept
+dancetrack0007,3,1,2,"SORT, default (1 frame)",switched
+dancetrack0007,3,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0007,3,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,3,1,2,"SORT, 90 frames",kept
+dancetrack0007,3,1,2,"ByteTrack, 90 frames",kept
+dancetrack0007,3,1,2,"OC-SORT, 90 frames",kept
+dancetrack0007,3,1,5,"SORT, default (1 frame)",switched
+dancetrack0007,3,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0007,3,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,3,1,5,"SORT, 90 frames",kept
+dancetrack0007,3,1,5,"ByteTrack, 90 frames",kept
+dancetrack0007,3,1,5,"OC-SORT, 90 frames",kept
+dancetrack0007,3,1,10,"SORT, default (1 frame)",switched
+dancetrack0007,3,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0007,3,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,3,1,10,"SORT, 90 frames",kept
+dancetrack0007,3,1,10,"ByteTrack, 90 frames",kept
+dancetrack0007,3,1,10,"OC-SORT, 90 frames",kept
+dancetrack0007,3,1,20,"SORT, default (1 frame)",switched
+dancetrack0007,3,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0007,3,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,3,1,20,"SORT, 90 frames",kept
+dancetrack0007,3,1,20,"ByteTrack, 90 frames",kept
+dancetrack0007,3,1,20,"OC-SORT, 90 frames",kept
+dancetrack0007,3,1,30,"SORT, default (1 frame)",switched
+dancetrack0007,3,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0007,3,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,3,1,30,"SORT, 90 frames",kept
+dancetrack0007,3,1,30,"ByteTrack, 90 frames",kept
+dancetrack0007,3,1,30,"OC-SORT, 90 frames",kept
+dancetrack0007,0,1,0,"SORT, default (1 frame)",kept
+dancetrack0007,0,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0007,0,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,0,1,0,"SORT, 90 frames",kept
+dancetrack0007,0,1,0,"ByteTrack, 90 frames",kept
+dancetrack0007,0,1,0,"OC-SORT, 90 frames",kept
+dancetrack0007,0,1,2,"SORT, default (1 frame)",switched
+dancetrack0007,0,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0007,0,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,0,1,2,"SORT, 90 frames",kept
+dancetrack0007,0,1,2,"ByteTrack, 90 frames",kept
+dancetrack0007,0,1,2,"OC-SORT, 90 frames",kept
+dancetrack0007,0,1,5,"SORT, default (1 frame)",switched
+dancetrack0007,0,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0007,0,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,0,1,5,"SORT, 90 frames",kept
+dancetrack0007,0,1,5,"ByteTrack, 90 frames",kept
+dancetrack0007,0,1,5,"OC-SORT, 90 frames",kept
+dancetrack0007,0,1,10,"SORT, default (1 frame)",switched
+dancetrack0007,0,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0007,0,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,0,1,10,"SORT, 90 frames",kept
+dancetrack0007,0,1,10,"ByteTrack, 90 frames",kept
+dancetrack0007,0,1,10,"OC-SORT, 90 frames",kept
+dancetrack0007,0,1,20,"SORT, default (1 frame)",switched
+dancetrack0007,0,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0007,0,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,0,1,20,"SORT, 90 frames",kept
+dancetrack0007,0,1,20,"ByteTrack, 90 frames",kept
+dancetrack0007,0,1,20,"OC-SORT, 90 frames",kept
+dancetrack0007,0,1,30,"SORT, default (1 frame)",switched
+dancetrack0007,0,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0007,0,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,0,1,30,"SORT, 90 frames",kept
+dancetrack0007,0,1,30,"ByteTrack, 90 frames",kept
+dancetrack0007,0,1,30,"OC-SORT, 90 frames",kept
+dancetrack0007,0,1,60,"SORT, default (1 frame)",switched
+dancetrack0007,0,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0007,0,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,0,1,60,"SORT, 90 frames",kept
+dancetrack0007,0,1,60,"ByteTrack, 90 frames",kept
+dancetrack0007,0,1,60,"OC-SORT, 90 frames",kept
+dancetrack0007,5,1,0,"SORT, default (1 frame)",kept
+dancetrack0007,5,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0007,5,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,5,1,0,"SORT, 90 frames",kept
+dancetrack0007,5,1,0,"ByteTrack, 90 frames",kept
+dancetrack0007,5,1,0,"OC-SORT, 90 frames",kept
+dancetrack0007,5,1,2,"SORT, default (1 frame)",switched
+dancetrack0007,5,1,2,"ByteTrack, default (20 frames)",switched
+dancetrack0007,5,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,5,1,2,"SORT, 90 frames",kept
+dancetrack0007,5,1,2,"ByteTrack, 90 frames",switched
+dancetrack0007,5,1,2,"OC-SORT, 90 frames",kept
+dancetrack0007,5,1,5,"SORT, default (1 frame)",switched
+dancetrack0007,5,1,5,"ByteTrack, default (20 frames)",switched
+dancetrack0007,5,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,5,1,5,"SORT, 90 frames",kept
+dancetrack0007,5,1,5,"ByteTrack, 90 frames",switched
+dancetrack0007,5,1,5,"OC-SORT, 90 frames",kept
+dancetrack0007,5,1,10,"SORT, default (1 frame)",switched
+dancetrack0007,5,1,10,"ByteTrack, default (20 frames)",switched
+dancetrack0007,5,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,5,1,10,"SORT, 90 frames",switched
+dancetrack0007,5,1,10,"ByteTrack, 90 frames",switched
+dancetrack0007,5,1,10,"OC-SORT, 90 frames",switched
+dancetrack0007,5,1,20,"SORT, default (1 frame)",switched
+dancetrack0007,5,1,20,"ByteTrack, default (20 frames)",switched
+dancetrack0007,5,1,20,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,5,1,20,"SORT, 90 frames",switched
+dancetrack0007,5,1,20,"ByteTrack, 90 frames",switched
+dancetrack0007,5,1,20,"OC-SORT, 90 frames",switched
+dancetrack0007,4,1,0,"SORT, default (1 frame)",kept
+dancetrack0007,4,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0007,4,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,4,1,0,"SORT, 90 frames",kept
+dancetrack0007,4,1,0,"ByteTrack, 90 frames",kept
+dancetrack0007,4,1,0,"OC-SORT, 90 frames",kept
+dancetrack0007,4,1,2,"SORT, default (1 frame)",switched
+dancetrack0007,4,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0007,4,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,4,1,2,"SORT, 90 frames",kept
+dancetrack0007,4,1,2,"ByteTrack, 90 frames",kept
+dancetrack0007,4,1,2,"OC-SORT, 90 frames",kept
+dancetrack0007,4,1,5,"SORT, default (1 frame)",switched
+dancetrack0007,4,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0007,4,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,4,1,5,"SORT, 90 frames",kept
+dancetrack0007,4,1,5,"ByteTrack, 90 frames",kept
+dancetrack0007,4,1,5,"OC-SORT, 90 frames",kept
+dancetrack0007,4,1,10,"SORT, default (1 frame)",switched
+dancetrack0007,4,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0007,4,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,4,1,10,"SORT, 90 frames",kept
+dancetrack0007,4,1,10,"ByteTrack, 90 frames",kept
+dancetrack0007,4,1,10,"OC-SORT, 90 frames",kept
+dancetrack0007,4,1,20,"SORT, default (1 frame)",switched
+dancetrack0007,4,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0007,4,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0007,4,1,20,"SORT, 90 frames",kept
+dancetrack0007,4,1,20,"ByteTrack, 90 frames",kept
+dancetrack0007,4,1,20,"OC-SORT, 90 frames",switched
+dancetrack0007,4,1,30,"SORT, default (1 frame)",switched
+dancetrack0007,4,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0007,4,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,4,1,30,"SORT, 90 frames",kept
+dancetrack0007,4,1,30,"ByteTrack, 90 frames",kept
+dancetrack0007,4,1,30,"OC-SORT, 90 frames",kept
+dancetrack0007,4,1,60,"SORT, default (1 frame)",switched
+dancetrack0007,4,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0007,4,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0007,4,1,60,"SORT, 90 frames",switched
+dancetrack0007,4,1,60,"ByteTrack, 90 frames",switched
+dancetrack0007,4,1,60,"OC-SORT, 90 frames",switched
+dancetrack0010,3,1,0,"SORT, default (1 frame)",kept
+dancetrack0010,3,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0010,3,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,3,1,0,"SORT, 90 frames",kept
+dancetrack0010,3,1,0,"ByteTrack, 90 frames",kept
+dancetrack0010,3,1,0,"OC-SORT, 90 frames",kept
+dancetrack0010,3,1,2,"SORT, default (1 frame)",switched
+dancetrack0010,3,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0010,3,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,3,1,2,"SORT, 90 frames",kept
+dancetrack0010,3,1,2,"ByteTrack, 90 frames",kept
+dancetrack0010,3,1,2,"OC-SORT, 90 frames",kept
+dancetrack0010,3,1,5,"SORT, default (1 frame)",switched
+dancetrack0010,3,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0010,3,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,3,1,5,"SORT, 90 frames",kept
+dancetrack0010,3,1,5,"ByteTrack, 90 frames",kept
+dancetrack0010,3,1,5,"OC-SORT, 90 frames",kept
+dancetrack0010,3,1,10,"SORT, default (1 frame)",switched
+dancetrack0010,3,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0010,3,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,3,1,10,"SORT, 90 frames",kept
+dancetrack0010,3,1,10,"ByteTrack, 90 frames",kept
+dancetrack0010,3,1,10,"OC-SORT, 90 frames",kept
+dancetrack0010,3,1,60,"SORT, default (1 frame)",switched
+dancetrack0010,3,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0010,3,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,3,1,60,"SORT, 90 frames",kept
+dancetrack0010,3,1,60,"ByteTrack, 90 frames",kept
+dancetrack0010,3,1,60,"OC-SORT, 90 frames",kept
+dancetrack0010,0,1,0,"SORT, default (1 frame)",kept
+dancetrack0010,0,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0010,0,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,0,1,0,"SORT, 90 frames",kept
+dancetrack0010,0,1,0,"ByteTrack, 90 frames",kept
+dancetrack0010,0,1,0,"OC-SORT, 90 frames",kept
+dancetrack0010,0,1,2,"SORT, default (1 frame)",switched
+dancetrack0010,0,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0010,0,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,0,1,2,"SORT, 90 frames",kept
+dancetrack0010,0,1,2,"ByteTrack, 90 frames",kept
+dancetrack0010,0,1,2,"OC-SORT, 90 frames",kept
+dancetrack0010,0,1,5,"SORT, default (1 frame)",switched
+dancetrack0010,0,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0010,0,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,0,1,5,"SORT, 90 frames",kept
+dancetrack0010,0,1,5,"ByteTrack, 90 frames",kept
+dancetrack0010,0,1,5,"OC-SORT, 90 frames",kept
+dancetrack0010,0,1,10,"SORT, default (1 frame)",switched
+dancetrack0010,0,1,10,"ByteTrack, default (20 frames)",switched
+dancetrack0010,0,1,10,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,0,1,10,"SORT, 90 frames",switched
+dancetrack0010,0,1,10,"ByteTrack, 90 frames",switched
+dancetrack0010,0,1,10,"OC-SORT, 90 frames",switched
+dancetrack0010,0,1,20,"SORT, default (1 frame)",switched
+dancetrack0010,0,1,20,"ByteTrack, default (20 frames)",switched
+dancetrack0010,0,1,20,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,0,1,20,"SORT, 90 frames",switched
+dancetrack0010,0,1,20,"ByteTrack, 90 frames",switched
+dancetrack0010,0,1,20,"OC-SORT, 90 frames",switched
+dancetrack0010,0,1,30,"SORT, default (1 frame)",switched
+dancetrack0010,0,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0010,0,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,0,1,30,"SORT, 90 frames",switched
+dancetrack0010,0,1,30,"ByteTrack, 90 frames",switched
+dancetrack0010,0,1,30,"OC-SORT, 90 frames",switched
+dancetrack0010,0,1,60,"SORT, default (1 frame)",switched
+dancetrack0010,0,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0010,0,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,0,1,60,"SORT, 90 frames",switched
+dancetrack0010,0,1,60,"ByteTrack, 90 frames",switched
+dancetrack0010,0,1,60,"OC-SORT, 90 frames",switched
+dancetrack0010,2,1,0,"SORT, default (1 frame)",kept
+dancetrack0010,2,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0010,2,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,2,1,0,"SORT, 90 frames",kept
+dancetrack0010,2,1,0,"ByteTrack, 90 frames",kept
+dancetrack0010,2,1,0,"OC-SORT, 90 frames",kept
+dancetrack0010,2,1,2,"SORT, default (1 frame)",switched
+dancetrack0010,2,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0010,2,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,2,1,2,"SORT, 90 frames",kept
+dancetrack0010,2,1,2,"ByteTrack, 90 frames",kept
+dancetrack0010,2,1,2,"OC-SORT, 90 frames",kept
+dancetrack0010,2,1,5,"SORT, default (1 frame)",switched
+dancetrack0010,2,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0010,2,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,2,1,5,"SORT, 90 frames",kept
+dancetrack0010,2,1,5,"ByteTrack, 90 frames",kept
+dancetrack0010,2,1,5,"OC-SORT, 90 frames",kept
+dancetrack0010,2,1,10,"SORT, default (1 frame)",switched
+dancetrack0010,2,1,10,"ByteTrack, default (20 frames)",switched
+dancetrack0010,2,1,10,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,2,1,10,"SORT, 90 frames",switched
+dancetrack0010,2,1,10,"ByteTrack, 90 frames",switched
+dancetrack0010,2,1,10,"OC-SORT, 90 frames",switched
+dancetrack0010,2,1,20,"SORT, default (1 frame)",switched
+dancetrack0010,2,1,20,"ByteTrack, default (20 frames)",switched
+dancetrack0010,2,1,20,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,2,1,20,"SORT, 90 frames",switched
+dancetrack0010,2,1,20,"ByteTrack, 90 frames",switched
+dancetrack0010,2,1,20,"OC-SORT, 90 frames",switched
+dancetrack0010,2,1,30,"SORT, default (1 frame)",switched
+dancetrack0010,2,1,30,"ByteTrack, default (20 frames)",kept
+dancetrack0010,2,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,2,1,30,"SORT, 90 frames",switched
+dancetrack0010,2,1,30,"ByteTrack, 90 frames",kept
+dancetrack0010,2,1,30,"OC-SORT, 90 frames",switched
+dancetrack0010,2,1,60,"SORT, default (1 frame)",switched
+dancetrack0010,2,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0010,2,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,2,1,60,"SORT, 90 frames",switched
+dancetrack0010,2,1,60,"ByteTrack, 90 frames",switched
+dancetrack0010,2,1,60,"OC-SORT, 90 frames",switched
+dancetrack0010,4,1,0,"SORT, default (1 frame)",kept
+dancetrack0010,4,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0010,4,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,4,1,0,"SORT, 90 frames",kept
+dancetrack0010,4,1,0,"ByteTrack, 90 frames",kept
+dancetrack0010,4,1,0,"OC-SORT, 90 frames",kept
+dancetrack0010,4,1,2,"SORT, default (1 frame)",switched
+dancetrack0010,4,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0010,4,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,4,1,2,"SORT, 90 frames",kept
+dancetrack0010,4,1,2,"ByteTrack, 90 frames",kept
+dancetrack0010,4,1,2,"OC-SORT, 90 frames",kept
+dancetrack0010,4,1,5,"SORT, default (1 frame)",switched
+dancetrack0010,4,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0010,4,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,4,1,5,"SORT, 90 frames",kept
+dancetrack0010,4,1,5,"ByteTrack, 90 frames",kept
+dancetrack0010,4,1,5,"OC-SORT, 90 frames",kept
+dancetrack0010,5,1,0,"SORT, default (1 frame)",kept
+dancetrack0010,5,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0010,5,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,5,1,0,"SORT, 90 frames",kept
+dancetrack0010,5,1,0,"ByteTrack, 90 frames",kept
+dancetrack0010,5,1,0,"OC-SORT, 90 frames",kept
+dancetrack0010,5,1,2,"SORT, default (1 frame)",switched
+dancetrack0010,5,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0010,5,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,5,1,2,"SORT, 90 frames",kept
+dancetrack0010,5,1,2,"ByteTrack, 90 frames",kept
+dancetrack0010,5,1,2,"OC-SORT, 90 frames",kept
+dancetrack0010,5,1,5,"SORT, default (1 frame)",switched
+dancetrack0010,5,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0010,5,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0010,5,1,5,"SORT, 90 frames",kept
+dancetrack0010,5,1,5,"ByteTrack, 90 frames",kept
+dancetrack0010,5,1,5,"OC-SORT, 90 frames",kept
+dancetrack0010,5,1,10,"SORT, default (1 frame)",switched
+dancetrack0010,5,1,10,"ByteTrack, default (20 frames)",switched
+dancetrack0010,5,1,10,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,5,1,10,"SORT, 90 frames",switched
+dancetrack0010,5,1,10,"ByteTrack, 90 frames",switched
+dancetrack0010,5,1,10,"OC-SORT, 90 frames",switched
+dancetrack0010,5,1,20,"SORT, default (1 frame)",switched
+dancetrack0010,5,1,20,"ByteTrack, default (20 frames)",switched
+dancetrack0010,5,1,20,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,5,1,20,"SORT, 90 frames",switched
+dancetrack0010,5,1,20,"ByteTrack, 90 frames",switched
+dancetrack0010,5,1,20,"OC-SORT, 90 frames",switched
+dancetrack0010,5,1,30,"SORT, default (1 frame)",switched
+dancetrack0010,5,1,30,"ByteTrack, default (20 frames)",kept
+dancetrack0010,5,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,5,1,30,"SORT, 90 frames",switched
+dancetrack0010,5,1,30,"ByteTrack, 90 frames",kept
+dancetrack0010,5,1,30,"OC-SORT, 90 frames",switched
+dancetrack0010,5,1,60,"SORT, default (1 frame)",switched
+dancetrack0010,5,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0010,5,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0010,5,1,60,"SORT, 90 frames",switched
+dancetrack0010,5,1,60,"ByteTrack, 90 frames",switched
+dancetrack0010,5,1,60,"OC-SORT, 90 frames",switched
+dancetrack0014,10,1,0,"SORT, default (1 frame)",kept
+dancetrack0014,10,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0014,10,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,10,1,0,"SORT, 90 frames",kept
+dancetrack0014,10,1,0,"ByteTrack, 90 frames",kept
+dancetrack0014,10,1,0,"OC-SORT, 90 frames",kept
+dancetrack0014,10,1,2,"SORT, default (1 frame)",switched
+dancetrack0014,10,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0014,10,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,10,1,2,"SORT, 90 frames",kept
+dancetrack0014,10,1,2,"ByteTrack, 90 frames",kept
+dancetrack0014,10,1,2,"OC-SORT, 90 frames",kept
+dancetrack0014,10,1,5,"SORT, default (1 frame)",switched
+dancetrack0014,10,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0014,10,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,10,1,5,"SORT, 90 frames",kept
+dancetrack0014,10,1,5,"ByteTrack, 90 frames",kept
+dancetrack0014,10,1,5,"OC-SORT, 90 frames",kept
+dancetrack0014,10,1,10,"SORT, default (1 frame)",switched
+dancetrack0014,10,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0014,10,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,10,1,10,"SORT, 90 frames",kept
+dancetrack0014,10,1,10,"ByteTrack, 90 frames",kept
+dancetrack0014,10,1,10,"OC-SORT, 90 frames",kept
+dancetrack0014,10,1,20,"SORT, default (1 frame)",switched
+dancetrack0014,10,1,20,"ByteTrack, default (20 frames)",switched
+dancetrack0014,10,1,20,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,10,1,20,"SORT, 90 frames",switched
+dancetrack0014,10,1,20,"ByteTrack, 90 frames",switched
+dancetrack0014,10,1,20,"OC-SORT, 90 frames",switched
+dancetrack0014,10,1,30,"SORT, default (1 frame)",switched
+dancetrack0014,10,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0014,10,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,10,1,30,"SORT, 90 frames",switched
+dancetrack0014,10,1,30,"ByteTrack, 90 frames",switched
+dancetrack0014,10,1,30,"OC-SORT, 90 frames",switched
+dancetrack0014,10,1,60,"SORT, default (1 frame)",switched
+dancetrack0014,10,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0014,10,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,10,1,60,"SORT, 90 frames",switched
+dancetrack0014,10,1,60,"ByteTrack, 90 frames",switched
+dancetrack0014,10,1,60,"OC-SORT, 90 frames",switched
+dancetrack0014,5,1,0,"SORT, default (1 frame)",kept
+dancetrack0014,5,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0014,5,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,5,1,0,"SORT, 90 frames",kept
+dancetrack0014,5,1,0,"ByteTrack, 90 frames",kept
+dancetrack0014,5,1,0,"OC-SORT, 90 frames",kept
+dancetrack0014,5,1,2,"SORT, default (1 frame)",switched
+dancetrack0014,5,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0014,5,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,5,1,2,"SORT, 90 frames",kept
+dancetrack0014,5,1,2,"ByteTrack, 90 frames",kept
+dancetrack0014,5,1,2,"OC-SORT, 90 frames",kept
+dancetrack0014,5,1,5,"SORT, default (1 frame)",switched
+dancetrack0014,5,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0014,5,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,5,1,5,"SORT, 90 frames",kept
+dancetrack0014,5,1,5,"ByteTrack, 90 frames",kept
+dancetrack0014,5,1,5,"OC-SORT, 90 frames",kept
+dancetrack0014,5,1,10,"SORT, default (1 frame)",switched
+dancetrack0014,5,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0014,5,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,5,1,10,"SORT, 90 frames",kept
+dancetrack0014,5,1,10,"ByteTrack, 90 frames",kept
+dancetrack0014,5,1,10,"OC-SORT, 90 frames",kept
+dancetrack0014,5,1,20,"SORT, default (1 frame)",switched
+dancetrack0014,5,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0014,5,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,5,1,20,"SORT, 90 frames",kept
+dancetrack0014,5,1,20,"ByteTrack, 90 frames",kept
+dancetrack0014,5,1,20,"OC-SORT, 90 frames",kept
+dancetrack0014,5,1,30,"SORT, default (1 frame)",switched
+dancetrack0014,5,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0014,5,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,5,1,30,"SORT, 90 frames",switched
+dancetrack0014,5,1,30,"ByteTrack, 90 frames",switched
+dancetrack0014,5,1,30,"OC-SORT, 90 frames",switched
+dancetrack0014,2,1,0,"SORT, default (1 frame)",kept
+dancetrack0014,2,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0014,2,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,2,1,0,"SORT, 90 frames",kept
+dancetrack0014,2,1,0,"ByteTrack, 90 frames",kept
+dancetrack0014,2,1,0,"OC-SORT, 90 frames",kept
+dancetrack0014,7,1,0,"SORT, default (1 frame)",kept
+dancetrack0014,7,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0014,7,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,7,1,0,"SORT, 90 frames",kept
+dancetrack0014,7,1,0,"ByteTrack, 90 frames",kept
+dancetrack0014,7,1,0,"OC-SORT, 90 frames",kept
+dancetrack0014,7,1,2,"SORT, default (1 frame)",switched
+dancetrack0014,7,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0014,7,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,7,1,2,"SORT, 90 frames",kept
+dancetrack0014,7,1,2,"ByteTrack, 90 frames",kept
+dancetrack0014,7,1,2,"OC-SORT, 90 frames",kept
+dancetrack0014,7,1,5,"SORT, default (1 frame)",switched
+dancetrack0014,7,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0014,7,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,7,1,5,"SORT, 90 frames",kept
+dancetrack0014,7,1,5,"ByteTrack, 90 frames",kept
+dancetrack0014,7,1,5,"OC-SORT, 90 frames",kept
+dancetrack0014,7,1,10,"SORT, default (1 frame)",switched
+dancetrack0014,7,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0014,7,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,7,1,10,"SORT, 90 frames",kept
+dancetrack0014,7,1,10,"ByteTrack, 90 frames",kept
+dancetrack0014,7,1,10,"OC-SORT, 90 frames",kept
+dancetrack0014,7,1,20,"SORT, default (1 frame)",switched
+dancetrack0014,7,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0014,7,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,7,1,20,"SORT, 90 frames",kept
+dancetrack0014,7,1,20,"ByteTrack, 90 frames",kept
+dancetrack0014,7,1,20,"OC-SORT, 90 frames",kept
+dancetrack0014,7,1,30,"SORT, default (1 frame)",switched
+dancetrack0014,7,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0014,7,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,7,1,30,"SORT, 90 frames",kept
+dancetrack0014,7,1,30,"ByteTrack, 90 frames",kept
+dancetrack0014,7,1,30,"OC-SORT, 90 frames",kept
+dancetrack0014,7,1,60,"SORT, default (1 frame)",switched
+dancetrack0014,7,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0014,7,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,7,1,60,"SORT, 90 frames",kept
+dancetrack0014,7,1,60,"ByteTrack, 90 frames",kept
+dancetrack0014,7,1,60,"OC-SORT, 90 frames",kept
+dancetrack0014,1,1,0,"SORT, default (1 frame)",kept
+dancetrack0014,1,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0014,1,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,1,1,0,"SORT, 90 frames",kept
+dancetrack0014,1,1,0,"ByteTrack, 90 frames",kept
+dancetrack0014,1,1,0,"OC-SORT, 90 frames",kept
+dancetrack0014,1,1,2,"SORT, default (1 frame)",switched
+dancetrack0014,1,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0014,1,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,1,1,2,"SORT, 90 frames",kept
+dancetrack0014,1,1,2,"ByteTrack, 90 frames",kept
+dancetrack0014,1,1,2,"OC-SORT, 90 frames",kept
+dancetrack0014,1,1,5,"SORT, default (1 frame)",switched
+dancetrack0014,1,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0014,1,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,1,1,5,"SORT, 90 frames",kept
+dancetrack0014,1,1,5,"ByteTrack, 90 frames",kept
+dancetrack0014,1,1,5,"OC-SORT, 90 frames",kept
+dancetrack0014,1,1,10,"SORT, default (1 frame)",switched
+dancetrack0014,1,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0014,1,1,10,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,1,1,10,"SORT, 90 frames",switched
+dancetrack0014,1,1,10,"ByteTrack, 90 frames",kept
+dancetrack0014,1,1,10,"OC-SORT, 90 frames",switched
+dancetrack0014,1,1,20,"SORT, default (1 frame)",switched
+dancetrack0014,1,1,20,"ByteTrack, default (20 frames)",switched
+dancetrack0014,1,1,20,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,1,1,20,"SORT, 90 frames",switched
+dancetrack0014,1,1,20,"ByteTrack, 90 frames",switched
+dancetrack0014,1,1,20,"OC-SORT, 90 frames",switched
+dancetrack0014,1,1,30,"SORT, default (1 frame)",switched
+dancetrack0014,1,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0014,1,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,1,1,30,"SORT, 90 frames",switched
+dancetrack0014,1,1,30,"ByteTrack, 90 frames",switched
+dancetrack0014,1,1,30,"OC-SORT, 90 frames",kept
+dancetrack0014,1,1,60,"SORT, default (1 frame)",switched
+dancetrack0014,1,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0014,1,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,1,1,60,"SORT, 90 frames",switched
+dancetrack0014,1,1,60,"ByteTrack, 90 frames",switched
+dancetrack0014,1,1,60,"OC-SORT, 90 frames",switched
+dancetrack0014,9,1,0,"SORT, default (1 frame)",kept
+dancetrack0014,9,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0014,9,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,9,1,0,"SORT, 90 frames",kept
+dancetrack0014,9,1,0,"ByteTrack, 90 frames",kept
+dancetrack0014,9,1,0,"OC-SORT, 90 frames",kept
+dancetrack0014,9,1,2,"SORT, default (1 frame)",switched
+dancetrack0014,9,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0014,9,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,9,1,2,"SORT, 90 frames",kept
+dancetrack0014,9,1,2,"ByteTrack, 90 frames",kept
+dancetrack0014,9,1,2,"OC-SORT, 90 frames",kept
+dancetrack0014,9,1,5,"SORT, default (1 frame)",switched
+dancetrack0014,9,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0014,9,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,9,1,5,"SORT, 90 frames",kept
+dancetrack0014,9,1,5,"ByteTrack, 90 frames",kept
+dancetrack0014,9,1,5,"OC-SORT, 90 frames",kept
+dancetrack0014,9,1,10,"SORT, default (1 frame)",switched
+dancetrack0014,9,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0014,9,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,9,1,10,"SORT, 90 frames",kept
+dancetrack0014,9,1,10,"ByteTrack, 90 frames",kept
+dancetrack0014,9,1,10,"OC-SORT, 90 frames",kept
+dancetrack0014,9,1,20,"SORT, default (1 frame)",switched
+dancetrack0014,9,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0014,9,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,9,1,20,"SORT, 90 frames",kept
+dancetrack0014,9,1,20,"ByteTrack, 90 frames",kept
+dancetrack0014,9,1,20,"OC-SORT, 90 frames",kept
+dancetrack0014,9,1,30,"SORT, default (1 frame)",switched
+dancetrack0014,9,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0014,9,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,9,1,30,"SORT, 90 frames",kept
+dancetrack0014,9,1,30,"ByteTrack, 90 frames",kept
+dancetrack0014,9,1,30,"OC-SORT, 90 frames",kept
+dancetrack0014,8,1,0,"SORT, default (1 frame)",kept
+dancetrack0014,8,1,0,"ByteTrack, default (20 frames)",kept
+dancetrack0014,8,1,0,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,8,1,0,"SORT, 90 frames",kept
+dancetrack0014,8,1,0,"ByteTrack, 90 frames",kept
+dancetrack0014,8,1,0,"OC-SORT, 90 frames",kept
+dancetrack0014,8,1,2,"SORT, default (1 frame)",switched
+dancetrack0014,8,1,2,"ByteTrack, default (20 frames)",kept
+dancetrack0014,8,1,2,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,8,1,2,"SORT, 90 frames",kept
+dancetrack0014,8,1,2,"ByteTrack, 90 frames",kept
+dancetrack0014,8,1,2,"OC-SORT, 90 frames",kept
+dancetrack0014,8,1,5,"SORT, default (1 frame)",switched
+dancetrack0014,8,1,5,"ByteTrack, default (20 frames)",kept
+dancetrack0014,8,1,5,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,8,1,5,"SORT, 90 frames",kept
+dancetrack0014,8,1,5,"ByteTrack, 90 frames",kept
+dancetrack0014,8,1,5,"OC-SORT, 90 frames",kept
+dancetrack0014,8,1,10,"SORT, default (1 frame)",switched
+dancetrack0014,8,1,10,"ByteTrack, default (20 frames)",kept
+dancetrack0014,8,1,10,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,8,1,10,"SORT, 90 frames",kept
+dancetrack0014,8,1,10,"ByteTrack, 90 frames",kept
+dancetrack0014,8,1,10,"OC-SORT, 90 frames",kept
+dancetrack0014,8,1,20,"SORT, default (1 frame)",switched
+dancetrack0014,8,1,20,"ByteTrack, default (20 frames)",kept
+dancetrack0014,8,1,20,"OC-SORT, matched (20 frames)",kept
+dancetrack0014,8,1,20,"SORT, 90 frames",kept
+dancetrack0014,8,1,20,"ByteTrack, 90 frames",kept
+dancetrack0014,8,1,20,"OC-SORT, 90 frames",kept
+dancetrack0014,8,1,30,"SORT, default (1 frame)",switched
+dancetrack0014,8,1,30,"ByteTrack, default (20 frames)",switched
+dancetrack0014,8,1,30,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,8,1,30,"SORT, 90 frames",kept
+dancetrack0014,8,1,30,"ByteTrack, 90 frames",kept
+dancetrack0014,8,1,30,"OC-SORT, 90 frames",kept
+dancetrack0014,8,1,60,"SORT, default (1 frame)",switched
+dancetrack0014,8,1,60,"ByteTrack, default (20 frames)",switched
+dancetrack0014,8,1,60,"OC-SORT, matched (20 frames)",switched
+dancetrack0014,8,1,60,"SORT, 90 frames",kept
+dancetrack0014,8,1,60,"ByteTrack, 90 frames",kept
+dancetrack0014,8,1,60,"OC-SORT, 90 frames",kept

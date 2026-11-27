@@ -1,0 +1,71 @@
+input,arm,stratum,value,events,S
+YOLOv8,a  SORT,depth,full,200,0.16
+YOLOv8,a  SORT,depth,partial,340,0.888235294117647
+YOLOv8,a  SORT,length,1-5,244,0.9139344262295082
+YOLOv8,a  SORT,length,16-30,56,0.42857142857142855
+YOLOv8,a  SORT,length,6-15,153,0.5228758169934641
+YOLOv8,a  SORT,length,>30,87,0.08045977011494253
+YOLOv8,a  SORT,class,person,540,0.6185185185185185
+YOLOv8,"a' SORT, matched lifetime",depth,full,201,0.3383084577114428
+YOLOv8,"a' SORT, matched lifetime",depth,partial,344,0.9418604651162791
+YOLOv8,"a' SORT, matched lifetime",length,1-5,246,0.943089430894309
+YOLOv8,"a' SORT, matched lifetime",length,16-30,58,0.603448275862069
+YOLOv8,"a' SORT, matched lifetime",length,6-15,154,0.6818181818181818
+YOLOv8,"a' SORT, matched lifetime",length,>30,87,0.22988505747126436
+YOLOv8,"a' SORT, matched lifetime",class,person,545,0.7192660550458716
+YOLOv8,b  ByteTrack,depth,full,205,0.40487804878048783
+YOLOv8,b  ByteTrack,depth,partial,351,0.9487179487179487
+YOLOv8,b  ByteTrack,length,1-5,249,0.963855421686747
+YOLOv8,b  ByteTrack,length,16-30,60,0.5833333333333334
+YOLOv8,b  ByteTrack,length,6-15,157,0.7515923566878981
+YOLOv8,b  ByteTrack,length,>30,90,0.25555555555555554
+YOLOv8,b  ByteTrack,class,person,556,0.7482014388489209
+YOLOv8,"c  ByteTrack, no 2nd round",depth,full,203,0.41379310344827586
+YOLOv8,"c  ByteTrack, no 2nd round",depth,partial,350,0.9428571428571428
+YOLOv8,"c  ByteTrack, no 2nd round",length,1-5,249,0.9477911646586346
+YOLOv8,"c  ByteTrack, no 2nd round",length,16-30,59,0.6271186440677966
+YOLOv8,"c  ByteTrack, no 2nd round",length,6-15,157,0.7515923566878981
+YOLOv8,"c  ByteTrack, no 2nd round",length,>30,88,0.26136363636363635
+YOLOv8,"c  ByteTrack, no 2nd round",class,person,553,0.7486437613019892
+YOLOv8,o  OC-SORT,depth,full,200,0.41
+YOLOv8,o  OC-SORT,depth,partial,344,0.9302325581395349
+YOLOv8,o  OC-SORT,length,1-5,246,0.926829268292683
+YOLOv8,o  OC-SORT,length,16-30,57,0.6140350877192983
+YOLOv8,o  OC-SORT,length,6-15,153,0.7581699346405228
+YOLOv8,o  OC-SORT,length,>30,88,0.26136363636363635
+YOLOv8,o  OC-SORT,class,person,544,0.7389705882352942
+oracle,a  SORT,depth,full,172,0.005813953488372093
+oracle,a  SORT,depth,partial,292,0.20205479452054795
+oracle,a  SORT,length,1-5,200,0.3
+oracle,a  SORT,length,16-30,50,0.0
+oracle,a  SORT,length,6-15,142,0.0
+oracle,a  SORT,length,>30,72,0.0
+oracle,a  SORT,class,person,464,0.12931034482758622
+oracle,"a' SORT, matched lifetime",depth,full,181,0.22099447513812154
+oracle,"a' SORT, matched lifetime",depth,partial,298,0.7080536912751678
+oracle,"a' SORT, matched lifetime",length,1-5,208,0.7932692307692307
+oracle,"a' SORT, matched lifetime",length,16-30,53,0.18867924528301888
+oracle,"a' SORT, matched lifetime",length,6-15,143,0.5314685314685315
+oracle,"a' SORT, matched lifetime",length,>30,75,0.0
+oracle,"a' SORT, matched lifetime",class,person,479,0.524008350730689
+oracle,b  ByteTrack,depth,full,198,0.2828282828282828
+oracle,b  ByteTrack,depth,partial,356,0.8848314606741573
+oracle,b  ByteTrack,length,1-5,249,0.9558232931726908
+oracle,b  ByteTrack,length,16-30,60,0.35
+oracle,b  ByteTrack,length,6-15,159,0.6981132075471698
+oracle,b  ByteTrack,length,>30,86,0.011627906976744186
+oracle,b  ByteTrack,class,person,554,0.6696750902527075
+oracle,"c  ByteTrack, no 2nd round",depth,full,198,0.2828282828282828
+oracle,"c  ByteTrack, no 2nd round",depth,partial,356,0.8848314606741573
+oracle,"c  ByteTrack, no 2nd round",length,1-5,249,0.9558232931726908
+oracle,"c  ByteTrack, no 2nd round",length,16-30,60,0.35
+oracle,"c  ByteTrack, no 2nd round",length,6-15,159,0.6981132075471698
+oracle,"c  ByteTrack, no 2nd round",length,>30,86,0.011627906976744186
+oracle,"c  ByteTrack, no 2nd round",class,person,554,0.6696750902527075
+oracle,o  OC-SORT,depth,full,182,0.2692307692307692
+oracle,o  OC-SORT,depth,partial,298,0.7046979865771812
+oracle,o  OC-SORT,length,1-5,208,0.7788461538461539
+oracle,o  OC-SORT,length,16-30,53,0.22641509433962265
+oracle,o  OC-SORT,length,6-15,143,0.5944055944055944
+oracle,o  OC-SORT,length,>30,76,0.0
+oracle,o  OC-SORT,class,person,480,0.5395833333333333

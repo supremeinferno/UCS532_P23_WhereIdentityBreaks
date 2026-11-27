@@ -1,0 +1,39 @@
+# Every setting of the study. Values were fixed in the proposal (October 2026) and
+# are NOT tuned on the evaluation data. Change nothing here before a reported run.
+
+seed: 0
+results_dir: results          # committed: tables, figures, logs, cached detections
+data_dir: data                # NOT committed: datasets, frames, cloned public code
+
+dancetrack:                   # Sun et al., CVPR 2022 - public ground truth
+  hf_repo: noahcao/dancetrack
+  split: val
+  n_seqs: 5                   # subset: the first 5 validation videos in name order
+  local_dir: null             # set to a folder that already holds the extracted videos
+
+own_clip:                     # our Indian intersection clip (see ANNOTATION_GUIDE.md)
+  enabled: true               # runs only when both files below exist
+  meta: data_annotations/own_clip.json          # written by tools/pre_annotate.py
+  annotations: data_annotations/own_clip_mot.zip  # CVAT export, format "MOT 1.1", no images
+  video_path: data/own_clip/video.mp4           # downloaded from video_url in own_clip.json
+  reannotation: data_annotations/own_clip_reannot_mot.zip  # optional: blind 2nd annotation of ~10 s (agreement)
+
+uvh26:                        # Sharma et al., IISc 2025 - Bengaluru CCTV, CC BY 4.0
+  enabled: true
+  hf_repo: iisc-aim/UVH-26
+  revision: v1.0
+  ann_pattern: MV-Val.json    # validation annotations only (no images are downloaded)
+  detector_weights: weights/YOLOv11-X/UVH-26-MV/UVH-26-MV-YOLOv11-X.pt
+
+detector:                     # Ultralytics YOLOv8 (2023), COCO weights, run once and cached
+  weights: yolov8m.pt
+  conf: 0.1                   # keeps ByteTrack's low-score tier (0.1-0.5) in the cache
+  imgsz: 1280
+
+evaluation:
+  occ_thr: 0.5                # hidden fraction that counts as occluded (Eq. 1)
+  w_after: 5                  # frames after an event in which the identity must return
+  gap_ks: [0, 2, 5, 10, 20, 30, 60]   # injected gap lengths; k = 0 is the zero-gap control
+  n_targets: 50               # gap-sweep targets (up to 10 per class)
+  sweep_long_life: 90         # lifetime used for the motion-only curves, longer than any gap
+  n_boot: 10000               # cluster-bootstrap resamples (whole tracks)

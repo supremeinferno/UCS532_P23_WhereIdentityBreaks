@@ -1,0 +1,11 @@
+input,arm,switches,inside_events,occlusion,detector miss,association
+YOLOv8,a  SORT,409,340,355,17,37
+YOLOv8,"a' SORT, matched lifetime",320,239,250,7,63
+YOLOv8,b  ByteTrack,339,248,258,4,77
+YOLOv8,"c  ByteTrack, no 2nd round",341,259,267,4,70
+YOLOv8,o  OC-SORT,302,243,252,4,46
+oracle,a  SORT,397,392,391,0,6
+oracle,"a' SORT, matched lifetime",226,195,194,0,32
+oracle,b  ByteTrack,250,211,212,0,38
+oracle,"c  ByteTrack, no 2nd round",250,211,212,0,38
+oracle,o  OC-SORT,189,172,172,0,17

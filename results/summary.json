@@ -1,0 +1,514 @@
+{
+  "seed": 0,
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "cpu_count": 2,
+    "git_commit": "f5bdf9e",
+    "torch": "2.14.1+cu130",
+    "gpu": "Tesla T4",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "ultralytics": "8.4.220",
+    "cv2": "4.14.0",
+    "huggingface_hub": "1.33.0",
+    "ram_gb": "12"
+  },
+  "runtime_s": {
+    "public tracker and metric code (pinned commits)": 13.3,
+    "DanceTrack: download / locate": 56.9,
+    "dancetrack: occlusion (Eq. 1) and events": 5.3,
+    "dancetrack: negative controls": 11.5,
+    "dancetrack: detections": 429.6,
+    "dancetrack: tracking and TrackEval": 129.2,
+    "dancetrack: identity survival per occlusion event": 63.5,
+    "dancetrack: switch attribution and the pre-registered criterion": 69.5,
+    "dancetrack: controlled gap sweep (oracle boxes)": 210.8,
+    "dancetrack: case study and fixes": 59.2,
+    "own clip: video, frames, annotations": 0.0,
+    "UVH-26: annotations and occlusion statistics": 21.8
+  },
+  "slices": {
+    "dancetrack": {
+      "slice": "dancetrack",
+      "sequences": [
+        "dancetrack0004",
+        "dancetrack0005",
+        "dancetrack0007",
+        "dancetrack0010",
+        "dancetrack0014"
+      ],
+      "frames": 6015,
+      "fps": [
+        20.0
+      ],
+      "events": 570,
+      "gate1_events": "PASS",
+      "control_perfect": "PASS",
+      "control_swap": "PASS",
+      "predictions": {
+        "P1 ByteTrack beats SORT on MOTA and IDF1": {
+          "verdict": "HELD",
+          "evidence": "MOTA: b 85.0 vs a 82.7, a' 83.1; IDF1: b 40.3 vs a 33.9, a' 33.8"
+        },
+        "P2 advantage concentrated in partial occlusions": {
+          "verdict": "DID NOT HOLD",
+          "evidence": "S(b)-S(a') partial +0.007 (351 events), full +0.067 (205 events)"
+        },
+        "P3 advantage vanishes with oracle boxes": {
+          "verdict": "DID NOT HOLD",
+          "evidence": "S(b)-S(a') YOLOv8 +0.029 (CI low +0.009); oracle +0.138 (95% CI +0.104 to +0.171)"
+        },
+        "P4 removing the 2nd association lowers survival": {
+          "verdict": "INCONCLUSIVE (95% CI includes 0)",
+          "evidence": "S(b)-S(c) +0.000 (95% CI -0.015 to +0.016, 553 events)"
+        },
+        "Pre-registered criterion (b vs a')": {
+          "verdict": "NOT MET",
+          "evidence": "ByteTrack did not reduce switches against a' (339 vs 320)"
+        }
+      },
+      "zero_gap_control": "PASS",
+      "gap_targets": {
+        "n": 27,
+        "composition": {
+          "person": 27
+        },
+        "per_k": {
+          "0": 27,
+          "2": 26,
+          "5": 24,
+          "10": 23,
+          "20": 22,
+          "30": 19,
+          "60": 17
+        }
+      },
+      "k50": {
+        "ByteTrack, 90 frames": ">60",
+        "ByteTrack, default (20 frames)": 21.9,
+        "OC-SORT, 90 frames": 55.9,
+        "OC-SORT, matched (20 frames)": 22.7,
+        "SORT, 90 frames": 26.3,
+        "SORT, default (1 frame)": "<2"
+      },
+      "case_study": {
+        "switches_ByteTrack_YOLOv8": 339,
+        "causes": {
+          "occlusion": 258,
+          "association": 77,
+          "detector miss": 4
+        },
+        "selected": {
+          "association": 4,
+          "detector miss": 3,
+          "occlusion": 3
+        }
+      },
+      "arms": {
+        "YOLOv8": {
+          "SORT (default)": {
+            "MOTA": 82.7,
+            "IDF1": 33.9,
+            "HOTA": 36.1,
+            "IDSW": 364,
+            "S": 0.619,
+            "S_lo": 0.572,
+            "S_hi": 0.66,
+            "events": 540
+          },
+          "SORT, matched lifetime": {
+            "MOTA": 83.1,
+            "IDF1": 33.8,
+            "HOTA": 36.1,
+            "IDSW": 280,
+            "S": 0.719,
+            "S_lo": 0.681,
+            "S_hi": 0.754,
+            "events": 545
+          },
+          "ByteTrack": {
+            "MOTA": 85.0,
+            "IDF1": 40.3,
+            "HOTA": 39.0,
+            "IDSW": 287,
+            "S": 0.748,
+            "S_lo": 0.707,
+            "S_hi": 0.786,
+            "events": 556
+          },
+          "ByteTrack, no 2nd round": {
+            "MOTA": 84.1,
+            "IDF1": 38.1,
+            "HOTA": 38.0,
+            "IDSW": 287,
+            "S": 0.749,
+            "S_lo": 0.71,
+            "S_hi": 0.784,
+            "events": 553
+          },
+          "OC-SORT": {
+            "MOTA": 83.1,
+            "IDF1": 38.9,
+            "HOTA": 40.8,
+            "IDSW": 253,
+            "S": 0.739,
+            "S_lo": 0.698,
+            "S_hi": 0.775,
+            "events": 544
+          }
+        },
+        "oracle": {
+          "SORT (default)": {
+            "MOTA": 70.5,
+            "IDF1": 31.0,
+            "HOTA": 33.6,
+            "IDSW": 380,
+            "S": 0.129,
+            "S_lo": 0.097,
+            "S_hi": 0.163,
+            "events": 464
+          },
+          "SORT, matched lifetime": {
+            "MOTA": 71.4,
+            "IDF1": 39.0,
+            "HOTA": 38.3,
+            "IDSW": 210,
+            "S": 0.524,
+            "S_lo": 0.471,
+            "S_hi": 0.577,
+            "events": 479
+          },
+          "ByteTrack": {
+            "MOTA": 73.6,
+            "IDF1": 38.1,
+            "HOTA": 36.1,
+            "IDSW": 221,
+            "S": 0.67,
+            "S_lo": 0.622,
+            "S_hi": 0.716,
+            "events": 554
+          },
+          "ByteTrack, no 2nd round": {
+            "MOTA": 73.6,
+            "IDF1": 38.1,
+            "HOTA": 36.1,
+            "IDSW": 221,
+            "S": 0.67,
+            "S_lo": 0.622,
+            "S_hi": 0.716,
+            "events": 554
+          },
+          "OC-SORT": {
+            "MOTA": 71.5,
+            "IDF1": 42.4,
+            "HOTA": 45.7,
+            "IDSW": 189,
+            "S": 0.54,
+            "S_lo": 0.485,
+            "S_hi": 0.595,
+            "events": 480
+          }
+        }
+      },
+      "paired": [
+        {
+          "input": "YOLOv8",
+          "A": "ByteTrack",
+          "B": "SORT, matched lifetime",
+          "diff": 0.029,
+          "lo": 0.009,
+          "hi": 0.051,
+          "events": 544,
+          "p": 0.015
+        },
+        {
+          "input": "YOLOv8",
+          "A": "ByteTrack",
+          "B": "SORT (default)",
+          "diff": 0.13,
+          "lo": 0.103,
+          "hi": 0.16,
+          "events": 539,
+          "p": 0.0
+        },
+        {
+          "input": "YOLOv8",
+          "A": "ByteTrack",
+          "B": "ByteTrack, no 2nd round",
+          "diff": 0.0,
+          "lo": -0.015,
+          "hi": 0.016,
+          "events": 553,
+          "p": 1.0
+        },
+        {
+          "input": "YOLOv8",
+          "A": "OC-SORT",
+          "B": "ByteTrack",
+          "diff": -0.009,
+          "lo": -0.034,
+          "hi": 0.012,
+          "events": 542,
+          "p": 0.5218
+        },
+        {
+          "input": "oracle",
+          "A": "ByteTrack",
+          "B": "SORT, matched lifetime",
+          "diff": 0.138,
+          "lo": 0.104,
+          "hi": 0.171,
+          "events": 479,
+          "p": 0.0
+        },
+        {
+          "input": "oracle",
+          "A": "ByteTrack",
+          "B": "SORT (default)",
+          "diff": 0.539,
+          "lo": 0.49,
+          "hi": 0.587,
+          "events": 464,
+          "p": 0.0
+        },
+        {
+          "input": "oracle",
+          "A": "ByteTrack",
+          "B": "ByteTrack, no 2nd round",
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "events": 554,
+          "p": 1.0
+        },
+        {
+          "input": "oracle",
+          "A": "OC-SORT",
+          "B": "ByteTrack",
+          "diff": -0.121,
+          "lo": -0.159,
+          "hi": -0.081,
+          "events": 479,
+          "p": 0.0
+        }
+      ],
+      "switches": [
+        {
+          "input": "YOLOv8",
+          "arm": "SORT (default)",
+          "total": 409,
+          "inside_events": 340,
+          "occlusion": 355,
+          "detector_miss": 17,
+          "association": 37
+        },
+        {
+          "input": "YOLOv8",
+          "arm": "SORT, matched lifetime",
+          "total": 320,
+          "inside_events": 239,
+          "occlusion": 250,
+          "detector_miss": 7,
+          "association": 63
+        },
+        {
+          "input": "YOLOv8",
+          "arm": "ByteTrack",
+          "total": 339,
+          "inside_events": 248,
+          "occlusion": 258,
+          "detector_miss": 4,
+          "association": 77
+        },
+        {
+          "input": "YOLOv8",
+          "arm": "ByteTrack, no 2nd round",
+          "total": 341,
+          "inside_events": 259,
+          "occlusion": 267,
+          "detector_miss": 4,
+          "association": 70
+        },
+        {
+          "input": "YOLOv8",
+          "arm": "OC-SORT",
+          "total": 302,
+          "inside_events": 243,
+          "occlusion": 252,
+          "detector_miss": 4,
+          "association": 46
+        },
+        {
+          "input": "oracle",
+          "arm": "SORT (default)",
+          "total": 397,
+          "inside_events": 392,
+          "occlusion": 391,
+          "detector_miss": 0,
+          "association": 6
+        },
+        {
+          "input": "oracle",
+          "arm": "SORT, matched lifetime",
+          "total": 226,
+          "inside_events": 195,
+          "occlusion": 194,
+          "detector_miss": 0,
+          "association": 32
+        },
+        {
+          "input": "oracle",
+          "arm": "ByteTrack",
+          "total": 250,
+          "inside_events": 211,
+          "occlusion": 212,
+          "detector_miss": 0,
+          "association": 38
+        },
+        {
+          "input": "oracle",
+          "arm": "ByteTrack, no 2nd round",
+          "total": 250,
+          "inside_events": 211,
+          "occlusion": 212,
+          "detector_miss": 0,
+          "association": 38
+        },
+        {
+          "input": "oracle",
+          "arm": "OC-SORT",
+          "total": 189,
+          "inside_events": 172,
+          "occlusion": 172,
+          "detector_miss": 0,
+          "association": 17
+        }
+      ],
+      "fixes": [
+        {
+          "setting": "ByteTrack (baseline)",
+          "S": 0.748,
+          "IDSW": 287,
+          "IDF1": 40.339,
+          "MOTA": 85.003,
+          "HOTA": 39.043,
+          "FP": 1117,
+          "FN": 4367
+        },
+        {
+          "setting": "fix 1: keep lost tracks 3x longer",
+          "S": 0.746,
+          "IDSW": 307,
+          "IDF1": 39.838,
+          "MOTA": 85.026,
+          "HOTA": 38.279,
+          "FP": 1132,
+          "FN": 4323
+        },
+        {
+          "setting": "fix 2: high-score threshold 0.4",
+          "S": 0.74,
+          "IDSW": 321,
+          "IDF1": 39.033,
+          "MOTA": 84.79,
+          "HOTA": 38.564,
+          "FP": 1329,
+          "FN": 4203
+        }
+      ],
+      "gap_sweep": {
+        "SORT, default (1 frame)": {
+          "2": 0.0,
+          "5": 0.0,
+          "10": 0.0,
+          "20": 0.0,
+          "30": 0.0,
+          "60": 0.0,
+          "k50": "<2"
+        },
+        "SORT, 90 frames": {
+          "2": 1.0,
+          "5": 1.0,
+          "10": 0.696,
+          "20": 0.545,
+          "30": 0.474,
+          "60": 0.412,
+          "k50": "26.33333333333333"
+        },
+        "ByteTrack, default (20 frames)": {
+          "2": 0.962,
+          "5": 0.958,
+          "10": 0.826,
+          "20": 0.591,
+          "30": 0.105,
+          "60": 0.0,
+          "k50": "21.87192118226601"
+        },
+        "ByteTrack, 90 frames": {
+          "2": 0.962,
+          "5": 0.958,
+          "10": 0.826,
+          "20": 0.591,
+          "30": 0.684,
+          "60": 0.529,
+          "k50": ">60"
+        },
+        "OC-SORT, matched (20 frames)": {
+          "2": 1.0,
+          "5": 1.0,
+          "10": 0.826,
+          "20": 0.682,
+          "30": 0.0,
+          "60": 0.0,
+          "k50": "22.666666666666664"
+        },
+        "OC-SORT, 90 frames": {
+          "2": 1.0,
+          "5": 1.0,
+          "10": 0.783,
+          "20": 0.636,
+          "30": 0.684,
+          "60": 0.471,
+          "k50": "55.8695652173913"
+        }
+      }
+    }
+  },
+  "occlusion": [
+    {
+      "source": "DanceTrack val (2022)",
+      "boxes": 38480,
+      "frames": 6015,
+      "objects_per_frame": 6.3973,
+      "share_hidden_50": 0.2468,
+      "share_hidden_25": 0.4015,
+      "mean_hidden": 0.2677,
+      "by_class": {
+        "person": 0.2468035343035343
+      },
+      "events_per_object_minute": 17.7755,
+      "median_event_frames": 7.0,
+      "share_objects_ever_occluded": 1.0
+    },
+    {
+      "source": "UVH-26 val, Bengaluru (2025)",
+      "boxes": 63497,
+      "frames": 5297,
+      "objects_per_frame": 11.9874,
+      "share_hidden_50": 0.0808,
+      "share_hidden_25": 0.2323,
+      "mean_hidden": 0.1388,
+      "by_class": {
+        "bus-truck": 0.042368858295751245,
+        "car": 0.07506230757953379,
+        "other": 0.09056458036641
+      }
+    }
+  ],
+  "extra": {
+    "uvh26_file": "UVH-26-Val/UVH-26-MV-Val.json (revision v1.0)"
+  }
+}

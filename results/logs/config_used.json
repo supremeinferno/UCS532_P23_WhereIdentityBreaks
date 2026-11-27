@@ -1,0 +1,49 @@
+{
+  "seed": 0,
+  "results_dir": "results",
+  "data_dir": "data",
+  "dancetrack": {
+    "hf_repo": "noahcao/dancetrack",
+    "split": "val",
+    "n_seqs": 5,
+    "local_dir": null,
+    "_data_dir": "data"
+  },
+  "own_clip": {
+    "enabled": true,
+    "meta": "data_annotations/own_clip.json",
+    "annotations": "data_annotations/own_clip_mot.zip",
+    "video_path": "data/own_clip/video.mp4",
+    "reannotation": "data_annotations/own_clip_reannot_mot.zip",
+    "_data_dir": "data"
+  },
+  "uvh26": {
+    "enabled": true,
+    "hf_repo": "iisc-aim/UVH-26",
+    "revision": "v1.0",
+    "ann_pattern": "MV-Val.json",
+    "detector_weights": "weights/YOLOv11-X/UVH-26-MV/UVH-26-MV-YOLOv11-X.pt",
+    "_data_dir": "data"
+  },
+  "detector": {
+    "weights": "yolov8m.pt",
+    "conf": 0.1,
+    "imgsz": 1280
+  },
+  "evaluation": {
+    "occ_thr": 0.5,
+    "w_after": 5,
+    "gap_ks": [
+      0,
+      2,
+      5,
+      10,
+      20,
+      30,
+      60
+    ],
+    "n_targets": 50,
+    "sweep_long_life": 90,
+    "n_boot": 10000
+  }
+}

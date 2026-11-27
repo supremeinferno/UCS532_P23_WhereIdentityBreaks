@@ -1,0 +1,12 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+Data & Arm & k=2 & k=5 & k=10 & k=20 & k=30 & k=60 & $k_{50}$ \\
+\midrule
+DanceTrack (val subset) & SORT, default (1 frame) & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & $<$2 \\
+ & SORT, 90 frames & 1.00 & 1.00 & 0.70 & 0.55 & 0.47 & 0.41 & 26.3 \\
+ & ByteTrack, default (20 frames) & 0.96 & 0.96 & 0.83 & 0.59 & 0.11 & 0.00 & 21.9 \\
+ & ByteTrack, 90 frames & 0.96 & 0.96 & 0.83 & 0.59 & 0.68 & 0.53 & $>$60 \\
+ & OC-SORT, matched (20 frames) & 1.00 & 1.00 & 0.83 & 0.68 & 0.00 & 0.00 & 22.7 \\
+ & OC-SORT, 90 frames & 1.00 & 1.00 & 0.78 & 0.64 & 0.68 & 0.47 & 55.9 \\
+\bottomrule
+\end{tabular}

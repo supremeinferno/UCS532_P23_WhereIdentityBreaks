@@ -1,0 +1,26 @@
+# datasets, frames, cloned public code and scratch output are never committed
+data/
+data_smoke/
+results_smoke/
+annotate_kit/
+*.pt
+*.pth
+*.mp4
+*.avi
+*.mov
+runs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+.DS_Store
+demo/
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+UCS532_P23_*.zip
+report/main.pdf

@@ -1,0 +1,11 @@
+seq,gt_id,cls,from_frame,frame,old_id,new_id,gap,in_event,cause,class,proposed_fix,strip
+dancetrack0005,3,1,149,150,3,6,0,False,association,person,The boxes were there: tighten matching (add appearance or motion-direction cost) so a neighbour cannot take the identity.,case_study/switch_01_association.png
+dancetrack0007,7,1,130,131,3,2,0,False,association,person,The boxes were there: tighten matching (add appearance or motion-direction cost) so a neighbour cannot take the identity.,case_study/switch_02_association.png
+dancetrack0007,1,1,328,329,4,7,0,False,association,person,The boxes were there: tighten matching (add appearance or motion-direction cost) so a neighbour cannot take the identity.,case_study/switch_03_association.png
+dancetrack0014,0,1,63,64,14,17,0,False,association,person,The boxes were there: tighten matching (add appearance or motion-direction cost) so a neighbour cannot take the identity.,case_study/switch_04_association.png
+dancetrack0004,3,1,797,810,28,31,12,False,detector miss,person,"Fix the detector, not the tracker: lower the score threshold for existing tracks or use a detector trained on this domain.",case_study/switch_05_detector_miss.png
+dancetrack0005,3,1,68,74,1,3,5,False,detector miss,person,"Fix the detector, not the tracker: lower the score threshold for existing tracks or use a detector trained on this domain.",case_study/switch_06_detector_miss.png
+dancetrack0007,2,1,335,336,10,2,0,False,detector miss,person,"Fix the detector, not the tracker: lower the score threshold for existing tracks or use a detector trained on this domain.",case_study/switch_07_detector_miss.png
+dancetrack0007,0,1,1,4,5,7,2,False,occlusion,person,Keep the lost track alive longer and re-match on a prediction anchored to the last observation (longer lifetime; observation-centric re-update).,case_study/switch_08_occlusion.png
+dancetrack0014,3,1,609,627,45,54,17,True,occlusion,person,Keep the lost track alive longer and re-match on a prediction anchored to the last observation (longer lifetime; observation-centric re-update).,case_study/switch_09_occlusion.png
+dancetrack0014,6,1,824,825,26,55,0,True,occlusion,person,Keep the lost track alive longer and re-match on a prediction anchored to the last observation (longer lifetime; observation-centric re-update).,case_study/switch_10_occlusion.png

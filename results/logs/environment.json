@@ -1,0 +1,16 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "cpu_count": 2,
+  "git_commit": "f5bdf9e",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "pandas": "2.2.3",
+  "ultralytics": "8.4.220",
+  "cv2": "4.14.0",
+  "huggingface_hub": "1.33.0",
+  "ram_gb": "12"
+}
