@@ -143,6 +143,10 @@ class Sequence:
     img_pattern: str = "{:06d}.jpg"
     class_names: dict = field(default_factory=dict)
     pedestrian_only: bool = False     # keep only class-1 boxes with flag 1 (not used by our datasets)
+    img_offset: int = 0               # file number = frame number + img_offset (0-based file names)
+
+    def frame_path(self, f):
+        return os.path.join(self.img_dir, self.img_pattern.format(f + self.img_offset)) if self.img_dir else None
 
 
 def load_mot_txt(path):
@@ -161,17 +165,28 @@ def load_mot_sequence(seq_dir, pedestrian_only=False):
     DanceTrack uses this layout with every row a person (class 1).
     """
     name = os.path.basename(seq_dir.rstrip("/"))
-    info = dict(re.findall(r"^(\w+)\s*=\s*(.*?)\s*$", open(f"{seq_dir}/seqinfo.ini").read(), re.M))
+    ini = f"{seq_dir}/seqinfo.ini"
+    info = dict(re.findall(r"^(\w+)\s*=\s*(.*?)\s*$", open(ini).read(), re.M)) if os.path.exists(ini) else {}
     g = load_mot_txt(f"{seq_dir}/gt/gt.txt")
+    if not pedestrian_only and (g.flag != 0).sum() == 0:   # a dataset that writes 0 in the "conf" column
+        g["flag"] = 1
     ev = g[(g.cls == 1) & (g.flag == 1)].copy() if pedestrian_only else g[g.flag != 0].copy()
-    img, pattern = None, "{:06d}.jpg"
-    files = sorted(glob.glob(f"{seq_dir}/img1/*"))
+    img, pattern, offset = None, "{:06d}.jpg", 0
+    files = sorted(f for f in glob.glob(f"{seq_dir}/img1/*") if os.path.splitext(f)[0][-1].isdigit())
     if files:                                            # learn the file-name pattern from disk
         stem, ext = os.path.splitext(os.path.basename(files[0]))
         img, pattern = f"{seq_dir}/img1", "{:0" + str(len(stem)) + "d}" + ext
-    return Sequence(name, g if pedestrian_only else ev.copy(), ev, int(info["seqLength"]),
-                    float(info["frameRate"]), int(info["imWidth"]), int(info["imHeight"]),
-                    img, pattern, {1: "person"}, pedestrian_only)
+        if int(stem) == 0 and int(g.frame.min()) >= 1:   # 0-based file names, 1-based annotations
+            offset = -1
+    # seqinfo.ini fields, with fall-backs read from the data itself
+    n = int(info.get("seqLength", 0)) or max(int(g.frame.max()), len(files))
+    fps = float(info.get("frameRate", 0)) or 30.0
+    w, h = int(info.get("imWidth", 0)), int(info.get("imHeight", 0))
+    if (not w or not h) and files:
+        import cv2
+        h, w = cv2.imread(files[0]).shape[:2]
+    return Sequence(name, g if pedestrian_only else ev.copy(), ev, n, fps, w or 1920, h or 1080,
+                    img, pattern, {1: "person"}, pedestrian_only, offset)
 
 
 # ----------------------------------------------------------------------------
@@ -352,8 +367,8 @@ def yolo_detections(seq, cache, weights="yolov8m.pt", conf=0.1, classes=(0, 1, 2
     model = YOLO(weights)
     rows = []
     for f in range(1, seq.n_frames + 1):
-        p = os.path.join(seq.img_dir, seq.img_pattern.format(f))
-        if not os.path.exists(p):
+        p = seq.frame_path(f)
+        if not p or not os.path.exists(p):
             continue
         r = model.predict(p, conf=conf, classes=list(classes), imgsz=imgsz,
                           device=device, verbose=False)[0]
@@ -779,7 +794,7 @@ def draw_strip(seq, sw_row, trk, out_png, pad=2, anonymise=False):
     y2 = min(seq.height, int((box[:, 1] + box[:, 3]).max() + 120))
     tiles = []
     for f in frames:
-        img = cv2.imread(os.path.join(seq.img_dir, seq.img_pattern.format(f))) if seq.img_dir else None
+        img = cv2.imread(seq.frame_path(f)) if seq.img_dir else None
         if img is None:
             img = np.full((seq.height, seq.width, 3), 40, np.uint8)
         if anonymise:

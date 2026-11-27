@@ -11,6 +11,14 @@ dancetrack:                   # Sun et al., CVPR 2022 - public ground truth
   n_seqs: 5                   # subset: the first 5 validation videos in name order
   local_dir: null             # set to a folder that already holds the extracted videos
 
+traffic:                      # FastTracker-MOT, Hashempoor & Hwang 2025 - dense urban-traffic CCTV, public GT
+  enabled: true
+  hf_repo: Fleyderer/FastTracker-Benchmark-MOT
+  subdir: FastTracker-Benchmark-MOT/train
+  revision: null
+  sequences: []               # empty = all 12 videos (about 13 GB); list names to use a subset
+  local_dir: null
+
 own_clip:                     # our Indian intersection clip (see ANNOTATION_GUIDE.md)
   enabled: true               # runs only when both files below exist
   meta: data_annotations/own_clip.json          # written by tools/pre_annotate.py

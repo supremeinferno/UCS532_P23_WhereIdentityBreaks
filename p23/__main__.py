@@ -18,6 +18,7 @@ def main(argv=None):
     over = {}
     if args.smoke:
         over = {"results_dir": "results_smoke", "data_dir": "data_smoke", "dancetrack.local_dir": "data_smoke/dancetrack",
+                "traffic.local_dir": "data_smoke/traffic",
                 "own_clip.meta": "data_smoke/own_clip.json", "own_clip.annotations": "data_smoke/own_clip_mot.zip",
                 "own_clip.video_path": "data_smoke/video.mp4",
                 "own_clip.reannotation": "data_smoke/own_clip_reannot_mot.zip", "uvh26.enabled": False,
@@ -49,6 +50,13 @@ def main(argv=None):
         seqs = D.get_dancetrack(cfg["dancetrack"], log)
     results.append(PL.analyse_slice("dancetrack", seqs, cfg, log, timer, det_classes=[0]))
     occ.append({**results[-1]["occlusion_stats"], "source": "DanceTrack val (2022)"})
+
+    # 1b. dense urban traffic with public ground truth (FastTracker-MOT, 2025)
+    if cfg.get("traffic", {}).get("enabled", True):
+        with timer.stage("traffic benchmark: download / locate"):
+            tseqs = D.get_traffic(cfg["traffic"], log)
+        results.append(PL.analyse_slice("traffic", tseqs, cfg, log, timer, det_classes=[0, 1, 2, 3, 5, 7]))
+        occ.append({**results[-1]["occlusion_stats"], "source": "FastTracker traffic CCTV (2025)"})
 
     # 2. our own Indian clip - runs when its annotations are in the repository
     own = None

@@ -129,9 +129,10 @@ def main():
     a = ap.parse_args()
     S = json.load(open(os.path.join(a.results, "summary.json")))
     sl = S["slices"]
-    dt, own = sl.get("dancetrack", {}), sl.get("own_clip")
-    main_sl = own or dt                                  # the slice the talk is about
-    mkey = "own_clip" if own else "dancetrack"
+    dt, tr, own = sl.get("dancetrack", {}), sl.get("traffic"), sl.get("own_clip")
+    mkey = "own_clip" if own else ("traffic" if tr else "dancetrack")   # the slice the talk is about
+    main_sl = sl[mkey] if mkey in sl else dt
+    NICE = {"own_clip": "our clip", "traffic": "dense traffic", "dancetrack": "DanceTrack"}
     arms = main_sl["arms"]["YOLOv8"]
     D = Deck(a.results, a.repo)
     Lx, Tw = Inches(0.6), Inches(12.1)
@@ -202,6 +203,10 @@ def main():
     rt = sum(S["runtime_s"].values()) / 60
     lines = [[("Data: ", {"bold": True}), (f"DanceTrack val, first {len(dt.get('sequences', []))} videos "
                                           f"({dt.get('events', 0)} events)", {})]]
+    if tr:
+        lines.insert(0, [("Dense traffic: ", {"bold": True}), (f"FastTracker CCTV (2025), {len(tr['sequences'])} videos, "
+                                                              f"{tr['events']} events", {})])
+        lines[1][0] = ("Benchmark: ", {"bold": True})
     if own:
         lines.append([("New slice: ", {"bold": True}), (f"our Patiala clip, {own['frames']} frames, "
                                                        f"{own['events']} events", {})])
@@ -213,7 +218,7 @@ def main():
 
     # 6 main table ------------------------------------------------------------------------
     s = D.slide()
-    D.title(s, "Main result: " + ("our clip" if own else "DanceTrack") + ", YOLOv8 boxes")
+    D.title(s, "Main result: " + NICE[mkey] + ", YOLOv8 boxes")
     order = ["SORT (default)", "SORT, matched lifetime", "ByteTrack", "ByteTrack, no 2nd round", "OC-SORT"]
     rows = [[k, fmt(arms[k]["MOTA"], 1), fmt(arms[k]["IDF1"], 1), fmt(arms[k]["HOTA"], 1), arms[k]["IDSW"],
              fmt(arms[k]["S"], 2)] for k in order if k in arms]
@@ -231,7 +236,7 @@ def main():
     s = D.slide()
     D.title(s, "Ablation: switch off ByteTrack's 2nd round")
     y = Inches(1.6)
-    for key, nm in (("dancetrack", "DanceTrack"), ("own_clip", "Our clip")):
+    for key, nm in (("traffic", "Dense traffic"), ("dancetrack", "DanceTrack"), ("own_clip", "Our clip")):
         if key not in sl:
             continue
         pr = next((r for r in sl[key]["paired"] if r["input"] == "YOLOv8" and r["A"] == "ByteTrack"
@@ -244,6 +249,8 @@ def main():
         D.text(s, [f"{nm}: S(b) − S(c)", f"95% CI [{pr['lo']:+.2f}, {pr['hi']:+.2f}]"], Inches(0.9),
                y + Inches(1.15), Inches(5.2), Inches(0.9), size=24, color=MUTED, space=0)
         y += Inches(2.35)
+        if y > Inches(4.0):                                # room for two cards
+            break
     mt = os.path.join(a.results, mkey, "tables", "metrics_overall.csv")
     extra_lines = []
     if os.path.exists(mt):
@@ -274,11 +281,10 @@ def main():
 
     # 9 our extension ---------------------------------------------------------------------
     s = D.slide()
-    D.title(s, "Our extension: occlusion ceiling and a new slice")
-    gkey = next((k for k in (mkey, "dancetrack") if sl.get(k, {}).get("gap_sweep")), mkey)
+    D.title(s, "Our extension: how long can an object hide?")
+    gkey = next((k for k in (mkey, "traffic", "dancetrack") if sl.get(k, {}).get("gap_sweep")), mkey)
     D.picture(s, f"{gkey}/fig_gap_sweep.png", Inches(0.6), Inches(1.5), w=Inches(7.4))
-    lines = ["New data slice: our annotated Indian clip" if own else "New data slice: not in this run",
-             f"Gap sweep on {'our clip' if gkey == 'own_clip' else 'DanceTrack'}, 90-frame lifetime:"]
+    lines = [f"Gap sweep on {NICE[gkey]}: boxes deleted for k frames, 90-frame lifetime:"]
     for arm, g in sl.get(gkey, {}).get("gap_sweep", {}).items():
         if "90" in arm:
             lines.append([(arm.split(",")[0] + ": ", {"bold": True}), (f"k50 {k50txt(g['k50'])} frames", {})])
@@ -287,7 +293,8 @@ def main():
     # 10 limitations + repo ----------------------------------------------------------------
     s = D.slide(dark=True)
     D.title(s, "Limitations", dark=True)
-    D.text(s, ["One clip, one viewpoint, daytime; DanceTrack is dancing, not traffic",
+    D.text(s, ["No Indian tracking ground truth: traffic videos are not Indian; UVH-26 gives statistics only"
+               if not own else "One Indian clip, one viewpoint, daytime",
                "S counts a late-reported track as lost (SORT family's 3-hit rule)",
                "“In front” = lower in the image; box overlap overstates occlusion",
                "Motion-only trackers; COCO has no auto-rickshaw class"],

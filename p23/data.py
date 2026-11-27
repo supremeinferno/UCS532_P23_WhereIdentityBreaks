@@ -3,6 +3,8 @@ p23/data.py - getting the three data sources onto disk, the same way on every ma
 
   1. DanceTrack (CVPR 2022), validation split, public ground truth. A fixed subset
      (the first N sequences in name order) is used; the list is written to the log.
+  1b. FastTracker-MOT (Hashempoor & Hwang 2025): 12 dense urban-traffic CCTV videos with
+     public ground truth (track IDs, 9 traffic classes), our dense-traffic evaluation set.
   2. Our own Indian intersection clip: a video plus the CVAT "MOT 1.1" export of
      its annotations. Frames are extracted by extract_frames(), which the
      annotation tool (tools/pre_annotate.py) also uses, so frame numbers match.
@@ -73,6 +75,43 @@ def get_dancetrack(cfg, log):
         raise RuntimeError(f"DanceTrack sequences not found under {root}")
     log.info(f"DanceTrack subset used ({len(dirs)} sequences): {[os.path.basename(d) for d in dirs]}")
     return [load_mot_sequence(d) for d in dirs]
+
+
+def get_traffic(cfg, log):
+    """FastTracker-MOT dense-traffic benchmark (2025): MOT layout <seq>/gt/gt.txt, img1/, seqinfo.ini."""
+    root = cfg.get("local_dir") or os.path.join(cfg["_data_dir"], "traffic")
+    wanted = list(cfg.get("sequences") or [])
+
+    def found():
+        out = {}
+        for g in sorted(glob.glob(f"{root}/**/gt/gt.txt", recursive=True)):
+            d = os.path.dirname(os.path.dirname(g))
+            if os.path.isdir(f"{d}/img1"):
+                out[os.path.basename(d)] = d
+        return out
+
+    have = found()
+    missing = [s for s in wanted if s not in have] if wanted else ([] if have else ["*"])
+    if missing and not (cfg.get("local_dir") and have):
+        from huggingface_hub import snapshot_download
+        sub = cfg["subdir"].strip("/")
+        pats = [f"{sub}/{s}/*" for s in missing] if wanted else [f"{sub}/*"]
+        log.info(f"downloading {cfg['hf_repo']} {missing} (about 1 GB per video) ...")
+        snapshot_download(cfg["hf_repo"], repo_type="dataset", local_dir=root, allow_patterns=pats,
+                          revision=cfg.get("revision"))
+        have = found()
+    names = [s for s in wanted if s in have] if wanted else sorted(have)
+    if not names:
+        raise RuntimeError(f"traffic sequences not found under {root}")
+    log.info(f"traffic benchmark: {len(names)} videos used: {names}")
+    seqs = []
+    for s in names:
+        q = load_mot_sequence(have[s])
+        q.class_names = {int(c): f"class {int(c)}" for c in sorted(q.gt_all.cls.unique())}
+        log.info(f"  {s}: {q.n_frames} frames, {q.fps:g} fps, {q.width}x{q.height}, "
+                 f"{q.gt['id'].nunique()} tracks, {len(q.gt)} boxes, classes {sorted(q.class_names)}")
+        seqs.append(q)
+    return seqs
 
 
 def _extract_subset(path, root, n, split, log):
@@ -216,7 +255,7 @@ def vehicles_only(seq, exclude=("pedestrian",)):
     keep = [c for c, n in seq.class_names.items() if n not in exclude]
     g = seq.gt_all[seq.gt_all.cls.isin(keep)].copy()
     out = Sequence(seq.name + "-vehicles", g, g.copy(), seq.n_frames, seq.fps, seq.width, seq.height,
-                   seq.img_dir, seq.img_pattern, {c: seq.class_names[c] for c in keep}, False)
+                   seq.img_dir, seq.img_pattern, {c: seq.class_names[c] for c in keep}, False, seq.img_offset)
     return out
 
 

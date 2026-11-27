@@ -4,6 +4,7 @@ tests/make_standin.py - tiny stand-in data with a KNOWN answer, for `bash run_al
 Builds, from the two sample photos shipped inside Ultralytics, a few short videos in
 which people and a bus cross the frame at different depths (so they occlude each other):
   data_smoke/dancetrack/val/dancetrack00XX/   DanceTrack layout (img1/, gt/gt.txt, seqinfo.ini)
+  data_smoke/traffic/.../train/task_*/        traffic-benchmark layout (0-based images, 2 classes)
   data_smoke/video.mp4 + own_clip.json + own_clip_mot.zip   our-clip layout (CVAT export)
 These are NOT results. They only prove that every stage runs from a fresh clone.
 """
@@ -70,6 +71,16 @@ def main(root="data_smoke"):
         open(f"{d}/gt/gt.txt", "w").write("".join(f"{f + 1},{i},{x},{y},{w},{h},1,1,1\n" for f, i, x, y, w, h, c in gt))
         open(f"{d}/seqinfo.ini", "w").write(f"[Sequence]\nname=dancetrack{k:04d}\nimDir=img1\nframeRate=20\n"
                                             f"seqLength={len(frames)}\nimWidth=1280\nimHeight=720\nimExt=.jpg\n")
+    # traffic-benchmark layout: 0-based file names, several classes, a seqinfo.ini with only the frame rate
+    for k, seed in (("task_day_occlusion", 4), ("task_night_occlusion", 5)):
+        frames, gt = scene(sp, 150, seed)
+        d = f"{root}/traffic/FastTracker-Benchmark-MOT/train/{k}"
+        os.makedirs(f"{d}/img1"); os.makedirs(f"{d}/gt")
+        for f, im in enumerate(frames):
+            cv2.imwrite(f"{d}/img1/{f:06d}.jpg", im)
+        open(f"{d}/gt/gt.txt", "w").write("".join(f"{f + 1},{i},{x},{y},{w},{h},1,{3 if c == 5 else 1},1.0\n"
+                                                  for f, i, x, y, w, h, c in gt))
+        open(f"{d}/seqinfo.ini", "w").write("[Sequence]\nframeRate=25\n")
     # our-clip layout: a 30 fps video; we keep 8 s at 15 fps -> source frames 0, 2, 4, ...
     frames, gt = scene(sp, 260, 3)
     vw = cv2.VideoWriter(f"{root}/video.mp4", cv2.VideoWriter_fourcc(*"mp4v"), 30, (1280, 720))

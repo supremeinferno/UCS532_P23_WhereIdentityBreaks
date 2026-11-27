@@ -13,9 +13,13 @@ does the object come out of the occlusion with the identity it went in with?
 
 We compare **SORT** (the topic's baseline), **ByteTrack** (2022) and **OC-SORT** (2023) on:
 
-1. **DanceTrack** (CVPR 2022), a public benchmark built around occlusion and erratic motion;
-2. **our own annotated clip** of a dense Indian intersection (Patiala, 2026);
-3. **UVH-26** (IISc 2025, Bengaluru CCTV) for occlusion statistics and an Indian-trained detector.
+1. **FastTracker-MOT** (2025), 12 dense urban-traffic CCTV videos (about 43 objects per frame) with public
+   ground truth: our dense-traffic evaluation set;
+2. **DanceTrack** (CVPR 2022), a public benchmark built around occlusion and erratic motion;
+3. **UVH-26** (IISc 2025, Bengaluru CCTV) for Indian occlusion statistics.
+
+The pipeline also accepts our own annotated Indian clip (`ANNOTATION_GUIDE.md`); it was not recorded for
+this submission (see the report, "Changes from the proposal").
 
 We report MOTA, IDF1 and HOTA, identity survival *S* per occlusion event, a controlled gap sweep,
 one ablation (ByteTrack's second association), and a 10-switch failure analysis.
@@ -64,6 +68,7 @@ It takes about 30–45 minutes on a free Colab T4 GPU. In Colab, open
 | Source | Link | Subset used | Licence |
 |---|---|---|---|
 | DanceTrack (Sun et al., CVPR 2022) | [huggingface.co/datasets/noahcao/dancetrack](https://huggingface.co/datasets/noahcao/dancetrack) | validation split, the first 5 videos in name order (names printed in `results/logs/pipeline.log`) | annotations CC BY 4.0, non-commercial research |
+| FastTracker-MOT dense traffic (Hashempoor & Hwang, 2025) | [huggingface.co/datasets/Fleyderer/FastTracker-Benchmark-MOT](https://huggingface.co/datasets/Fleyderer/FastTracker-Benchmark-MOT) | all 12 urban-traffic CCTV videos (day, night, tunnel, intersections, crosswalks; 9 classes) | bigscience-openrail-m |
 | Own clip, Patiala intersection (2026) | video: link in `data_annotations/own_clip.json`; annotations: `data_annotations/own_clip_mot.zip` | the whole annotated clip (length and frame rate in `own_clip.json`) | ours; faces and plates are pixelated in every figure |
 | UVH-26 (Sharma et al., IISc 2025) | [huggingface.co/datasets/iisc-aim/UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26) | validation annotation file only (`UVH-26-MV-Val.json`), no images; YOLO11-X weights | CC BY 4.0 (data); AGPL-3.0 (YOLO weights) |
 
@@ -130,6 +135,7 @@ the gap-sweep target draw, the case-study draw and every bootstrap. It is printe
 | TrackEval (Luiten et al.) | [github.com/JonathonLuiten/TrackEval](https://github.com/JonathonLuiten/TrackEval) @ `12c8791` | MIT |
 | YOLOv8m, RT-DETR-L, YOLO11 code | [github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | AGPL-3.0 |
 | DanceTrack | [github.com/DanceTrack/DanceTrack](https://github.com/DanceTrack/DanceTrack) | CC BY 4.0 (annotations) |
+| FastTracker-MOT benchmark | [huggingface.co/datasets/Fleyderer/FastTracker-Benchmark-MOT](https://huggingface.co/datasets/Fleyderer/FastTracker-Benchmark-MOT) | bigscience-openrail-m |
 | UVH-26 data and YOLO11-X weights | [huggingface.co/datasets/iisc-aim/UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26) | CC BY 4.0 / AGPL-3.0 |
 | CVAT | [cvat.ai](https://www.cvat.ai) | MIT |
 

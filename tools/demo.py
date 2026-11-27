@@ -2,7 +2,7 @@
 tools/demo.py - the viva demo. Runs OFFLINE once `bash run_all.sh` has run on the laptop
 (the frames are then in data/ and the detections in results/detections/).
 
-  python tools/demo.py                          # our clip, SORT (left) vs ByteTrack (right)
+  python tools/demo.py                          # dense traffic, SORT (left) vs ByteTrack (right)
   python tools/demo.py --slice dancetrack --seq dancetrack0004
   python tools/demo.py --left a --right c       # the ablation: ByteTrack without its 2nd round
 
@@ -28,12 +28,12 @@ def load_sequence(cfg, slice_, seq_name):
         if s is None:
             sys.exit("our clip is not available: run `bash run_all.sh` once (it downloads the video).")
         return s, f"{cfg['results_dir']}/detections/own_clip/{s.name}_yolov8.txt.gz"
-    root = cfg["dancetrack"].get("local_dir") or os.path.join(cfg["data_dir"], "dancetrack")
+    root = cfg[slice_].get("local_dir") or os.path.join(cfg["data_dir"], slice_)
     hits = [os.path.join(dp, seq_name) for dp, dn, _ in os.walk(root) if seq_name in dn]
     if not hits:
         sys.exit(f"{seq_name} not found under {root}: run `bash run_all.sh` once.")
     s = C.load_mot_sequence(hits[0])
-    return s, f"{cfg['results_dir']}/detections/dancetrack/{s.name}_yolov8.txt.gz"
+    return s, f"{cfg['results_dir']}/detections/{slice_}/{s.name}_yolov8.txt.gz"
 
 
 class _Quiet:
@@ -55,7 +55,7 @@ def switches_per_frame(seq, trk):
 
 def render(seq, trk, flags, title, anonymise, f):
     import cv2
-    img = cv2.imread(os.path.join(seq.img_dir, seq.img_pattern.format(f))) if seq.img_dir else None
+    img = cv2.imread(seq.frame_path(f)) if seq.img_dir else None
     if img is None:
         img = np.full((seq.height, seq.width, 3), 40, np.uint8)
     if anonymise:
@@ -76,8 +76,8 @@ def render(seq, trk, flags, title, anonymise, f):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--slice", default="own_clip", choices=["own_clip", "dancetrack"])
-    ap.add_argument("--seq", default="dancetrack0004", help="DanceTrack video (with --slice dancetrack)")
+    ap.add_argument("--slice", default="traffic", choices=["traffic", "own_clip", "dancetrack"])
+    ap.add_argument("--seq", default="task_day_occlusion", help="video name (traffic or dancetrack)")
     ap.add_argument("--left", default="a", choices=ARMS)
     ap.add_argument("--right", default="b", choices=ARMS)
     ap.add_argument("--config", default="configs/default.yaml")
@@ -88,7 +88,8 @@ def main():
     import cv2
     over = {"results_dir": "results_smoke", "data_dir": "data_smoke", "dancetrack.local_dir": "data_smoke/dancetrack",
             "own_clip.meta": "data_smoke/own_clip.json", "own_clip.annotations": "data_smoke/own_clip_mot.zip",
-            "own_clip.video_path": "data_smoke/video.mp4"} if a.smoke else {}
+            "own_clip.video_path": "data_smoke/video.mp4",
+            "traffic.local_dir": "data_smoke/traffic"} if a.smoke else {}
     cfg = load_config(a.config, over)
     seq, det_path = load_sequence(cfg, a.slice, a.seq)
     if not os.path.exists(det_path):

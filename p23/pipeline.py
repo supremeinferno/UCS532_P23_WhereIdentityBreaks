@@ -35,7 +35,7 @@ def run_detector(seq, weights, cache, conf, classes, imgsz, device, log, batch=1
         return C.load_detections(cache)
     from ultralytics import YOLO
     model = YOLO(weights)
-    paths = [(f, os.path.join(seq.img_dir, seq.img_pattern.format(f))) for f in range(1, seq.n_frames + 1)]
+    paths = [(f, seq.frame_path(f)) for f in range(1, seq.n_frames + 1)]
     paths = [(f, p) for f, p in paths if os.path.exists(p)]
     rows = []
     for i in range(0, len(paths), batch):
