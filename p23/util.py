@@ -12,8 +12,9 @@ def load_config(path, overrides=None):
         for kk in keys[:-1]:
             cur = cur[kk]
         cur[keys[-1]] = v
-    for sec in ("dancetrack", "own_clip", "uvh26"):
-        cfg[sec]["_data_dir"] = cfg["data_dir"]
+    for sec, v in cfg.items():                      # every data section knows where data/ is
+        if isinstance(v, dict):
+            v["_data_dir"] = cfg["data_dir"]
     return cfg
 
 
