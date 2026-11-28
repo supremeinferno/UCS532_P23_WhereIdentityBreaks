@@ -157,9 +157,8 @@ against the original paper. We can explain every part of the code.
 
 ## Contribution statement
 
-<!-- Fill in honestly before you submit: a missing statement scores zero. -->
-* **Pranav Garg:** …
-* **Jiya Mahajan:** …
+* **Pranav Garg:** wrote the proposal, ran the Colab experiments, checked the results.
+* **Jiya Mahajan:** wrote the proposal, prepared the slides, checked the citations.
 
 ## Licence
 

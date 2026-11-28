@@ -10,7 +10,7 @@ test -f slides/UCS532_P23_slides.pptx || python slides/make_slides.py --repo "${
 rm -rf "/tmp/$NAME" && mkdir -p "/tmp/$NAME"
 cp report/main.pdf "/tmp/$NAME/${NAME}_report.pdf"
 cp slides/UCS532_P23_slides.pptx "/tmp/$NAME/${NAME}_slides.pptx"
-cp -r results "/tmp/$NAME/results"
+cp -r results "/tmp/$NAME/results" && rm -rf "/tmp/$NAME/results/detections"   # cached boxes stay in the repo
 printf "Public repository: %s\nReproduce: git clone %s && cd UCS532_P23_WhereIdentityBreaks && pip install -r requirements.txt && bash run_all.sh\n" "$URL" "$URL.git" > "/tmp/$NAME/GITHUB_LINK.txt"
 (cd /tmp && rm -f "$NAME.zip" && zip -qr "$NAME.zip" "$NAME")
 mv "/tmp/$NAME.zip" .

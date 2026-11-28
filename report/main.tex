@@ -21,7 +21,6 @@
 \newcommand{\res}{../results}           % the committed results of `bash run_all.sh`
 \graphicspath{{../results/}}
 \input{\res/tables/numbers.tex}
-\newcommand{\resultnote}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\repo}{\url{https://github.com/supremeinferno/UCS532_P23_WhereIdentityBreaks}}
 \newcommand{\maybeinput}[1]{\IfFileExists{#1}{\input{#1}}{\emph{(not produced in this run)}}}
 \newcommand{\fitinput}[1]{\IfFileExists{#1}{\resizebox{\linewidth}{!}{\input{#1}}}{\emph{(not produced in this run)}}}
@@ -365,14 +364,15 @@ so about half of all events start without an identity.
 
 %-------------------------------------------------------------------------------------------
 \section*{Contribution Statement}
-\resultnote{fill in honestly; it must match the README. For example: Pranav Garg -- \dots; Jiya Mahajan -- \dots}
+\textbf{Pranav Garg:} wrote the proposal, ran the Colab experiments, checked the results.\\
+\textbf{Jiya Mahajan:} wrote the proposal, prepared the slides, checked the citations.
 
 \section*{AI Declaration}
 We used Claude (Anthropic) as an assistant. It helped design the evaluation, wrote most of the code in
 \texttt{p23/}, \texttt{tools/} and \texttt{tests/}, searched for datasets, and drafted this report and the slides.
 We ran every experiment, checked each citation against its source, and can explain every part of the code. Every
 number in this report is produced by \texttt{bash run\_all.sh} and traced in its committed logs.
-\resultnote{edit so that it is exactly true for your team, then sign}\\[4pt]
+\\[6pt]
 Signed: \rule{3.2cm}{0.4pt} (Pranav Garg) \quad \rule{3.2cm}{0.4pt} (Jiya Mahajan)
 
 \end{document}
