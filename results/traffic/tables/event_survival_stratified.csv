@@ -1,0 +1,136 @@
+input,arm,stratum,value,events,S
+YOLOv8,a  SORT,depth,full,131,0.0916030534351145
+YOLOv8,a  SORT,depth,partial,306,0.48366013071895425
+YOLOv8,a  SORT,length,1-5,122,0.7049180327868853
+YOLOv8,a  SORT,length,16-30,74,0.24324324324324326
+YOLOv8,a  SORT,length,6-15,113,0.4247787610619469
+YOLOv8,a  SORT,length,>30,128,0.0625
+YOLOv8,a  SORT,class,1,247,0.29959514170040485
+YOLOv8,a  SORT,class,7,6,0.16666666666666666
+YOLOv8,a  SORT,class,8,1,0.0
+YOLOv8,a  SORT,class,class 3,5,0.2
+YOLOv8,a  SORT,class,class 4,8,0.75
+YOLOv8,a  SORT,class,class 5,1,0.0
+YOLOv8,a  SORT,class,class 6,169,0.46153846153846156
+YOLOv8,"a' SORT, matched lifetime",depth,full,133,0.3082706766917293
+YOLOv8,"a' SORT, matched lifetime",depth,partial,313,0.744408945686901
+YOLOv8,"a' SORT, matched lifetime",length,1-5,127,0.8110236220472441
+YOLOv8,"a' SORT, matched lifetime",length,16-30,74,0.6756756756756757
+YOLOv8,"a' SORT, matched lifetime",length,6-15,114,0.7631578947368421
+YOLOv8,"a' SORT, matched lifetime",length,>30,131,0.2595419847328244
+YOLOv8,"a' SORT, matched lifetime",class,1,254,0.6023622047244095
+YOLOv8,"a' SORT, matched lifetime",class,7,6,0.3333333333333333
+YOLOv8,"a' SORT, matched lifetime",class,8,1,0.0
+YOLOv8,"a' SORT, matched lifetime",class,class 3,5,0.2
+YOLOv8,"a' SORT, matched lifetime",class,class 4,8,0.75
+YOLOv8,"a' SORT, matched lifetime",class,class 5,1,0.0
+YOLOv8,"a' SORT, matched lifetime",class,class 6,171,0.6549707602339181
+YOLOv8,b  ByteTrack,depth,full,170,0.25882352941176473
+YOLOv8,b  ByteTrack,depth,partial,399,0.7192982456140351
+YOLOv8,b  ByteTrack,length,1-5,155,0.8580645161290322
+YOLOv8,b  ByteTrack,length,16-30,98,0.5102040816326531
+YOLOv8,b  ByteTrack,length,6-15,132,0.7803030303030303
+YOLOv8,b  ByteTrack,length,>30,184,0.24456521739130435
+YOLOv8,b  ByteTrack,class,1,308,0.5974025974025974
+YOLOv8,b  ByteTrack,class,7,12,0.25
+YOLOv8,b  ByteTrack,class,8,2,0.5
+YOLOv8,b  ByteTrack,class,class 3,5,0.4
+YOLOv8,b  ByteTrack,class,class 4,11,0.5454545454545454
+YOLOv8,b  ByteTrack,class,class 5,1,0.0
+YOLOv8,b  ByteTrack,class,class 6,230,0.5869565217391305
+YOLOv8,"c  ByteTrack, no 2nd round",depth,full,140,0.3
+YOLOv8,"c  ByteTrack, no 2nd round",depth,partial,340,0.7323529411764705
+YOLOv8,"c  ByteTrack, no 2nd round",length,1-5,136,0.8308823529411765
+YOLOv8,"c  ByteTrack, no 2nd round",length,16-30,81,0.6049382716049383
+YOLOv8,"c  ByteTrack, no 2nd round",length,6-15,121,0.7851239669421488
+YOLOv8,"c  ByteTrack, no 2nd round",length,>30,142,0.23943661971830985
+YOLOv8,"c  ByteTrack, no 2nd round",class,1,285,0.6070175438596491
+YOLOv8,"c  ByteTrack, no 2nd round",class,7,5,0.6
+YOLOv8,"c  ByteTrack, no 2nd round",class,8,1,0.0
+YOLOv8,"c  ByteTrack, no 2nd round",class,class 3,5,0.2
+YOLOv8,"c  ByteTrack, no 2nd round",class,class 4,8,0.75
+YOLOv8,"c  ByteTrack, no 2nd round",class,class 5,1,0.0
+YOLOv8,"c  ByteTrack, no 2nd round",class,class 6,175,0.6171428571428571
+YOLOv8,o  OC-SORT,depth,full,137,0.35036496350364965
+YOLOv8,o  OC-SORT,depth,partial,310,0.7483870967741936
+YOLOv8,o  OC-SORT,length,1-5,126,0.8253968253968254
+YOLOv8,o  OC-SORT,length,16-30,75,0.68
+YOLOv8,o  OC-SORT,length,6-15,114,0.7719298245614035
+YOLOv8,o  OC-SORT,length,>30,132,0.2803030303030303
+YOLOv8,o  OC-SORT,class,1,254,0.594488188976378
+YOLOv8,o  OC-SORT,class,7,6,0.3333333333333333
+YOLOv8,o  OC-SORT,class,8,1,0.0
+YOLOv8,o  OC-SORT,class,class 3,5,0.2
+YOLOv8,o  OC-SORT,class,class 4,8,0.75
+YOLOv8,o  OC-SORT,class,class 5,1,0.0
+YOLOv8,o  OC-SORT,class,class 6,172,0.6976744186046512
+oracle,a  SORT,depth,full,254,0.04330708661417323
+oracle,a  SORT,depth,partial,668,0.0718562874251497
+oracle,a  SORT,length,1-5,231,0.24242424242424243
+oracle,a  SORT,length,16-30,154,0.006493506493506494
+oracle,a  SORT,length,6-15,209,0.0
+oracle,a  SORT,length,>30,328,0.006097560975609756
+oracle,a  SORT,class,1,447,0.07606263982102908
+oracle,a  SORT,class,14,21,0.047619047619047616
+oracle,a  SORT,class,7,39,0.0
+oracle,a  SORT,class,8,7,0.2857142857142857
+oracle,a  SORT,class,class 3,7,0.0
+oracle,a  SORT,class,class 4,13,0.07692307692307693
+oracle,a  SORT,class,class 5,1,0.0
+oracle,a  SORT,class,class 6,387,0.05426356589147287
+oracle,"a' SORT, matched lifetime",depth,full,255,0.22745098039215686
+oracle,"a' SORT, matched lifetime",depth,partial,672,0.6235119047619048
+oracle,"a' SORT, matched lifetime",length,1-5,232,0.8318965517241379
+oracle,"a' SORT, matched lifetime",length,16-30,157,0.6369426751592356
+oracle,"a' SORT, matched lifetime",length,6-15,210,0.8571428571428571
+oracle,"a' SORT, matched lifetime",length,>30,328,0.012195121951219513
+oracle,"a' SORT, matched lifetime",class,1,447,0.5771812080536913
+oracle,"a' SORT, matched lifetime",class,14,21,0.3333333333333333
+oracle,"a' SORT, matched lifetime",class,7,39,0.46153846153846156
+oracle,"a' SORT, matched lifetime",class,8,7,0.5714285714285714
+oracle,"a' SORT, matched lifetime",class,class 3,7,0.42857142857142855
+oracle,"a' SORT, matched lifetime",class,class 4,14,0.42857142857142855
+oracle,"a' SORT, matched lifetime",class,class 5,1,1.0
+oracle,"a' SORT, matched lifetime",class,class 6,391,0.46035805626598464
+oracle,b  ByteTrack,depth,full,271,0.26199261992619927
+oracle,b  ByteTrack,depth,partial,710,0.6563380281690141
+oracle,b  ByteTrack,length,1-5,254,0.8818897637795275
+oracle,b  ByteTrack,length,16-30,160,0.68125
+oracle,b  ByteTrack,length,6-15,221,0.8597285067873304
+oracle,b  ByteTrack,length,>30,346,0.04046242774566474
+oracle,b  ByteTrack,class,1,478,0.5983263598326359
+oracle,b  ByteTrack,class,14,25,0.52
+oracle,b  ByteTrack,class,7,40,0.475
+oracle,b  ByteTrack,class,8,7,0.5714285714285714
+oracle,b  ByteTrack,class,class 3,7,0.42857142857142855
+oracle,b  ByteTrack,class,class 4,14,0.5
+oracle,b  ByteTrack,class,class 5,1,1.0
+oracle,b  ByteTrack,class,class 6,409,0.49877750611246946
+oracle,"c  ByteTrack, no 2nd round",depth,full,271,0.26199261992619927
+oracle,"c  ByteTrack, no 2nd round",depth,partial,710,0.6563380281690141
+oracle,"c  ByteTrack, no 2nd round",length,1-5,254,0.8818897637795275
+oracle,"c  ByteTrack, no 2nd round",length,16-30,160,0.68125
+oracle,"c  ByteTrack, no 2nd round",length,6-15,221,0.8597285067873304
+oracle,"c  ByteTrack, no 2nd round",length,>30,346,0.04046242774566474
+oracle,"c  ByteTrack, no 2nd round",class,1,478,0.5983263598326359
+oracle,"c  ByteTrack, no 2nd round",class,14,25,0.52
+oracle,"c  ByteTrack, no 2nd round",class,7,40,0.475
+oracle,"c  ByteTrack, no 2nd round",class,8,7,0.5714285714285714
+oracle,"c  ByteTrack, no 2nd round",class,class 3,7,0.42857142857142855
+oracle,"c  ByteTrack, no 2nd round",class,class 4,14,0.5
+oracle,"c  ByteTrack, no 2nd round",class,class 5,1,1.0
+oracle,"c  ByteTrack, no 2nd round",class,class 6,409,0.49877750611246946
+oracle,o  OC-SORT,depth,full,256,0.24609375
+oracle,o  OC-SORT,depth,partial,674,0.6261127596439169
+oracle,o  OC-SORT,length,1-5,236,0.8305084745762712
+oracle,o  OC-SORT,length,16-30,156,0.6538461538461539
+oracle,o  OC-SORT,length,6-15,211,0.8672985781990521
+oracle,o  OC-SORT,length,>30,327,0.012232415902140673
+oracle,o  OC-SORT,class,1,449,0.5879732739420935
+oracle,o  OC-SORT,class,14,22,0.3181818181818182
+oracle,o  OC-SORT,class,7,39,0.46153846153846156
+oracle,o  OC-SORT,class,8,7,0.5714285714285714
+oracle,o  OC-SORT,class,class 3,7,0.42857142857142855
+oracle,o  OC-SORT,class,class 4,14,0.42857142857142855
+oracle,o  OC-SORT,class,class 5,1,1.0
+oracle,o  OC-SORT,class,class 6,391,0.46547314578005117

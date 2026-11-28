@@ -1,0 +1,2323 @@
+seq,gt_id,cls,k,arm,outcome
+task_day_left_turn,116,2,0,"SORT, default (1 frame)",kept
+task_day_left_turn,116,2,0,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,116,2,0,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,116,2,0,"SORT, 90 frames",kept
+task_day_left_turn,116,2,0,"ByteTrack, 90 frames",kept
+task_day_left_turn,116,2,0,"OC-SORT, 90 frames",kept
+task_day_left_turn,116,2,2,"SORT, default (1 frame)",switched
+task_day_left_turn,116,2,2,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,116,2,2,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,116,2,2,"SORT, 90 frames",kept
+task_day_left_turn,116,2,2,"ByteTrack, 90 frames",kept
+task_day_left_turn,116,2,2,"OC-SORT, 90 frames",kept
+task_day_left_turn,116,2,5,"SORT, default (1 frame)",switched
+task_day_left_turn,116,2,5,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,116,2,5,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,116,2,5,"SORT, 90 frames",kept
+task_day_left_turn,116,2,5,"ByteTrack, 90 frames",kept
+task_day_left_turn,116,2,5,"OC-SORT, 90 frames",kept
+task_day_left_turn,116,2,10,"SORT, default (1 frame)",switched
+task_day_left_turn,116,2,10,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,116,2,10,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,116,2,10,"SORT, 90 frames",kept
+task_day_left_turn,116,2,10,"ByteTrack, 90 frames",kept
+task_day_left_turn,116,2,10,"OC-SORT, 90 frames",kept
+task_day_left_turn,116,2,20,"SORT, default (1 frame)",switched
+task_day_left_turn,116,2,20,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,116,2,20,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,116,2,20,"SORT, 90 frames",kept
+task_day_left_turn,116,2,20,"ByteTrack, 90 frames",kept
+task_day_left_turn,116,2,20,"OC-SORT, 90 frames",kept
+task_day_left_turn,116,2,30,"SORT, default (1 frame)",switched
+task_day_left_turn,116,2,30,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,116,2,30,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,116,2,30,"SORT, 90 frames",kept
+task_day_left_turn,116,2,30,"ByteTrack, 90 frames",kept
+task_day_left_turn,116,2,30,"OC-SORT, 90 frames",kept
+task_day_left_turn,116,2,60,"SORT, default (1 frame)",switched
+task_day_left_turn,116,2,60,"ByteTrack, default (30 frames)",switched
+task_day_left_turn,116,2,60,"OC-SORT, matched (30 frames)",switched
+task_day_left_turn,116,2,60,"SORT, 90 frames",switched
+task_day_left_turn,116,2,60,"ByteTrack, 90 frames",switched
+task_day_left_turn,116,2,60,"OC-SORT, 90 frames",switched
+task_day_left_turn,111,2,0,"SORT, default (1 frame)",kept
+task_day_left_turn,111,2,0,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,111,2,0,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,111,2,0,"SORT, 90 frames",kept
+task_day_left_turn,111,2,0,"ByteTrack, 90 frames",kept
+task_day_left_turn,111,2,0,"OC-SORT, 90 frames",kept
+task_day_left_turn,111,2,2,"SORT, default (1 frame)",switched
+task_day_left_turn,111,2,2,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,111,2,2,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,111,2,2,"SORT, 90 frames",kept
+task_day_left_turn,111,2,2,"ByteTrack, 90 frames",kept
+task_day_left_turn,111,2,2,"OC-SORT, 90 frames",kept
+task_day_left_turn,111,2,5,"SORT, default (1 frame)",switched
+task_day_left_turn,111,2,5,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,111,2,5,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,111,2,5,"SORT, 90 frames",kept
+task_day_left_turn,111,2,5,"ByteTrack, 90 frames",kept
+task_day_left_turn,111,2,5,"OC-SORT, 90 frames",kept
+task_day_left_turn,111,2,10,"SORT, default (1 frame)",switched
+task_day_left_turn,111,2,10,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,111,2,10,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,111,2,10,"SORT, 90 frames",kept
+task_day_left_turn,111,2,10,"ByteTrack, 90 frames",kept
+task_day_left_turn,111,2,10,"OC-SORT, 90 frames",kept
+task_day_left_turn,111,2,20,"SORT, default (1 frame)",switched
+task_day_left_turn,111,2,20,"ByteTrack, default (30 frames)",switched
+task_day_left_turn,111,2,20,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,111,2,20,"SORT, 90 frames",kept
+task_day_left_turn,111,2,20,"ByteTrack, 90 frames",switched
+task_day_left_turn,111,2,20,"OC-SORT, 90 frames",kept
+task_day_left_turn,111,2,30,"SORT, default (1 frame)",switched
+task_day_left_turn,111,2,30,"ByteTrack, default (30 frames)",switched
+task_day_left_turn,111,2,30,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,111,2,30,"SORT, 90 frames",kept
+task_day_left_turn,111,2,30,"ByteTrack, 90 frames",switched
+task_day_left_turn,111,2,30,"OC-SORT, 90 frames",kept
+task_day_left_turn,111,2,60,"SORT, default (1 frame)",switched
+task_day_left_turn,111,2,60,"ByteTrack, default (30 frames)",switched
+task_day_left_turn,111,2,60,"OC-SORT, matched (30 frames)",switched
+task_day_left_turn,111,2,60,"SORT, 90 frames",switched
+task_day_left_turn,111,2,60,"ByteTrack, 90 frames",switched
+task_day_left_turn,111,2,60,"OC-SORT, 90 frames",switched
+task_day_left_turn,60,3,0,"SORT, default (1 frame)",kept
+task_day_left_turn,60,3,0,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,60,3,0,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,60,3,0,"SORT, 90 frames",kept
+task_day_left_turn,60,3,0,"ByteTrack, 90 frames",kept
+task_day_left_turn,60,3,0,"OC-SORT, 90 frames",kept
+task_day_left_turn,60,3,2,"SORT, default (1 frame)",switched
+task_day_left_turn,60,3,2,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,60,3,2,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,60,3,2,"SORT, 90 frames",kept
+task_day_left_turn,60,3,2,"ByteTrack, 90 frames",kept
+task_day_left_turn,60,3,2,"OC-SORT, 90 frames",kept
+task_day_left_turn,60,3,5,"SORT, default (1 frame)",switched
+task_day_left_turn,60,3,5,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,60,3,5,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,60,3,5,"SORT, 90 frames",kept
+task_day_left_turn,60,3,5,"ByteTrack, 90 frames",kept
+task_day_left_turn,60,3,5,"OC-SORT, 90 frames",kept
+task_day_left_turn,60,3,10,"SORT, default (1 frame)",switched
+task_day_left_turn,60,3,10,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,60,3,10,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,60,3,10,"SORT, 90 frames",kept
+task_day_left_turn,60,3,10,"ByteTrack, 90 frames",kept
+task_day_left_turn,60,3,10,"OC-SORT, 90 frames",kept
+task_day_left_turn,60,3,20,"SORT, default (1 frame)",switched
+task_day_left_turn,60,3,20,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,60,3,20,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,60,3,20,"SORT, 90 frames",kept
+task_day_left_turn,60,3,20,"ByteTrack, 90 frames",kept
+task_day_left_turn,60,3,20,"OC-SORT, 90 frames",kept
+task_day_left_turn,60,3,30,"SORT, default (1 frame)",switched
+task_day_left_turn,60,3,30,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,60,3,30,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,60,3,30,"SORT, 90 frames",kept
+task_day_left_turn,60,3,30,"ByteTrack, 90 frames",kept
+task_day_left_turn,60,3,30,"OC-SORT, 90 frames",kept
+task_day_left_turn,60,3,60,"SORT, default (1 frame)",switched
+task_day_left_turn,60,3,60,"ByteTrack, default (30 frames)",switched
+task_day_left_turn,60,3,60,"OC-SORT, matched (30 frames)",switched
+task_day_left_turn,60,3,60,"SORT, 90 frames",switched
+task_day_left_turn,60,3,60,"ByteTrack, 90 frames",switched
+task_day_left_turn,60,3,60,"OC-SORT, 90 frames",switched
+task_day_left_turn,29,3,0,"SORT, default (1 frame)",kept
+task_day_left_turn,29,3,0,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,29,3,0,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,29,3,0,"SORT, 90 frames",kept
+task_day_left_turn,29,3,0,"ByteTrack, 90 frames",kept
+task_day_left_turn,29,3,0,"OC-SORT, 90 frames",kept
+task_day_left_turn,29,3,2,"SORT, default (1 frame)",switched
+task_day_left_turn,29,3,2,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,29,3,2,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,29,3,2,"SORT, 90 frames",kept
+task_day_left_turn,29,3,2,"ByteTrack, 90 frames",kept
+task_day_left_turn,29,3,2,"OC-SORT, 90 frames",kept
+task_day_left_turn,29,3,5,"SORT, default (1 frame)",switched
+task_day_left_turn,29,3,5,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,29,3,5,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,29,3,5,"SORT, 90 frames",kept
+task_day_left_turn,29,3,5,"ByteTrack, 90 frames",kept
+task_day_left_turn,29,3,5,"OC-SORT, 90 frames",kept
+task_day_left_turn,29,3,10,"SORT, default (1 frame)",switched
+task_day_left_turn,29,3,10,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,29,3,10,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,29,3,10,"SORT, 90 frames",kept
+task_day_left_turn,29,3,10,"ByteTrack, 90 frames",kept
+task_day_left_turn,29,3,10,"OC-SORT, 90 frames",kept
+task_day_left_turn,29,3,20,"SORT, default (1 frame)",switched
+task_day_left_turn,29,3,20,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,29,3,20,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,29,3,20,"SORT, 90 frames",kept
+task_day_left_turn,29,3,20,"ByteTrack, 90 frames",kept
+task_day_left_turn,29,3,20,"OC-SORT, 90 frames",kept
+task_day_left_turn,29,3,30,"SORT, default (1 frame)",switched
+task_day_left_turn,29,3,30,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,29,3,30,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,29,3,30,"SORT, 90 frames",kept
+task_day_left_turn,29,3,30,"ByteTrack, 90 frames",kept
+task_day_left_turn,29,3,30,"OC-SORT, 90 frames",kept
+task_day_left_turn,29,3,60,"SORT, default (1 frame)",switched
+task_day_left_turn,29,3,60,"ByteTrack, default (30 frames)",switched
+task_day_left_turn,29,3,60,"OC-SORT, matched (30 frames)",switched
+task_day_left_turn,29,3,60,"SORT, 90 frames",kept
+task_day_left_turn,29,3,60,"ByteTrack, 90 frames",kept
+task_day_left_turn,29,3,60,"OC-SORT, 90 frames",kept
+task_day_left_turn,31,3,0,"SORT, default (1 frame)",kept
+task_day_left_turn,31,3,0,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,31,3,0,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,31,3,0,"SORT, 90 frames",kept
+task_day_left_turn,31,3,0,"ByteTrack, 90 frames",kept
+task_day_left_turn,31,3,0,"OC-SORT, 90 frames",kept
+task_day_left_turn,31,3,2,"SORT, default (1 frame)",switched
+task_day_left_turn,31,3,2,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,31,3,2,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,31,3,2,"SORT, 90 frames",kept
+task_day_left_turn,31,3,2,"ByteTrack, 90 frames",kept
+task_day_left_turn,31,3,2,"OC-SORT, 90 frames",kept
+task_day_left_turn,31,3,5,"SORT, default (1 frame)",switched
+task_day_left_turn,31,3,5,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,31,3,5,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,31,3,5,"SORT, 90 frames",kept
+task_day_left_turn,31,3,5,"ByteTrack, 90 frames",kept
+task_day_left_turn,31,3,5,"OC-SORT, 90 frames",kept
+task_day_left_turn,31,3,10,"SORT, default (1 frame)",switched
+task_day_left_turn,31,3,10,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,31,3,10,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,31,3,10,"SORT, 90 frames",kept
+task_day_left_turn,31,3,10,"ByteTrack, 90 frames",kept
+task_day_left_turn,31,3,10,"OC-SORT, 90 frames",kept
+task_day_left_turn,31,3,20,"SORT, default (1 frame)",switched
+task_day_left_turn,31,3,20,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,31,3,20,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,31,3,20,"SORT, 90 frames",kept
+task_day_left_turn,31,3,20,"ByteTrack, 90 frames",kept
+task_day_left_turn,31,3,20,"OC-SORT, 90 frames",kept
+task_day_left_turn,31,3,30,"SORT, default (1 frame)",switched
+task_day_left_turn,31,3,30,"ByteTrack, default (30 frames)",kept
+task_day_left_turn,31,3,30,"OC-SORT, matched (30 frames)",kept
+task_day_left_turn,31,3,30,"SORT, 90 frames",kept
+task_day_left_turn,31,3,30,"ByteTrack, 90 frames",kept
+task_day_left_turn,31,3,30,"OC-SORT, 90 frames",kept
+task_day_left_turn,31,3,60,"SORT, default (1 frame)",switched
+task_day_left_turn,31,3,60,"ByteTrack, default (30 frames)",switched
+task_day_left_turn,31,3,60,"OC-SORT, matched (30 frames)",switched
+task_day_left_turn,31,3,60,"SORT, 90 frames",switched
+task_day_left_turn,31,3,60,"ByteTrack, 90 frames",switched
+task_day_left_turn,31,3,60,"OC-SORT, 90 frames",switched
+task_day_occlusion,55,1,0,"SORT, default (1 frame)",kept
+task_day_occlusion,55,1,0,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,55,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,55,1,0,"SORT, 90 frames",kept
+task_day_occlusion,55,1,0,"ByteTrack, 90 frames",kept
+task_day_occlusion,55,1,0,"OC-SORT, 90 frames",kept
+task_day_occlusion,55,1,2,"SORT, default (1 frame)",switched
+task_day_occlusion,55,1,2,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,55,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,55,1,2,"SORT, 90 frames",kept
+task_day_occlusion,55,1,2,"ByteTrack, 90 frames",kept
+task_day_occlusion,55,1,2,"OC-SORT, 90 frames",kept
+task_day_occlusion,55,1,5,"SORT, default (1 frame)",switched
+task_day_occlusion,55,1,5,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,55,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,55,1,5,"SORT, 90 frames",kept
+task_day_occlusion,55,1,5,"ByteTrack, 90 frames",kept
+task_day_occlusion,55,1,5,"OC-SORT, 90 frames",kept
+task_day_occlusion,55,1,10,"SORT, default (1 frame)",switched
+task_day_occlusion,55,1,10,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,55,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,55,1,10,"SORT, 90 frames",kept
+task_day_occlusion,55,1,10,"ByteTrack, 90 frames",kept
+task_day_occlusion,55,1,10,"OC-SORT, 90 frames",kept
+task_day_occlusion,55,1,20,"SORT, default (1 frame)",switched
+task_day_occlusion,55,1,20,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,55,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,55,1,20,"SORT, 90 frames",kept
+task_day_occlusion,55,1,20,"ByteTrack, 90 frames",kept
+task_day_occlusion,55,1,20,"OC-SORT, 90 frames",kept
+task_day_occlusion,55,1,30,"SORT, default (1 frame)",switched
+task_day_occlusion,55,1,30,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,55,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,55,1,30,"SORT, 90 frames",kept
+task_day_occlusion,55,1,30,"ByteTrack, 90 frames",kept
+task_day_occlusion,55,1,30,"OC-SORT, 90 frames",kept
+task_day_occlusion,55,1,60,"SORT, default (1 frame)",switched
+task_day_occlusion,55,1,60,"ByteTrack, default (30 frames)",switched
+task_day_occlusion,55,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_occlusion,55,1,60,"SORT, 90 frames",kept
+task_day_occlusion,55,1,60,"ByteTrack, 90 frames",kept
+task_day_occlusion,55,1,60,"OC-SORT, 90 frames",kept
+task_day_occlusion,46,1,0,"SORT, default (1 frame)",kept
+task_day_occlusion,46,1,0,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,46,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,46,1,0,"SORT, 90 frames",kept
+task_day_occlusion,46,1,0,"ByteTrack, 90 frames",kept
+task_day_occlusion,46,1,0,"OC-SORT, 90 frames",kept
+task_day_occlusion,46,1,2,"SORT, default (1 frame)",switched
+task_day_occlusion,46,1,2,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,46,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,46,1,2,"SORT, 90 frames",kept
+task_day_occlusion,46,1,2,"ByteTrack, 90 frames",kept
+task_day_occlusion,46,1,2,"OC-SORT, 90 frames",kept
+task_day_occlusion,46,1,5,"SORT, default (1 frame)",switched
+task_day_occlusion,46,1,5,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,46,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,46,1,5,"SORT, 90 frames",kept
+task_day_occlusion,46,1,5,"ByteTrack, 90 frames",kept
+task_day_occlusion,46,1,5,"OC-SORT, 90 frames",kept
+task_day_occlusion,46,1,10,"SORT, default (1 frame)",switched
+task_day_occlusion,46,1,10,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,46,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,46,1,10,"SORT, 90 frames",kept
+task_day_occlusion,46,1,10,"ByteTrack, 90 frames",kept
+task_day_occlusion,46,1,10,"OC-SORT, 90 frames",kept
+task_day_occlusion,46,1,20,"SORT, default (1 frame)",switched
+task_day_occlusion,46,1,20,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,46,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,46,1,20,"SORT, 90 frames",kept
+task_day_occlusion,46,1,20,"ByteTrack, 90 frames",kept
+task_day_occlusion,46,1,20,"OC-SORT, 90 frames",kept
+task_day_occlusion,46,1,30,"SORT, default (1 frame)",switched
+task_day_occlusion,46,1,30,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,46,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,46,1,30,"SORT, 90 frames",kept
+task_day_occlusion,46,1,30,"ByteTrack, 90 frames",kept
+task_day_occlusion,46,1,30,"OC-SORT, 90 frames",kept
+task_day_occlusion,46,1,60,"SORT, default (1 frame)",switched
+task_day_occlusion,46,1,60,"ByteTrack, default (30 frames)",switched
+task_day_occlusion,46,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_occlusion,46,1,60,"SORT, 90 frames",kept
+task_day_occlusion,46,1,60,"ByteTrack, 90 frames",kept
+task_day_occlusion,46,1,60,"OC-SORT, 90 frames",kept
+task_day_occlusion,47,1,0,"SORT, default (1 frame)",kept
+task_day_occlusion,47,1,0,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,47,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,47,1,0,"SORT, 90 frames",kept
+task_day_occlusion,47,1,0,"ByteTrack, 90 frames",kept
+task_day_occlusion,47,1,0,"OC-SORT, 90 frames",kept
+task_day_occlusion,47,1,2,"SORT, default (1 frame)",switched
+task_day_occlusion,47,1,2,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,47,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,47,1,2,"SORT, 90 frames",kept
+task_day_occlusion,47,1,2,"ByteTrack, 90 frames",kept
+task_day_occlusion,47,1,2,"OC-SORT, 90 frames",kept
+task_day_occlusion,47,1,5,"SORT, default (1 frame)",switched
+task_day_occlusion,47,1,5,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,47,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,47,1,5,"SORT, 90 frames",kept
+task_day_occlusion,47,1,5,"ByteTrack, 90 frames",kept
+task_day_occlusion,47,1,5,"OC-SORT, 90 frames",kept
+task_day_occlusion,47,1,10,"SORT, default (1 frame)",switched
+task_day_occlusion,47,1,10,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,47,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,47,1,10,"SORT, 90 frames",kept
+task_day_occlusion,47,1,10,"ByteTrack, 90 frames",kept
+task_day_occlusion,47,1,10,"OC-SORT, 90 frames",kept
+task_day_occlusion,47,1,20,"SORT, default (1 frame)",switched
+task_day_occlusion,47,1,20,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,47,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,47,1,20,"SORT, 90 frames",kept
+task_day_occlusion,47,1,20,"ByteTrack, 90 frames",kept
+task_day_occlusion,47,1,20,"OC-SORT, 90 frames",kept
+task_day_occlusion,47,1,30,"SORT, default (1 frame)",switched
+task_day_occlusion,47,1,30,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,47,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,47,1,30,"SORT, 90 frames",kept
+task_day_occlusion,47,1,30,"ByteTrack, 90 frames",kept
+task_day_occlusion,47,1,30,"OC-SORT, 90 frames",kept
+task_day_occlusion,47,1,60,"SORT, default (1 frame)",switched
+task_day_occlusion,47,1,60,"ByteTrack, default (30 frames)",switched
+task_day_occlusion,47,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_occlusion,47,1,60,"SORT, 90 frames",kept
+task_day_occlusion,47,1,60,"ByteTrack, 90 frames",kept
+task_day_occlusion,47,1,60,"OC-SORT, 90 frames",kept
+task_day_occlusion,101,1,0,"SORT, default (1 frame)",kept
+task_day_occlusion,101,1,0,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,101,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,101,1,0,"SORT, 90 frames",kept
+task_day_occlusion,101,1,0,"ByteTrack, 90 frames",kept
+task_day_occlusion,101,1,0,"OC-SORT, 90 frames",kept
+task_day_occlusion,101,1,2,"SORT, default (1 frame)",switched
+task_day_occlusion,101,1,2,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,101,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,101,1,2,"SORT, 90 frames",kept
+task_day_occlusion,101,1,2,"ByteTrack, 90 frames",kept
+task_day_occlusion,101,1,2,"OC-SORT, 90 frames",kept
+task_day_occlusion,101,1,5,"SORT, default (1 frame)",switched
+task_day_occlusion,101,1,5,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,101,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,101,1,5,"SORT, 90 frames",kept
+task_day_occlusion,101,1,5,"ByteTrack, 90 frames",kept
+task_day_occlusion,101,1,5,"OC-SORT, 90 frames",kept
+task_day_occlusion,101,1,10,"SORT, default (1 frame)",switched
+task_day_occlusion,101,1,10,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,101,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,101,1,10,"SORT, 90 frames",kept
+task_day_occlusion,101,1,10,"ByteTrack, 90 frames",kept
+task_day_occlusion,101,1,10,"OC-SORT, 90 frames",kept
+task_day_occlusion,101,1,20,"SORT, default (1 frame)",switched
+task_day_occlusion,101,1,20,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,101,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,101,1,20,"SORT, 90 frames",kept
+task_day_occlusion,101,1,20,"ByteTrack, 90 frames",kept
+task_day_occlusion,101,1,20,"OC-SORT, 90 frames",kept
+task_day_occlusion,101,1,30,"SORT, default (1 frame)",switched
+task_day_occlusion,101,1,30,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,101,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,101,1,30,"SORT, 90 frames",kept
+task_day_occlusion,101,1,30,"ByteTrack, 90 frames",kept
+task_day_occlusion,101,1,30,"OC-SORT, 90 frames",kept
+task_day_occlusion,111,1,0,"SORT, default (1 frame)",kept
+task_day_occlusion,111,1,0,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,111,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,111,1,0,"SORT, 90 frames",kept
+task_day_occlusion,111,1,0,"ByteTrack, 90 frames",kept
+task_day_occlusion,111,1,0,"OC-SORT, 90 frames",kept
+task_day_occlusion,111,1,2,"SORT, default (1 frame)",switched
+task_day_occlusion,111,1,2,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,111,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,111,1,2,"SORT, 90 frames",kept
+task_day_occlusion,111,1,2,"ByteTrack, 90 frames",kept
+task_day_occlusion,111,1,2,"OC-SORT, 90 frames",kept
+task_day_occlusion,111,1,5,"SORT, default (1 frame)",switched
+task_day_occlusion,111,1,5,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,111,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,111,1,5,"SORT, 90 frames",kept
+task_day_occlusion,111,1,5,"ByteTrack, 90 frames",kept
+task_day_occlusion,111,1,5,"OC-SORT, 90 frames",kept
+task_day_occlusion,111,1,10,"SORT, default (1 frame)",switched
+task_day_occlusion,111,1,10,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,111,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,111,1,10,"SORT, 90 frames",kept
+task_day_occlusion,111,1,10,"ByteTrack, 90 frames",kept
+task_day_occlusion,111,1,10,"OC-SORT, 90 frames",kept
+task_day_occlusion,111,1,20,"SORT, default (1 frame)",switched
+task_day_occlusion,111,1,20,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,111,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,111,1,20,"SORT, 90 frames",kept
+task_day_occlusion,111,1,20,"ByteTrack, 90 frames",kept
+task_day_occlusion,111,1,20,"OC-SORT, 90 frames",kept
+task_day_occlusion,111,1,30,"SORT, default (1 frame)",switched
+task_day_occlusion,111,1,30,"ByteTrack, default (30 frames)",kept
+task_day_occlusion,111,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_occlusion,111,1,30,"SORT, 90 frames",kept
+task_day_occlusion,111,1,30,"ByteTrack, 90 frames",kept
+task_day_occlusion,111,1,30,"OC-SORT, 90 frames",kept
+task_day_occlusion,111,1,60,"SORT, default (1 frame)",switched
+task_day_occlusion,111,1,60,"ByteTrack, default (30 frames)",switched
+task_day_occlusion,111,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_occlusion,111,1,60,"SORT, 90 frames",kept
+task_day_occlusion,111,1,60,"ByteTrack, 90 frames",kept
+task_day_occlusion,111,1,60,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,109,1,0,"SORT, default (1 frame)",kept
+task_day_pedestrian_crossing,109,1,0,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,109,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,109,1,0,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,109,1,0,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,109,1,0,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,109,1,2,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,109,1,2,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,109,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,109,1,2,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,109,1,2,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,109,1,2,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,109,1,5,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,109,1,5,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,109,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,109,1,5,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,109,1,5,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,109,1,5,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,109,1,10,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,109,1,10,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,109,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,109,1,10,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,109,1,10,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,109,1,10,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,0,"SORT, default (1 frame)",kept
+task_day_pedestrian_crossing,127,1,0,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,127,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,127,1,0,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,0,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,127,1,0,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,2,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,127,1,2,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,127,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,127,1,2,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,2,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,127,1,2,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,5,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,127,1,5,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,127,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,127,1,5,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,5,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,127,1,5,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,10,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,127,1,10,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,127,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,127,1,10,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,10,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,127,1,10,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,20,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,127,1,20,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,127,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,127,1,20,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,20,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,127,1,20,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,30,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,127,1,30,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,127,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,127,1,30,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,30,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,127,1,30,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,127,1,60,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,127,1,60,"ByteTrack, default (30 frames)",switched
+task_day_pedestrian_crossing,127,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_pedestrian_crossing,127,1,60,"SORT, 90 frames",switched
+task_day_pedestrian_crossing,127,1,60,"ByteTrack, 90 frames",switched
+task_day_pedestrian_crossing,127,1,60,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,0,"SORT, default (1 frame)",kept
+task_day_pedestrian_crossing,99,1,0,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,99,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,99,1,0,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,0,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,99,1,0,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,2,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,99,1,2,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,99,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,99,1,2,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,2,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,99,1,2,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,5,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,99,1,5,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,99,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,99,1,5,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,5,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,99,1,5,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,10,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,99,1,10,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,99,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,99,1,10,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,10,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,99,1,10,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,20,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,99,1,20,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,99,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,99,1,20,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,20,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,99,1,20,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,30,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,99,1,30,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,99,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,99,1,30,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,30,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,99,1,30,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,60,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,99,1,60,"ByteTrack, default (30 frames)",switched
+task_day_pedestrian_crossing,99,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_pedestrian_crossing,99,1,60,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,99,1,60,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,99,1,60,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,0,"SORT, default (1 frame)",kept
+task_day_pedestrian_crossing,27,1,0,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,27,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,27,1,0,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,0,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,27,1,0,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,2,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,27,1,2,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,27,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,27,1,2,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,2,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,27,1,2,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,5,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,27,1,5,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,27,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,27,1,5,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,5,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,27,1,5,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,10,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,27,1,10,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,27,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,27,1,10,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,10,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,27,1,10,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,20,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,27,1,20,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,27,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,27,1,20,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,20,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,27,1,20,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,27,1,60,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,27,1,60,"ByteTrack, default (30 frames)",switched
+task_day_pedestrian_crossing,27,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_pedestrian_crossing,27,1,60,"SORT, 90 frames",switched
+task_day_pedestrian_crossing,27,1,60,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,27,1,60,"OC-SORT, 90 frames",switched
+task_day_pedestrian_crossing,40,1,0,"SORT, default (1 frame)",kept
+task_day_pedestrian_crossing,40,1,0,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,40,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,40,1,0,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,0,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,40,1,0,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,2,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,40,1,2,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,40,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,40,1,2,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,2,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,40,1,2,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,5,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,40,1,5,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,40,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,40,1,5,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,5,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,40,1,5,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,10,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,40,1,10,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,40,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,40,1,10,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,10,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,40,1,10,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,20,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,40,1,20,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,40,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,40,1,20,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,20,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,40,1,20,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,30,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,40,1,30,"ByteTrack, default (30 frames)",kept
+task_day_pedestrian_crossing,40,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_pedestrian_crossing,40,1,30,"SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,30,"ByteTrack, 90 frames",kept
+task_day_pedestrian_crossing,40,1,30,"OC-SORT, 90 frames",kept
+task_day_pedestrian_crossing,40,1,60,"SORT, default (1 frame)",switched
+task_day_pedestrian_crossing,40,1,60,"ByteTrack, default (30 frames)",switched
+task_day_pedestrian_crossing,40,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_pedestrian_crossing,40,1,60,"SORT, 90 frames",switched
+task_day_pedestrian_crossing,40,1,60,"ByteTrack, 90 frames",switched
+task_day_pedestrian_crossing,40,1,60,"OC-SORT, 90 frames",switched
+task_day_right_turn,112,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn,112,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,112,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,112,1,0,"SORT, 90 frames",kept
+task_day_right_turn,112,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn,112,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn,112,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn,112,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,112,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,112,1,2,"SORT, 90 frames",kept
+task_day_right_turn,112,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn,112,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn,112,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn,112,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,112,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,112,1,5,"SORT, 90 frames",kept
+task_day_right_turn,112,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn,112,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn,112,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn,112,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,112,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,112,1,10,"SORT, 90 frames",kept
+task_day_right_turn,112,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn,112,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn,112,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn,112,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,112,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,112,1,20,"SORT, 90 frames",kept
+task_day_right_turn,112,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn,112,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn,112,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn,112,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,112,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,112,1,30,"SORT, 90 frames",kept
+task_day_right_turn,112,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn,112,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn,112,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn,112,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn,112,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn,112,1,60,"SORT, 90 frames",kept
+task_day_right_turn,112,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn,112,1,60,"OC-SORT, 90 frames",kept
+task_day_right_turn,39,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn,39,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,39,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,39,1,0,"SORT, 90 frames",kept
+task_day_right_turn,39,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn,39,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn,39,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn,39,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,39,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,39,1,2,"SORT, 90 frames",kept
+task_day_right_turn,39,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn,39,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn,39,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn,39,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,39,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,39,1,5,"SORT, 90 frames",kept
+task_day_right_turn,39,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn,39,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn,39,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn,39,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,39,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,39,1,10,"SORT, 90 frames",kept
+task_day_right_turn,39,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn,39,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn,39,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn,39,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,39,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,39,1,20,"SORT, 90 frames",kept
+task_day_right_turn,39,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn,39,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn,39,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn,39,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,39,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,39,1,30,"SORT, 90 frames",kept
+task_day_right_turn,39,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn,39,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn,39,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn,39,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn,39,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn,39,1,60,"SORT, 90 frames",kept
+task_day_right_turn,39,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn,39,1,60,"OC-SORT, 90 frames",kept
+task_day_right_turn,35,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn,35,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,35,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,35,1,0,"SORT, 90 frames",kept
+task_day_right_turn,35,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn,35,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn,35,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn,35,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,35,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,35,1,2,"SORT, 90 frames",kept
+task_day_right_turn,35,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn,35,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn,35,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn,35,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,35,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,35,1,5,"SORT, 90 frames",kept
+task_day_right_turn,35,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn,35,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn,35,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn,35,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,35,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,35,1,10,"SORT, 90 frames",kept
+task_day_right_turn,35,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn,35,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn,35,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn,35,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,35,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,35,1,20,"SORT, 90 frames",kept
+task_day_right_turn,35,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn,35,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn,35,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn,35,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn,35,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn,35,1,60,"SORT, 90 frames",kept
+task_day_right_turn,35,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn,35,1,60,"OC-SORT, 90 frames",kept
+task_day_right_turn,46,3,0,"SORT, default (1 frame)",kept
+task_day_right_turn,46,3,0,"ByteTrack, default (30 frames)",untracked
+task_day_right_turn,46,3,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,46,3,0,"SORT, 90 frames",kept
+task_day_right_turn,46,3,0,"ByteTrack, 90 frames",untracked
+task_day_right_turn,46,3,0,"OC-SORT, 90 frames",kept
+task_day_right_turn,46,3,2,"SORT, default (1 frame)",switched
+task_day_right_turn,46,3,2,"ByteTrack, default (30 frames)",untracked
+task_day_right_turn,46,3,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,46,3,2,"SORT, 90 frames",kept
+task_day_right_turn,46,3,2,"ByteTrack, 90 frames",untracked
+task_day_right_turn,46,3,2,"OC-SORT, 90 frames",kept
+task_day_right_turn,46,3,60,"SORT, default (1 frame)",switched
+task_day_right_turn,46,3,60,"ByteTrack, default (30 frames)",untracked
+task_day_right_turn,46,3,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn,46,3,60,"SORT, 90 frames",switched
+task_day_right_turn,46,3,60,"ByteTrack, 90 frames",untracked
+task_day_right_turn,46,3,60,"OC-SORT, 90 frames",switched
+task_day_right_turn,51,3,0,"SORT, default (1 frame)",kept
+task_day_right_turn,51,3,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,51,3,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,51,3,0,"SORT, 90 frames",kept
+task_day_right_turn,51,3,0,"ByteTrack, 90 frames",kept
+task_day_right_turn,51,3,0,"OC-SORT, 90 frames",kept
+task_day_right_turn,51,3,2,"SORT, default (1 frame)",switched
+task_day_right_turn,51,3,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,51,3,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,51,3,2,"SORT, 90 frames",kept
+task_day_right_turn,51,3,2,"ByteTrack, 90 frames",kept
+task_day_right_turn,51,3,2,"OC-SORT, 90 frames",kept
+task_day_right_turn,51,3,5,"SORT, default (1 frame)",switched
+task_day_right_turn,51,3,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,51,3,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,51,3,5,"SORT, 90 frames",kept
+task_day_right_turn,51,3,5,"ByteTrack, 90 frames",kept
+task_day_right_turn,51,3,5,"OC-SORT, 90 frames",kept
+task_day_right_turn,51,3,10,"SORT, default (1 frame)",switched
+task_day_right_turn,51,3,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,51,3,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,51,3,10,"SORT, 90 frames",kept
+task_day_right_turn,51,3,10,"ByteTrack, 90 frames",kept
+task_day_right_turn,51,3,10,"OC-SORT, 90 frames",kept
+task_day_right_turn,51,3,20,"SORT, default (1 frame)",switched
+task_day_right_turn,51,3,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,51,3,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,51,3,20,"SORT, 90 frames",kept
+task_day_right_turn,51,3,20,"ByteTrack, 90 frames",kept
+task_day_right_turn,51,3,20,"OC-SORT, 90 frames",kept
+task_day_right_turn,51,3,30,"SORT, default (1 frame)",switched
+task_day_right_turn,51,3,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn,51,3,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn,51,3,30,"SORT, 90 frames",kept
+task_day_right_turn,51,3,30,"ByteTrack, 90 frames",kept
+task_day_right_turn,51,3,30,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_occlusion,12,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,12,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,12,1,0,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,12,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,12,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,12,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,12,1,2,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,12,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,12,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,12,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,12,1,5,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,12,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,12,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,12,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,12,1,10,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,12,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,12,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,12,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,12,1,20,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,12,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,12,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,12,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,12,1,30,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,12,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,12,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,12,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn_occlusion,12,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn_occlusion,12,1,60,"SORT, 90 frames",switched
+task_day_right_turn_occlusion,12,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,12,1,60,"OC-SORT, 90 frames",switched
+task_day_right_turn_occlusion,10,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_occlusion,10,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,10,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,10,1,0,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,10,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,10,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,10,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,10,1,2,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,10,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,10,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,10,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,10,1,5,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,10,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,10,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,10,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,10,1,10,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,10,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,10,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,10,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,10,1,20,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,10,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,10,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,10,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,10,1,30,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,10,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,10,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn_occlusion,10,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn_occlusion,10,1,60,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,10,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,10,1,60,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_occlusion,11,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,11,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,11,1,0,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,11,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,11,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,11,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,11,1,2,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,11,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,11,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,11,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,11,1,5,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,11,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,11,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,11,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,11,1,10,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,11,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,11,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,11,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,11,1,20,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,11,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,11,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,11,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,11,1,30,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,11,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,11,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn_occlusion,11,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn_occlusion,11,1,60,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,11,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,11,1,60,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_occlusion,14,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,14,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,14,1,0,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,14,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,14,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,14,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,14,1,2,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,14,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,14,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,14,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,14,1,5,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,14,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,14,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,14,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,14,1,10,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,14,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,14,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,14,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,14,1,20,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,14,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,14,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,14,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,14,1,30,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,14,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,14,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn_occlusion,14,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn_occlusion,14,1,60,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,14,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,14,1,60,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_occlusion,39,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,39,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,39,1,0,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,39,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,39,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,39,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,39,1,2,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,39,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,39,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,39,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,39,1,5,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,39,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,39,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,39,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,39,1,10,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,39,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn_occlusion,39,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_occlusion,39,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_occlusion,39,1,20,"SORT, 90 frames",kept
+task_day_right_turn_occlusion,39,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn_occlusion,39,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_pedestrian,4,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,0,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,4,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,2,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,4,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,5,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,4,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,10,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,4,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,20,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,4,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,4,1,30,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,4,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn_pedestrian,4,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn_pedestrian,4,1,60,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,4,1,60,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_pedestrian,105,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,0,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,105,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,2,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,105,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,5,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,105,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,10,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,105,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,30,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,105,1,60,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,60,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,105,1,60,"SORT, 90 frames",switched
+task_day_right_turn_pedestrian,105,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,105,1,60,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_pedestrian,27,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,0,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,27,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,2,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,27,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,5,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,27,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,10,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,27,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,20,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,27,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,27,1,30,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,27,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn_pedestrian,27,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn_pedestrian,27,1,60,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,27,1,60,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_pedestrian,102,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,0,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,102,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,2,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,102,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,5,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,102,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,10,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,10,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,20,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,102,1,20,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,20,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,20,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,20,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,20,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,30,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,102,1,30,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,30,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,102,1,30,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,30,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,30,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,60,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,102,1,60,"ByteTrack, default (30 frames)",switched
+task_day_right_turn_pedestrian,102,1,60,"OC-SORT, matched (30 frames)",switched
+task_day_right_turn_pedestrian,102,1,60,"SORT, 90 frames",switched
+task_day_right_turn_pedestrian,102,1,60,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,102,1,60,"OC-SORT, 90 frames",switched
+task_day_right_turn_pedestrian,17,1,0,"SORT, default (1 frame)",kept
+task_day_right_turn_pedestrian,17,1,0,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,17,1,0,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,17,1,0,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,0,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,0,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,2,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,17,1,2,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,17,1,2,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,17,1,2,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,2,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,2,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,5,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,17,1,5,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,17,1,5,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,17,1,5,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,5,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,5,"OC-SORT, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,10,"SORT, default (1 frame)",switched
+task_day_right_turn_pedestrian,17,1,10,"ByteTrack, default (30 frames)",kept
+task_day_right_turn_pedestrian,17,1,10,"OC-SORT, matched (30 frames)",kept
+task_day_right_turn_pedestrian,17,1,10,"SORT, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,10,"ByteTrack, 90 frames",kept
+task_day_right_turn_pedestrian,17,1,10,"OC-SORT, 90 frames",kept
+task_night_far_objects,58,1,0,"SORT, default (1 frame)",kept
+task_night_far_objects,58,1,0,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,58,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,58,1,0,"SORT, 90 frames",kept
+task_night_far_objects,58,1,0,"ByteTrack, 90 frames",kept
+task_night_far_objects,58,1,0,"OC-SORT, 90 frames",kept
+task_night_far_objects,58,1,2,"SORT, default (1 frame)",switched
+task_night_far_objects,58,1,2,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,58,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,58,1,2,"SORT, 90 frames",kept
+task_night_far_objects,58,1,2,"ByteTrack, 90 frames",kept
+task_night_far_objects,58,1,2,"OC-SORT, 90 frames",kept
+task_night_far_objects,58,1,5,"SORT, default (1 frame)",switched
+task_night_far_objects,58,1,5,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,58,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,58,1,5,"SORT, 90 frames",kept
+task_night_far_objects,58,1,5,"ByteTrack, 90 frames",kept
+task_night_far_objects,58,1,5,"OC-SORT, 90 frames",kept
+task_night_far_objects,58,1,10,"SORT, default (1 frame)",switched
+task_night_far_objects,58,1,10,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,58,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,58,1,10,"SORT, 90 frames",kept
+task_night_far_objects,58,1,10,"ByteTrack, 90 frames",kept
+task_night_far_objects,58,1,10,"OC-SORT, 90 frames",kept
+task_night_far_objects,58,1,20,"SORT, default (1 frame)",switched
+task_night_far_objects,58,1,20,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,58,1,20,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,58,1,20,"SORT, 90 frames",kept
+task_night_far_objects,58,1,20,"ByteTrack, 90 frames",kept
+task_night_far_objects,58,1,20,"OC-SORT, 90 frames",kept
+task_night_far_objects,58,1,30,"SORT, default (1 frame)",switched
+task_night_far_objects,58,1,30,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,58,1,30,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,58,1,30,"SORT, 90 frames",kept
+task_night_far_objects,58,1,30,"ByteTrack, 90 frames",kept
+task_night_far_objects,58,1,30,"OC-SORT, 90 frames",kept
+task_night_far_objects,58,1,60,"SORT, default (1 frame)",switched
+task_night_far_objects,58,1,60,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,58,1,60,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,58,1,60,"SORT, 90 frames",switched
+task_night_far_objects,58,1,60,"ByteTrack, 90 frames",switched
+task_night_far_objects,58,1,60,"OC-SORT, 90 frames",switched
+task_night_far_objects,21,1,0,"SORT, default (1 frame)",kept
+task_night_far_objects,21,1,0,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,21,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,21,1,0,"SORT, 90 frames",kept
+task_night_far_objects,21,1,0,"ByteTrack, 90 frames",kept
+task_night_far_objects,21,1,0,"OC-SORT, 90 frames",kept
+task_night_far_objects,21,1,2,"SORT, default (1 frame)",switched
+task_night_far_objects,21,1,2,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,21,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,21,1,2,"SORT, 90 frames",kept
+task_night_far_objects,21,1,2,"ByteTrack, 90 frames",kept
+task_night_far_objects,21,1,2,"OC-SORT, 90 frames",kept
+task_night_far_objects,21,1,5,"SORT, default (1 frame)",switched
+task_night_far_objects,21,1,5,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,21,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,21,1,5,"SORT, 90 frames",kept
+task_night_far_objects,21,1,5,"ByteTrack, 90 frames",kept
+task_night_far_objects,21,1,5,"OC-SORT, 90 frames",kept
+task_night_far_objects,21,1,10,"SORT, default (1 frame)",switched
+task_night_far_objects,21,1,10,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,21,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,21,1,10,"SORT, 90 frames",kept
+task_night_far_objects,21,1,10,"ByteTrack, 90 frames",kept
+task_night_far_objects,21,1,10,"OC-SORT, 90 frames",kept
+task_night_far_objects,21,1,20,"SORT, default (1 frame)",switched
+task_night_far_objects,21,1,20,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,21,1,20,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,21,1,20,"SORT, 90 frames",kept
+task_night_far_objects,21,1,20,"ByteTrack, 90 frames",kept
+task_night_far_objects,21,1,20,"OC-SORT, 90 frames",kept
+task_night_far_objects,25,1,0,"SORT, default (1 frame)",kept
+task_night_far_objects,25,1,0,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,25,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,25,1,0,"SORT, 90 frames",kept
+task_night_far_objects,25,1,0,"ByteTrack, 90 frames",kept
+task_night_far_objects,25,1,0,"OC-SORT, 90 frames",kept
+task_night_far_objects,25,1,2,"SORT, default (1 frame)",switched
+task_night_far_objects,25,1,2,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,25,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,25,1,2,"SORT, 90 frames",kept
+task_night_far_objects,25,1,2,"ByteTrack, 90 frames",kept
+task_night_far_objects,25,1,2,"OC-SORT, 90 frames",kept
+task_night_far_objects,25,1,5,"SORT, default (1 frame)",switched
+task_night_far_objects,25,1,5,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,25,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,25,1,5,"SORT, 90 frames",kept
+task_night_far_objects,25,1,5,"ByteTrack, 90 frames",kept
+task_night_far_objects,25,1,5,"OC-SORT, 90 frames",kept
+task_night_far_objects,25,1,10,"SORT, default (1 frame)",switched
+task_night_far_objects,25,1,10,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,25,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,25,1,10,"SORT, 90 frames",kept
+task_night_far_objects,25,1,10,"ByteTrack, 90 frames",kept
+task_night_far_objects,25,1,10,"OC-SORT, 90 frames",kept
+task_night_far_objects,25,1,20,"SORT, default (1 frame)",switched
+task_night_far_objects,25,1,20,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,25,1,20,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,25,1,20,"SORT, 90 frames",kept
+task_night_far_objects,25,1,20,"ByteTrack, 90 frames",kept
+task_night_far_objects,25,1,20,"OC-SORT, 90 frames",kept
+task_night_far_objects,25,1,30,"SORT, default (1 frame)",switched
+task_night_far_objects,25,1,30,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,25,1,30,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,25,1,30,"SORT, 90 frames",kept
+task_night_far_objects,25,1,30,"ByteTrack, 90 frames",kept
+task_night_far_objects,25,1,30,"OC-SORT, 90 frames",kept
+task_night_far_objects,25,1,60,"SORT, default (1 frame)",switched
+task_night_far_objects,25,1,60,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,25,1,60,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,25,1,60,"SORT, 90 frames",kept
+task_night_far_objects,25,1,60,"ByteTrack, 90 frames",kept
+task_night_far_objects,25,1,60,"OC-SORT, 90 frames",kept
+task_night_far_objects,24,1,0,"SORT, default (1 frame)",kept
+task_night_far_objects,24,1,0,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,24,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,24,1,0,"SORT, 90 frames",kept
+task_night_far_objects,24,1,0,"ByteTrack, 90 frames",kept
+task_night_far_objects,24,1,0,"OC-SORT, 90 frames",kept
+task_night_far_objects,24,1,2,"SORT, default (1 frame)",switched
+task_night_far_objects,24,1,2,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,24,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,24,1,2,"SORT, 90 frames",kept
+task_night_far_objects,24,1,2,"ByteTrack, 90 frames",kept
+task_night_far_objects,24,1,2,"OC-SORT, 90 frames",kept
+task_night_far_objects,24,1,5,"SORT, default (1 frame)",switched
+task_night_far_objects,24,1,5,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,24,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,24,1,5,"SORT, 90 frames",kept
+task_night_far_objects,24,1,5,"ByteTrack, 90 frames",kept
+task_night_far_objects,24,1,5,"OC-SORT, 90 frames",kept
+task_night_far_objects,24,1,10,"SORT, default (1 frame)",switched
+task_night_far_objects,24,1,10,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,24,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,24,1,10,"SORT, 90 frames",kept
+task_night_far_objects,24,1,10,"ByteTrack, 90 frames",kept
+task_night_far_objects,24,1,10,"OC-SORT, 90 frames",kept
+task_night_far_objects,24,1,20,"SORT, default (1 frame)",switched
+task_night_far_objects,24,1,20,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,24,1,20,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,24,1,20,"SORT, 90 frames",kept
+task_night_far_objects,24,1,20,"ByteTrack, 90 frames",kept
+task_night_far_objects,24,1,20,"OC-SORT, 90 frames",kept
+task_night_far_objects,24,1,30,"SORT, default (1 frame)",switched
+task_night_far_objects,24,1,30,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,24,1,30,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,24,1,30,"SORT, 90 frames",kept
+task_night_far_objects,24,1,30,"ByteTrack, 90 frames",kept
+task_night_far_objects,24,1,30,"OC-SORT, 90 frames",kept
+task_night_far_objects,24,1,60,"SORT, default (1 frame)",switched
+task_night_far_objects,24,1,60,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,24,1,60,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,24,1,60,"SORT, 90 frames",switched
+task_night_far_objects,24,1,60,"ByteTrack, 90 frames",kept
+task_night_far_objects,24,1,60,"OC-SORT, 90 frames",switched
+task_night_far_objects,10,1,0,"SORT, default (1 frame)",kept
+task_night_far_objects,10,1,0,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,10,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,10,1,0,"SORT, 90 frames",kept
+task_night_far_objects,10,1,0,"ByteTrack, 90 frames",kept
+task_night_far_objects,10,1,0,"OC-SORT, 90 frames",kept
+task_night_far_objects,10,1,2,"SORT, default (1 frame)",switched
+task_night_far_objects,10,1,2,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,10,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,10,1,2,"SORT, 90 frames",kept
+task_night_far_objects,10,1,2,"ByteTrack, 90 frames",kept
+task_night_far_objects,10,1,2,"OC-SORT, 90 frames",kept
+task_night_far_objects,10,1,5,"SORT, default (1 frame)",switched
+task_night_far_objects,10,1,5,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,10,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,10,1,5,"SORT, 90 frames",kept
+task_night_far_objects,10,1,5,"ByteTrack, 90 frames",kept
+task_night_far_objects,10,1,5,"OC-SORT, 90 frames",kept
+task_night_far_objects,10,1,10,"SORT, default (1 frame)",switched
+task_night_far_objects,10,1,10,"ByteTrack, default (15 frames)",kept
+task_night_far_objects,10,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_far_objects,10,1,10,"SORT, 90 frames",kept
+task_night_far_objects,10,1,10,"ByteTrack, 90 frames",kept
+task_night_far_objects,10,1,10,"OC-SORT, 90 frames",kept
+task_night_far_objects,10,1,20,"SORT, default (1 frame)",switched
+task_night_far_objects,10,1,20,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,10,1,20,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,10,1,20,"SORT, 90 frames",kept
+task_night_far_objects,10,1,20,"ByteTrack, 90 frames",kept
+task_night_far_objects,10,1,20,"OC-SORT, 90 frames",kept
+task_night_far_objects,10,1,30,"SORT, default (1 frame)",switched
+task_night_far_objects,10,1,30,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,10,1,30,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,10,1,30,"SORT, 90 frames",kept
+task_night_far_objects,10,1,30,"ByteTrack, 90 frames",kept
+task_night_far_objects,10,1,30,"OC-SORT, 90 frames",kept
+task_night_far_objects,10,1,60,"SORT, default (1 frame)",switched
+task_night_far_objects,10,1,60,"ByteTrack, default (15 frames)",switched
+task_night_far_objects,10,1,60,"OC-SORT, matched (15 frames)",switched
+task_night_far_objects,10,1,60,"SORT, 90 frames",switched
+task_night_far_objects,10,1,60,"ByteTrack, 90 frames",switched
+task_night_far_objects,10,1,60,"OC-SORT, 90 frames",switched
+task_night_occlusion,2,1,0,"SORT, default (1 frame)",kept
+task_night_occlusion,2,1,0,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,2,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,2,1,0,"SORT, 90 frames",kept
+task_night_occlusion,2,1,0,"ByteTrack, 90 frames",kept
+task_night_occlusion,2,1,0,"OC-SORT, 90 frames",kept
+task_night_occlusion,2,1,2,"SORT, default (1 frame)",switched
+task_night_occlusion,2,1,2,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,2,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,2,1,2,"SORT, 90 frames",kept
+task_night_occlusion,2,1,2,"ByteTrack, 90 frames",kept
+task_night_occlusion,2,1,2,"OC-SORT, 90 frames",kept
+task_night_occlusion,2,1,5,"SORT, default (1 frame)",switched
+task_night_occlusion,2,1,5,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,2,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,2,1,5,"SORT, 90 frames",kept
+task_night_occlusion,2,1,5,"ByteTrack, 90 frames",kept
+task_night_occlusion,2,1,5,"OC-SORT, 90 frames",kept
+task_night_occlusion,2,1,10,"SORT, default (1 frame)",switched
+task_night_occlusion,2,1,10,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,2,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,2,1,10,"SORT, 90 frames",kept
+task_night_occlusion,2,1,10,"ByteTrack, 90 frames",kept
+task_night_occlusion,2,1,10,"OC-SORT, 90 frames",kept
+task_night_occlusion,2,1,20,"SORT, default (1 frame)",switched
+task_night_occlusion,2,1,20,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,2,1,20,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,2,1,20,"SORT, 90 frames",kept
+task_night_occlusion,2,1,20,"ByteTrack, 90 frames",kept
+task_night_occlusion,2,1,20,"OC-SORT, 90 frames",kept
+task_night_occlusion,2,1,30,"SORT, default (1 frame)",switched
+task_night_occlusion,2,1,30,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,2,1,30,"OC-SORT, matched (30 frames)",switched
+task_night_occlusion,2,1,30,"SORT, 90 frames",switched
+task_night_occlusion,2,1,30,"ByteTrack, 90 frames",kept
+task_night_occlusion,2,1,30,"OC-SORT, 90 frames",switched
+task_night_occlusion,2,1,60,"SORT, default (1 frame)",switched
+task_night_occlusion,2,1,60,"ByteTrack, default (30 frames)",switched
+task_night_occlusion,2,1,60,"OC-SORT, matched (30 frames)",switched
+task_night_occlusion,2,1,60,"SORT, 90 frames",switched
+task_night_occlusion,2,1,60,"ByteTrack, 90 frames",switched
+task_night_occlusion,2,1,60,"OC-SORT, 90 frames",switched
+task_night_occlusion,48,3,0,"SORT, default (1 frame)",kept
+task_night_occlusion,48,3,0,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,48,3,0,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,48,3,0,"SORT, 90 frames",kept
+task_night_occlusion,48,3,0,"ByteTrack, 90 frames",kept
+task_night_occlusion,48,3,0,"OC-SORT, 90 frames",kept
+task_night_occlusion,48,3,2,"SORT, default (1 frame)",switched
+task_night_occlusion,48,3,2,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,48,3,2,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,48,3,2,"SORT, 90 frames",kept
+task_night_occlusion,48,3,2,"ByteTrack, 90 frames",kept
+task_night_occlusion,48,3,2,"OC-SORT, 90 frames",kept
+task_night_occlusion,48,3,5,"SORT, default (1 frame)",switched
+task_night_occlusion,48,3,5,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,48,3,5,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,48,3,5,"SORT, 90 frames",kept
+task_night_occlusion,48,3,5,"ByteTrack, 90 frames",kept
+task_night_occlusion,48,3,5,"OC-SORT, 90 frames",kept
+task_night_occlusion,48,3,10,"SORT, default (1 frame)",switched
+task_night_occlusion,48,3,10,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,48,3,10,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,48,3,10,"SORT, 90 frames",kept
+task_night_occlusion,48,3,10,"ByteTrack, 90 frames",kept
+task_night_occlusion,48,3,10,"OC-SORT, 90 frames",kept
+task_night_occlusion,48,3,20,"SORT, default (1 frame)",switched
+task_night_occlusion,48,3,20,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,48,3,20,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,48,3,20,"SORT, 90 frames",kept
+task_night_occlusion,48,3,20,"ByteTrack, 90 frames",kept
+task_night_occlusion,48,3,20,"OC-SORT, 90 frames",kept
+task_night_occlusion,48,3,30,"SORT, default (1 frame)",switched
+task_night_occlusion,48,3,30,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,48,3,30,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,48,3,30,"SORT, 90 frames",kept
+task_night_occlusion,48,3,30,"ByteTrack, 90 frames",kept
+task_night_occlusion,48,3,30,"OC-SORT, 90 frames",kept
+task_night_occlusion,48,3,60,"SORT, default (1 frame)",switched
+task_night_occlusion,48,3,60,"ByteTrack, default (30 frames)",switched
+task_night_occlusion,48,3,60,"OC-SORT, matched (30 frames)",switched
+task_night_occlusion,48,3,60,"SORT, 90 frames",switched
+task_night_occlusion,48,3,60,"ByteTrack, 90 frames",kept
+task_night_occlusion,48,3,60,"OC-SORT, 90 frames",switched
+task_night_occlusion,24,3,0,"SORT, default (1 frame)",kept
+task_night_occlusion,24,3,0,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,24,3,0,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,24,3,0,"SORT, 90 frames",kept
+task_night_occlusion,24,3,0,"ByteTrack, 90 frames",kept
+task_night_occlusion,24,3,0,"OC-SORT, 90 frames",kept
+task_night_occlusion,24,3,2,"SORT, default (1 frame)",switched
+task_night_occlusion,24,3,2,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,24,3,2,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,24,3,2,"SORT, 90 frames",kept
+task_night_occlusion,24,3,2,"ByteTrack, 90 frames",kept
+task_night_occlusion,24,3,2,"OC-SORT, 90 frames",kept
+task_night_occlusion,24,3,5,"SORT, default (1 frame)",switched
+task_night_occlusion,24,3,5,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,24,3,5,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,24,3,5,"SORT, 90 frames",kept
+task_night_occlusion,24,3,5,"ByteTrack, 90 frames",kept
+task_night_occlusion,24,3,5,"OC-SORT, 90 frames",kept
+task_night_occlusion,24,3,10,"SORT, default (1 frame)",switched
+task_night_occlusion,24,3,10,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,24,3,10,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,24,3,10,"SORT, 90 frames",kept
+task_night_occlusion,24,3,10,"ByteTrack, 90 frames",kept
+task_night_occlusion,24,3,10,"OC-SORT, 90 frames",kept
+task_night_occlusion,24,3,20,"SORT, default (1 frame)",switched
+task_night_occlusion,24,3,20,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,24,3,20,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,24,3,20,"SORT, 90 frames",kept
+task_night_occlusion,24,3,20,"ByteTrack, 90 frames",kept
+task_night_occlusion,24,3,20,"OC-SORT, 90 frames",kept
+task_night_occlusion,24,3,30,"SORT, default (1 frame)",switched
+task_night_occlusion,24,3,30,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,24,3,30,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,24,3,30,"SORT, 90 frames",kept
+task_night_occlusion,24,3,30,"ByteTrack, 90 frames",kept
+task_night_occlusion,24,3,30,"OC-SORT, 90 frames",kept
+task_night_occlusion,50,4,0,"SORT, default (1 frame)",kept
+task_night_occlusion,50,4,0,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,50,4,0,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,50,4,0,"SORT, 90 frames",kept
+task_night_occlusion,50,4,0,"ByteTrack, 90 frames",kept
+task_night_occlusion,50,4,0,"OC-SORT, 90 frames",kept
+task_night_occlusion,50,4,2,"SORT, default (1 frame)",switched
+task_night_occlusion,50,4,2,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,50,4,2,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,50,4,2,"SORT, 90 frames",kept
+task_night_occlusion,50,4,2,"ByteTrack, 90 frames",kept
+task_night_occlusion,50,4,2,"OC-SORT, 90 frames",kept
+task_night_occlusion,50,4,5,"SORT, default (1 frame)",switched
+task_night_occlusion,50,4,5,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,50,4,5,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,50,4,5,"SORT, 90 frames",kept
+task_night_occlusion,50,4,5,"ByteTrack, 90 frames",kept
+task_night_occlusion,50,4,5,"OC-SORT, 90 frames",kept
+task_night_occlusion,50,4,10,"SORT, default (1 frame)",switched
+task_night_occlusion,50,4,10,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,50,4,10,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,50,4,10,"SORT, 90 frames",kept
+task_night_occlusion,50,4,10,"ByteTrack, 90 frames",kept
+task_night_occlusion,50,4,10,"OC-SORT, 90 frames",kept
+task_night_occlusion,50,4,20,"SORT, default (1 frame)",switched
+task_night_occlusion,50,4,20,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,50,4,20,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,50,4,20,"SORT, 90 frames",kept
+task_night_occlusion,50,4,20,"ByteTrack, 90 frames",kept
+task_night_occlusion,50,4,20,"OC-SORT, 90 frames",kept
+task_night_occlusion,50,4,30,"SORT, default (1 frame)",switched
+task_night_occlusion,50,4,30,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,50,4,30,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,50,4,30,"SORT, 90 frames",kept
+task_night_occlusion,50,4,30,"ByteTrack, 90 frames",kept
+task_night_occlusion,50,4,30,"OC-SORT, 90 frames",kept
+task_night_occlusion,50,4,60,"SORT, default (1 frame)",switched
+task_night_occlusion,50,4,60,"ByteTrack, default (30 frames)",switched
+task_night_occlusion,50,4,60,"OC-SORT, matched (30 frames)",switched
+task_night_occlusion,50,4,60,"SORT, 90 frames",kept
+task_night_occlusion,50,4,60,"ByteTrack, 90 frames",kept
+task_night_occlusion,50,4,60,"OC-SORT, 90 frames",kept
+task_night_occlusion,6,4,0,"SORT, default (1 frame)",kept
+task_night_occlusion,6,4,0,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,6,4,0,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,6,4,0,"SORT, 90 frames",kept
+task_night_occlusion,6,4,0,"ByteTrack, 90 frames",kept
+task_night_occlusion,6,4,0,"OC-SORT, 90 frames",kept
+task_night_occlusion,6,4,2,"SORT, default (1 frame)",switched
+task_night_occlusion,6,4,2,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,6,4,2,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,6,4,2,"SORT, 90 frames",kept
+task_night_occlusion,6,4,2,"ByteTrack, 90 frames",kept
+task_night_occlusion,6,4,2,"OC-SORT, 90 frames",kept
+task_night_occlusion,6,4,5,"SORT, default (1 frame)",switched
+task_night_occlusion,6,4,5,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,6,4,5,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,6,4,5,"SORT, 90 frames",kept
+task_night_occlusion,6,4,5,"ByteTrack, 90 frames",kept
+task_night_occlusion,6,4,5,"OC-SORT, 90 frames",kept
+task_night_occlusion,6,4,10,"SORT, default (1 frame)",switched
+task_night_occlusion,6,4,10,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,6,4,10,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,6,4,10,"SORT, 90 frames",kept
+task_night_occlusion,6,4,10,"ByteTrack, 90 frames",kept
+task_night_occlusion,6,4,10,"OC-SORT, 90 frames",kept
+task_night_occlusion,6,4,20,"SORT, default (1 frame)",switched
+task_night_occlusion,6,4,20,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,6,4,20,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,6,4,20,"SORT, 90 frames",kept
+task_night_occlusion,6,4,20,"ByteTrack, 90 frames",kept
+task_night_occlusion,6,4,20,"OC-SORT, 90 frames",kept
+task_night_occlusion,6,4,30,"SORT, default (1 frame)",switched
+task_night_occlusion,6,4,30,"ByteTrack, default (30 frames)",kept
+task_night_occlusion,6,4,30,"OC-SORT, matched (30 frames)",kept
+task_night_occlusion,6,4,30,"SORT, 90 frames",kept
+task_night_occlusion,6,4,30,"ByteTrack, 90 frames",kept
+task_night_occlusion,6,4,30,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,0,"SORT, default (1 frame)",kept
+task_night_occlusion_far_objects,26,1,0,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,26,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,26,1,0,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,0,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,26,1,0,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,2,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,26,1,2,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,26,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,26,1,2,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,2,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,26,1,2,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,5,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,26,1,5,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,26,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,26,1,5,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,5,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,26,1,5,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,10,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,26,1,10,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,26,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,26,1,10,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,10,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,26,1,10,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,20,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,26,1,20,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,26,1,20,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,26,1,20,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,20,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,26,1,20,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,30,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,26,1,30,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,26,1,30,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,26,1,30,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,30,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,26,1,30,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,26,1,60,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,26,1,60,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,26,1,60,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,26,1,60,"SORT, 90 frames",switched
+task_night_occlusion_far_objects,26,1,60,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,26,1,60,"OC-SORT, 90 frames",switched
+task_night_occlusion_far_objects,40,1,0,"SORT, default (1 frame)",kept
+task_night_occlusion_far_objects,40,1,0,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,40,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,40,1,0,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,0,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,40,1,0,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,2,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,40,1,2,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,40,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,40,1,2,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,2,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,40,1,2,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,5,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,40,1,5,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,40,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,40,1,5,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,5,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,40,1,5,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,10,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,40,1,10,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,40,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,40,1,10,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,10,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,40,1,10,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,20,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,40,1,20,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,40,1,20,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,40,1,20,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,20,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,40,1,20,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,30,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,40,1,30,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,40,1,30,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,40,1,30,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,30,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,40,1,30,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,60,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,40,1,60,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,40,1,60,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,40,1,60,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,40,1,60,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,40,1,60,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,30,1,0,"SORT, default (1 frame)",kept
+task_night_occlusion_far_objects,30,1,0,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,30,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,30,1,0,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,30,1,0,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,30,1,0,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,30,1,2,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,30,1,2,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,30,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,30,1,2,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,30,1,2,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,30,1,2,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,30,1,5,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,30,1,5,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,30,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,30,1,5,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,30,1,5,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,30,1,5,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,30,1,10,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,30,1,10,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,30,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,30,1,10,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,30,1,10,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,30,1,10,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,30,1,30,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,30,1,30,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,30,1,30,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,30,1,30,"SORT, 90 frames",switched
+task_night_occlusion_far_objects,30,1,30,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,30,1,30,"OC-SORT, 90 frames",switched
+task_night_occlusion_far_objects,30,1,60,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,30,1,60,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,30,1,60,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,30,1,60,"SORT, 90 frames",switched
+task_night_occlusion_far_objects,30,1,60,"ByteTrack, 90 frames",switched
+task_night_occlusion_far_objects,30,1,60,"OC-SORT, 90 frames",switched
+task_night_occlusion_far_objects,44,1,0,"SORT, default (1 frame)",kept
+task_night_occlusion_far_objects,44,1,0,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,44,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,44,1,0,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,0,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,44,1,0,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,2,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,44,1,2,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,44,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,44,1,2,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,2,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,44,1,2,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,5,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,44,1,5,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,44,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,44,1,5,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,5,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,44,1,5,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,10,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,44,1,10,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,44,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,44,1,10,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,10,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,44,1,10,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,20,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,44,1,20,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,44,1,20,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,44,1,20,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,20,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,44,1,20,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,44,1,60,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,44,1,60,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,44,1,60,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,44,1,60,"SORT, 90 frames",switched
+task_night_occlusion_far_objects,44,1,60,"ByteTrack, 90 frames",switched
+task_night_occlusion_far_objects,44,1,60,"OC-SORT, 90 frames",switched
+task_night_occlusion_far_objects,12,1,0,"SORT, default (1 frame)",kept
+task_night_occlusion_far_objects,12,1,0,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,12,1,0,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,12,1,0,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,12,1,0,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,12,1,0,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,12,1,2,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,12,1,2,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,12,1,2,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,12,1,2,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,12,1,2,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,12,1,2,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,12,1,5,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,12,1,5,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,12,1,5,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,12,1,5,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,12,1,5,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,12,1,5,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,12,1,10,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,12,1,10,"ByteTrack, default (15 frames)",kept
+task_night_occlusion_far_objects,12,1,10,"OC-SORT, matched (15 frames)",kept
+task_night_occlusion_far_objects,12,1,10,"SORT, 90 frames",kept
+task_night_occlusion_far_objects,12,1,10,"ByteTrack, 90 frames",kept
+task_night_occlusion_far_objects,12,1,10,"OC-SORT, 90 frames",kept
+task_night_occlusion_far_objects,12,1,20,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,12,1,20,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,12,1,20,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,12,1,20,"SORT, 90 frames",switched
+task_night_occlusion_far_objects,12,1,20,"ByteTrack, 90 frames",switched
+task_night_occlusion_far_objects,12,1,20,"OC-SORT, 90 frames",switched
+task_night_occlusion_far_objects,12,1,30,"SORT, default (1 frame)",switched
+task_night_occlusion_far_objects,12,1,30,"ByteTrack, default (15 frames)",switched
+task_night_occlusion_far_objects,12,1,30,"OC-SORT, matched (15 frames)",switched
+task_night_occlusion_far_objects,12,1,30,"SORT, 90 frames",switched
+task_night_occlusion_far_objects,12,1,30,"ByteTrack, 90 frames",switched
+task_night_occlusion_far_objects,12,1,30,"OC-SORT, 90 frames",switched
+task_night_right_turn_pedestrian,62,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian,62,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,62,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,62,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,62,1,10,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,10,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,10,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,20,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,62,1,20,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,20,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,20,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,20,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,20,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,30,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,62,1,30,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,30,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,62,1,30,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,30,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,30,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,60,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,62,1,60,"ByteTrack, default (30 frames)",switched
+task_night_right_turn_pedestrian,62,1,60,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian,62,1,60,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,60,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,62,1,60,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian,90,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,90,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,90,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,90,1,10,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,10,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,10,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,20,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,90,1,20,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,20,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,20,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,20,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,20,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,30,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,90,1,30,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,30,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,90,1,30,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,30,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,90,1,30,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian,52,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,52,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,52,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,52,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,52,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,52,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,52,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,52,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,52,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,52,1,10,"ByteTrack, default (30 frames)",switched
+task_night_right_turn_pedestrian,52,1,10,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian,52,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,10,"ByteTrack, 90 frames",switched
+task_night_right_turn_pedestrian,52,1,10,"OC-SORT, 90 frames",switched
+task_night_right_turn_pedestrian,52,1,20,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,52,1,20,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,52,1,20,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian,52,1,20,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,20,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,20,"OC-SORT, 90 frames",switched
+task_night_right_turn_pedestrian,52,1,30,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,52,1,30,"ByteTrack, default (30 frames)",switched
+task_night_right_turn_pedestrian,52,1,30,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian,52,1,30,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,30,"ByteTrack, 90 frames",switched
+task_night_right_turn_pedestrian,52,1,30,"OC-SORT, 90 frames",switched
+task_night_right_turn_pedestrian,52,1,60,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,52,1,60,"ByteTrack, default (30 frames)",switched
+task_night_right_turn_pedestrian,52,1,60,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian,52,1,60,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,52,1,60,"ByteTrack, 90 frames",switched
+task_night_right_turn_pedestrian,52,1,60,"OC-SORT, 90 frames",switched
+task_night_right_turn_pedestrian,87,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian,87,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,87,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,87,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,87,1,10,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,10,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,10,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,20,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,87,1,20,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,20,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,20,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,20,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,20,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,30,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,87,1,30,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,30,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,87,1,30,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,30,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,30,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,60,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,87,1,60,"ByteTrack, default (30 frames)",switched
+task_night_right_turn_pedestrian,87,1,60,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian,87,1,60,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,60,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,87,1,60,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian,49,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,49,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,49,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,49,1,10,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,10,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,10,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,20,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,49,1,20,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,20,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,20,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,20,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,20,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,30,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,49,1,30,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,30,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian,49,1,30,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,30,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,30,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,60,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian,49,1,60,"ByteTrack, default (30 frames)",switched
+task_night_right_turn_pedestrian,49,1,60,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian,49,1,60,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,60,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian,49,1,60,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian_occlusion,33,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,33,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,33,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,33,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,33,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,33,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,33,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,33,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,33,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,33,1,10,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,33,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,33,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,10,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,33,1,10,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,16,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,16,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,16,1,10,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,10,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,10,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,20,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,16,1,20,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,20,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,20,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,20,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,20,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,30,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,16,1,30,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,30,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,16,1,30,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,30,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,30,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,60,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,16,1,60,"ByteTrack, default (30 frames)",switched
+task_night_right_turn_pedestrian_occlusion,16,1,60,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian_occlusion,16,1,60,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,60,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,16,1,60,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,15,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,15,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,15,1,10,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,10,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,10,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,20,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,15,1,20,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,20,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,20,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,20,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,20,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,30,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,15,1,30,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,30,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,15,1,30,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,30,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,30,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,60,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,15,1,60,"ByteTrack, default (30 frames)",switched
+task_night_right_turn_pedestrian_occlusion,15,1,60,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian_occlusion,15,1,60,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,60,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,15,1,60,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian_occlusion,20,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,20,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,20,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,20,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,20,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,20,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,20,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,20,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,20,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,20,1,10,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,20,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,20,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,10,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,20,1,10,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,0,"SORT, default (1 frame)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,0,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,0,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,0,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,0,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,0,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,2,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,46,1,2,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,2,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,2,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,2,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,2,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,5,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,46,1,5,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,5,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,5,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,5,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,5,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,10,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,46,1,10,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,10,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,10,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,10,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,10,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,20,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,46,1,20,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,20,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,20,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,20,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,20,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,30,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,46,1,30,"ByteTrack, default (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,30,"OC-SORT, matched (30 frames)",kept
+task_night_right_turn_pedestrian_occlusion,46,1,30,"SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,30,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,30,"OC-SORT, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,60,"SORT, default (1 frame)",switched
+task_night_right_turn_pedestrian_occlusion,46,1,60,"ByteTrack, default (30 frames)",switched
+task_night_right_turn_pedestrian_occlusion,46,1,60,"OC-SORT, matched (30 frames)",switched
+task_night_right_turn_pedestrian_occlusion,46,1,60,"SORT, 90 frames",switched
+task_night_right_turn_pedestrian_occlusion,46,1,60,"ByteTrack, 90 frames",kept
+task_night_right_turn_pedestrian_occlusion,46,1,60,"OC-SORT, 90 frames",switched
+task_tunnel,9,4,0,"SORT, default (1 frame)",kept
+task_tunnel,9,4,0,"ByteTrack, default (30 frames)",kept
+task_tunnel,9,4,0,"OC-SORT, matched (30 frames)",kept
+task_tunnel,9,4,0,"SORT, 90 frames",kept
+task_tunnel,9,4,0,"ByteTrack, 90 frames",kept
+task_tunnel,9,4,0,"OC-SORT, 90 frames",kept
+task_tunnel,9,4,2,"SORT, default (1 frame)",switched
+task_tunnel,9,4,2,"ByteTrack, default (30 frames)",kept
+task_tunnel,9,4,2,"OC-SORT, matched (30 frames)",kept
+task_tunnel,9,4,2,"SORT, 90 frames",kept
+task_tunnel,9,4,2,"ByteTrack, 90 frames",kept
+task_tunnel,9,4,2,"OC-SORT, 90 frames",kept
+task_tunnel,9,4,5,"SORT, default (1 frame)",switched
+task_tunnel,9,4,5,"ByteTrack, default (30 frames)",kept
+task_tunnel,9,4,5,"OC-SORT, matched (30 frames)",kept
+task_tunnel,9,4,5,"SORT, 90 frames",kept
+task_tunnel,9,4,5,"ByteTrack, 90 frames",kept
+task_tunnel,9,4,5,"OC-SORT, 90 frames",kept
+task_tunnel,9,4,10,"SORT, default (1 frame)",switched
+task_tunnel,9,4,10,"ByteTrack, default (30 frames)",kept
+task_tunnel,9,4,10,"OC-SORT, matched (30 frames)",kept
+task_tunnel,9,4,10,"SORT, 90 frames",kept
+task_tunnel,9,4,10,"ByteTrack, 90 frames",kept
+task_tunnel,9,4,10,"OC-SORT, 90 frames",kept
+task_tunnel,9,4,20,"SORT, default (1 frame)",switched
+task_tunnel,9,4,20,"ByteTrack, default (30 frames)",kept
+task_tunnel,9,4,20,"OC-SORT, matched (30 frames)",kept
+task_tunnel,9,4,20,"SORT, 90 frames",kept
+task_tunnel,9,4,20,"ByteTrack, 90 frames",kept
+task_tunnel,9,4,20,"OC-SORT, 90 frames",kept
+task_tunnel,9,4,30,"SORT, default (1 frame)",switched
+task_tunnel,9,4,30,"ByteTrack, default (30 frames)",kept
+task_tunnel,9,4,30,"OC-SORT, matched (30 frames)",switched
+task_tunnel,9,4,30,"SORT, 90 frames",switched
+task_tunnel,9,4,30,"ByteTrack, 90 frames",kept
+task_tunnel,9,4,30,"OC-SORT, 90 frames",switched
+task_tunnel,9,4,60,"SORT, default (1 frame)",switched
+task_tunnel,9,4,60,"ByteTrack, default (30 frames)",switched
+task_tunnel,9,4,60,"OC-SORT, matched (30 frames)",switched
+task_tunnel,9,4,60,"SORT, 90 frames",switched
+task_tunnel,9,4,60,"ByteTrack, 90 frames",kept
+task_tunnel,9,4,60,"OC-SORT, 90 frames",switched
+task_tunnel,8,4,0,"SORT, default (1 frame)",kept
+task_tunnel,8,4,0,"ByteTrack, default (30 frames)",kept
+task_tunnel,8,4,0,"OC-SORT, matched (30 frames)",kept
+task_tunnel,8,4,0,"SORT, 90 frames",kept
+task_tunnel,8,4,0,"ByteTrack, 90 frames",kept
+task_tunnel,8,4,0,"OC-SORT, 90 frames",kept
+task_tunnel,8,4,2,"SORT, default (1 frame)",switched
+task_tunnel,8,4,2,"ByteTrack, default (30 frames)",kept
+task_tunnel,8,4,2,"OC-SORT, matched (30 frames)",kept
+task_tunnel,8,4,2,"SORT, 90 frames",kept
+task_tunnel,8,4,2,"ByteTrack, 90 frames",kept
+task_tunnel,8,4,2,"OC-SORT, 90 frames",kept
+task_tunnel,8,4,5,"SORT, default (1 frame)",switched
+task_tunnel,8,4,5,"ByteTrack, default (30 frames)",kept
+task_tunnel,8,4,5,"OC-SORT, matched (30 frames)",kept
+task_tunnel,8,4,5,"SORT, 90 frames",kept
+task_tunnel,8,4,5,"ByteTrack, 90 frames",kept
+task_tunnel,8,4,5,"OC-SORT, 90 frames",kept
+task_tunnel,8,4,10,"SORT, default (1 frame)",switched
+task_tunnel,8,4,10,"ByteTrack, default (30 frames)",kept
+task_tunnel,8,4,10,"OC-SORT, matched (30 frames)",kept
+task_tunnel,8,4,10,"SORT, 90 frames",kept
+task_tunnel,8,4,10,"ByteTrack, 90 frames",kept
+task_tunnel,8,4,10,"OC-SORT, 90 frames",kept
+task_tunnel,8,4,20,"SORT, default (1 frame)",switched
+task_tunnel,8,4,20,"ByteTrack, default (30 frames)",kept
+task_tunnel,8,4,20,"OC-SORT, matched (30 frames)",kept
+task_tunnel,8,4,20,"SORT, 90 frames",kept
+task_tunnel,8,4,20,"ByteTrack, 90 frames",kept
+task_tunnel,8,4,20,"OC-SORT, 90 frames",kept
+task_tunnel,4,4,0,"SORT, default (1 frame)",kept
+task_tunnel,4,4,0,"ByteTrack, default (30 frames)",kept
+task_tunnel,4,4,0,"OC-SORT, matched (30 frames)",kept
+task_tunnel,4,4,0,"SORT, 90 frames",kept
+task_tunnel,4,4,0,"ByteTrack, 90 frames",kept
+task_tunnel,4,4,0,"OC-SORT, 90 frames",kept
+task_tunnel,4,4,2,"SORT, default (1 frame)",switched
+task_tunnel,4,4,2,"ByteTrack, default (30 frames)",kept
+task_tunnel,4,4,2,"OC-SORT, matched (30 frames)",kept
+task_tunnel,4,4,2,"SORT, 90 frames",kept
+task_tunnel,4,4,2,"ByteTrack, 90 frames",kept
+task_tunnel,4,4,2,"OC-SORT, 90 frames",kept
+task_tunnel,4,4,5,"SORT, default (1 frame)",switched
+task_tunnel,4,4,5,"ByteTrack, default (30 frames)",kept
+task_tunnel,4,4,5,"OC-SORT, matched (30 frames)",kept
+task_tunnel,4,4,5,"SORT, 90 frames",kept
+task_tunnel,4,4,5,"ByteTrack, 90 frames",kept
+task_tunnel,4,4,5,"OC-SORT, 90 frames",kept
+task_tunnel,4,4,10,"SORT, default (1 frame)",switched
+task_tunnel,4,4,10,"ByteTrack, default (30 frames)",kept
+task_tunnel,4,4,10,"OC-SORT, matched (30 frames)",kept
+task_tunnel,4,4,10,"SORT, 90 frames",kept
+task_tunnel,4,4,10,"ByteTrack, 90 frames",kept
+task_tunnel,4,4,10,"OC-SORT, 90 frames",kept
+task_tunnel,4,4,20,"SORT, default (1 frame)",switched
+task_tunnel,4,4,20,"ByteTrack, default (30 frames)",kept
+task_tunnel,4,4,20,"OC-SORT, matched (30 frames)",kept
+task_tunnel,4,4,20,"SORT, 90 frames",kept
+task_tunnel,4,4,20,"ByteTrack, 90 frames",kept
+task_tunnel,4,4,20,"OC-SORT, 90 frames",kept
+task_tunnel,4,4,30,"SORT, default (1 frame)",switched
+task_tunnel,4,4,30,"ByteTrack, default (30 frames)",kept
+task_tunnel,4,4,30,"OC-SORT, matched (30 frames)",kept
+task_tunnel,4,4,30,"SORT, 90 frames",kept
+task_tunnel,4,4,30,"ByteTrack, 90 frames",kept
+task_tunnel,4,4,30,"OC-SORT, 90 frames",kept
+task_tunnel,4,4,60,"SORT, default (1 frame)",switched
+task_tunnel,4,4,60,"ByteTrack, default (30 frames)",switched
+task_tunnel,4,4,60,"OC-SORT, matched (30 frames)",switched
+task_tunnel,4,4,60,"SORT, 90 frames",kept
+task_tunnel,4,4,60,"ByteTrack, 90 frames",kept
+task_tunnel,4,4,60,"OC-SORT, 90 frames",kept
+task_tunnel,13,6,0,"SORT, default (1 frame)",kept
+task_tunnel,13,6,0,"ByteTrack, default (30 frames)",kept
+task_tunnel,13,6,0,"OC-SORT, matched (30 frames)",kept
+task_tunnel,13,6,0,"SORT, 90 frames",kept
+task_tunnel,13,6,0,"ByteTrack, 90 frames",kept
+task_tunnel,13,6,0,"OC-SORT, 90 frames",kept
+task_tunnel,13,6,2,"SORT, default (1 frame)",switched
+task_tunnel,13,6,2,"ByteTrack, default (30 frames)",kept
+task_tunnel,13,6,2,"OC-SORT, matched (30 frames)",kept
+task_tunnel,13,6,2,"SORT, 90 frames",kept
+task_tunnel,13,6,2,"ByteTrack, 90 frames",kept
+task_tunnel,13,6,2,"OC-SORT, 90 frames",kept
+task_tunnel,13,6,5,"SORT, default (1 frame)",switched
+task_tunnel,13,6,5,"ByteTrack, default (30 frames)",kept
+task_tunnel,13,6,5,"OC-SORT, matched (30 frames)",kept
+task_tunnel,13,6,5,"SORT, 90 frames",kept
+task_tunnel,13,6,5,"ByteTrack, 90 frames",kept
+task_tunnel,13,6,5,"OC-SORT, 90 frames",kept
+task_tunnel,13,6,10,"SORT, default (1 frame)",switched
+task_tunnel,13,6,10,"ByteTrack, default (30 frames)",kept
+task_tunnel,13,6,10,"OC-SORT, matched (30 frames)",kept
+task_tunnel,13,6,10,"SORT, 90 frames",kept
+task_tunnel,13,6,10,"ByteTrack, 90 frames",kept
+task_tunnel,13,6,10,"OC-SORT, 90 frames",kept
+task_tunnel,13,6,20,"SORT, default (1 frame)",switched
+task_tunnel,13,6,20,"ByteTrack, default (30 frames)",kept
+task_tunnel,13,6,20,"OC-SORT, matched (30 frames)",kept
+task_tunnel,13,6,20,"SORT, 90 frames",kept
+task_tunnel,13,6,20,"ByteTrack, 90 frames",kept
+task_tunnel,13,6,20,"OC-SORT, 90 frames",kept
+task_tunnel,13,6,30,"SORT, default (1 frame)",switched
+task_tunnel,13,6,30,"ByteTrack, default (30 frames)",kept
+task_tunnel,13,6,30,"OC-SORT, matched (30 frames)",kept
+task_tunnel,13,6,30,"SORT, 90 frames",kept
+task_tunnel,13,6,30,"ByteTrack, 90 frames",kept
+task_tunnel,13,6,30,"OC-SORT, 90 frames",kept
+task_tunnel,13,6,60,"SORT, default (1 frame)",switched
+task_tunnel,13,6,60,"ByteTrack, default (30 frames)",switched
+task_tunnel,13,6,60,"OC-SORT, matched (30 frames)",switched
+task_tunnel,13,6,60,"SORT, 90 frames",kept
+task_tunnel,13,6,60,"ByteTrack, 90 frames",kept
+task_tunnel,13,6,60,"OC-SORT, 90 frames",kept
+task_tunnel,20,6,0,"SORT, default (1 frame)",kept
+task_tunnel,20,6,0,"ByteTrack, default (30 frames)",kept
+task_tunnel,20,6,0,"OC-SORT, matched (30 frames)",kept
+task_tunnel,20,6,0,"SORT, 90 frames",kept
+task_tunnel,20,6,0,"ByteTrack, 90 frames",kept
+task_tunnel,20,6,0,"OC-SORT, 90 frames",kept
+task_tunnel,20,6,2,"SORT, default (1 frame)",switched
+task_tunnel,20,6,2,"ByteTrack, default (30 frames)",kept
+task_tunnel,20,6,2,"OC-SORT, matched (30 frames)",kept
+task_tunnel,20,6,2,"SORT, 90 frames",kept
+task_tunnel,20,6,2,"ByteTrack, 90 frames",kept
+task_tunnel,20,6,2,"OC-SORT, 90 frames",kept
+task_tunnel,20,6,5,"SORT, default (1 frame)",switched
+task_tunnel,20,6,5,"ByteTrack, default (30 frames)",kept
+task_tunnel,20,6,5,"OC-SORT, matched (30 frames)",kept
+task_tunnel,20,6,5,"SORT, 90 frames",kept
+task_tunnel,20,6,5,"ByteTrack, 90 frames",kept
+task_tunnel,20,6,5,"OC-SORT, 90 frames",kept
+task_tunnel,20,6,10,"SORT, default (1 frame)",switched
+task_tunnel,20,6,10,"ByteTrack, default (30 frames)",kept
+task_tunnel,20,6,10,"OC-SORT, matched (30 frames)",kept
+task_tunnel,20,6,10,"SORT, 90 frames",kept
+task_tunnel,20,6,10,"ByteTrack, 90 frames",kept
+task_tunnel,20,6,10,"OC-SORT, 90 frames",kept
+task_tunnel,20,6,20,"SORT, default (1 frame)",switched
+task_tunnel,20,6,20,"ByteTrack, default (30 frames)",kept
+task_tunnel,20,6,20,"OC-SORT, matched (30 frames)",kept
+task_tunnel,20,6,20,"SORT, 90 frames",kept
+task_tunnel,20,6,20,"ByteTrack, 90 frames",kept
+task_tunnel,20,6,20,"OC-SORT, 90 frames",kept
+task_tunnel,20,6,30,"SORT, default (1 frame)",switched
+task_tunnel,20,6,30,"ByteTrack, default (30 frames)",kept
+task_tunnel,20,6,30,"OC-SORT, matched (30 frames)",kept
+task_tunnel,20,6,30,"SORT, 90 frames",kept
+task_tunnel,20,6,30,"ByteTrack, 90 frames",kept
+task_tunnel,20,6,30,"OC-SORT, 90 frames",kept
+task_tunnel,20,6,60,"SORT, default (1 frame)",switched
+task_tunnel,20,6,60,"ByteTrack, default (30 frames)",switched
+task_tunnel,20,6,60,"OC-SORT, matched (30 frames)",switched
+task_tunnel,20,6,60,"SORT, 90 frames",kept
+task_tunnel,20,6,60,"ByteTrack, 90 frames",kept
+task_tunnel,20,6,60,"OC-SORT, 90 frames",kept

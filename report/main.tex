@@ -4,7 +4,6 @@
 % EVERY number in this report comes from results/: the tables are \input from results/tables/*.tex
 % and every number in the text is a macro from results/tables/numbers.tex (both written by
 % `bash run_all.sh`). No result is typed by hand.
-% Text inside \ifown{...}{...} depends on whether the run included our own clip.
 
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \usepackage[pagenumbers]{cvpr}
@@ -22,7 +21,6 @@
 \newcommand{\res}{../results}           % the committed results of `bash run_all.sh`
 \graphicspath{{../results/}}
 \input{\res/tables/numbers.tex}
-\newcommand{\ifown}[2]{\IfFileExists{\res/own_clip/fig_rankings.png}{#1}{#2}}
 \newcommand{\resultnote}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\repo}{\url{https://github.com/supremeinferno/UCS532_P23_WhereIdentityBreaks}}
 \newcommand{\maybeinput}[1]{\IfFileExists{#1}{\input{#1}}{\emph{(not produced in this run)}}}
@@ -33,7 +31,7 @@
 \def\confName{UCS532}
 \def\confYear{2026}
 
-\title{Where Identity Breaks: Occlusion-Anchored Evaluation of\\SORT, ByteTrack and OC-SORT in Dense Indian Traffic}
+\title{Where Identity Breaks: Occlusion-Anchored Evaluation of\\SORT, ByteTrack and OC-SORT in Dense Traffic}
 
 \author{%
 \begin{tabular}{@{}c@{\hspace{4em}}c@{}}
@@ -56,21 +54,21 @@ Pranav Garg & Jiya Mahajan\\
 MOTA and IDF1 summarise a whole video in one number and do not say where a tracker loses an object's identity.
 We score SORT, ByteTrack and OC-SORT \emph{per occlusion event}: does an object leave an occlusion with the
 identity it entered with? All trackers receive identical cached YOLOv8 boxes and, separately, an oracle detector
-that hides occluded objects, so detector and tracker errors are separated. On \DTSeqs{} DanceTrack validation
-videos (\DTEvents{} occlusion events), ByteTrack leads MOTA (\DTbMOTA) and IDF1 (\DTbIDFone), but per event the
-three trackers are close once they keep lost tracks equally long (survival \DTapS, \DTbS{} and \DToS{}). Most of
-ByteTrack's advantage over default SORT comes from its longer track lifetime: removing its signature second
-association changes survival by \DTdBvsC{} \DTdBvsCCI. Neither of two pre-declared fixes reduced switches.
-\ifown{We repeat the study on a clip of a dense Patiala intersection that we recorded and annotated
-(\OWNEvents{} events).}{A clip of a dense Patiala intersection that we recorded is being annotated as a second,
-Indian data slice.} All numbers are reproduced by one command (\texttt{bash run\_all.sh}).
+that hides occluded objects. On \TRSeqs{} dense urban-traffic CCTV videos (FastTracker-MOT 2025, \TRObjPerFrame{}
+objects per frame, \TREvents{} occlusion events), ByteTrack leads MOTA (\TRbMOTA{} vs \TRaMOTA{} for SORT) and
+IDF1 (\TRbIDFone{} vs \TRaIDFone). Per occlusion event, however, it is no better than SORT given the same track
+lifetime (\TRdBvsAP{} \TRdBvsAPCI) or than OC-SORT, and its reduction in identity switches happens entirely outside
+occlusion events. Removing its second association lowers MOTA to \TRcMOTA{} and IDF1 to \TRcIDFone{} but leaves
+survival unchanged (\TRdBvsC{} \TRdBvsCCI): the second round buys coverage, not identity through occlusion.
+DanceTrack (2022) shows the same pattern, and UVH-26 (Bengaluru, 2025) places Indian CCTV traffic in context. One
+command, \texttt{bash run\_all.sh}, reproduces every number.
 \end{abstract}
 
 %-------------------------------------------------------------------------------------------
 \section{Problem}
 \label{sec:problem}
-Topic P23 asks how tracking-by-detection copes with dense Indian traffic, where two-wheelers, auto-rickshaws,
-cycles and pedestrians constantly pass behind buses and trucks. The standard answer is a table of MOTA
+Topic P23 asks how tracking-by-detection copes with dense traffic, where small road users constantly pass behind
+buses and trucks; Indian intersections are an extreme case. The standard answer is a table of MOTA
 \cite{bernardin2008clear} and IDF1 \cite{ristani2016idf1}. Both are sums over every frame: MOTA is dominated by
 missed detections in dense scenes, and neither says \emph{where} an identity was lost.
 
@@ -81,14 +79,14 @@ caused by the mechanism it claims, the second association of low-score boxes? (Q
 identity switches come from: occlusion, a detector miss, or association?
 
 \noindent\textbf{Contributions.} (i) an event-level evaluation with a detector-free oracle, controls and
-track-clustered intervals; (ii) a mechanism ablation of ByteTrack; (iii) a controlled gap sweep giving each
-tracker's occlusion ceiling; (iv) a rule-selected analysis of 10 switches with two pre-declared fixes tested;
-(v) a new Indian data slice that we recorded and annotated. Every number is produced by \texttt{run\_all.sh}.
+track-clustered intervals; (ii) a mechanism ablation of ByteTrack on dense traffic; (iii) a controlled gap sweep
+giving each tracker's occlusion ceiling; (iv) a rule-selected analysis of 10 switches with two pre-declared fixes
+tested; (v) an occlusion comparison of dense traffic, DanceTrack and Indian CCTV traffic. Every number is
+produced by \texttt{run\_all.sh}.
 
-\noindent\textbf{Scope of resources.} Every dataset (DanceTrack 2022, UVH-26 2025, our 2026 clip), detector
-(YOLOv8 2023, RT-DETR 2024, YOLO11 2024) and compared method (ByteTrack 2022, OC-SORT 2023) is from 2022 or
-later. The only older citations are SORT, which the topic names as the baseline, and the definitions of the
-metrics the course requires; reused code and metrics must be credited.
+\noindent\textbf{Scope of resources.} Every dataset (DanceTrack 2022, FastTracker-MOT 2025, UVH-26 2025),
+detector (YOLOv8 2023) and compared method (ByteTrack 2022, OC-SORT 2023) is from 2022 or later. The only older
+citations are SORT, which the topic names as the baseline, and the definitions of the metrics the course requires.
 
 %-------------------------------------------------------------------------------------------
 \section{Related Work}
@@ -97,36 +95,35 @@ metrics the course requires; reused code and metrics must be credited.
 and is the baseline the topic names. ByteTrack \cite{zhang2022bytetrack} adds a second association round for
 low-score boxes, arguing that many of them are occluded objects. OC-SORT \cite{cao2023ocsort} re-anchors the
 Kalman state on the last observation after an occlusion, which targets exactly the failure we measure.
-Hybrid-SORT \cite{yang2024hybridsort} adds weak cues such as height and confidence. \emph{Position:} we test
-these trackers' stated mechanisms on new data rather than proposing a new tracker.
+Hybrid-SORT \cite{yang2024hybridsort} adds weak cues such as height and confidence, and FastTracker
+\cite{hashempoor2025fasttracker} adds occlusion-aware re-identification for vehicles. \emph{Position:} we test
+the stated mechanisms of the first three on new data rather than proposing a new tracker.
 
 \textbf{Appearance-based trackers.} BoT-SORT \cite{aharon2022botsort}, StrongSORT \cite{du2023strongsort} and
 Deep OC-SORT \cite{maggiolino2023deepocsort} add re-identification features. \emph{Position:} we keep to
-motion-only trackers so that identity loss can be attributed to motion and detection alone; appearance models
-are a limitation (Sec.~\ref{sec:limits}).
+motion-only trackers so that identity loss can be attributed to motion and detection alone.
 
 \textbf{Benchmarks and metrics.} DanceTrack \cite{sun2022dancetrack} was built so that appearance does not help
-and motion is non-linear, which makes occlusion recovery the hard part; TrafficMOT \cite{liu2023trafficmot}
-brings tracking to traffic scenes. HOTA \cite{luiten2021hota} balances detection and association. All rank
-trackers with aggregate scores. \emph{Position:} we keep these metrics (via TrackEval \cite{trackeval}) and
-add a per-event score computed on the same runs.
+and motion is non-linear; TrafficMOT \cite{liu2023trafficmot} and FastTracker-MOT \cite{hashempoor2025fasttracker}
+bring dense multi-class traffic. HOTA \cite{luiten2021hota} balances detection and association. All rank trackers
+with aggregate scores. \emph{Position:} we keep these metrics (via TrackEval \cite{trackeval}) and add a per-event
+score computed on the same runs.
 
-\textbf{Indian traffic.} IDD-3D \cite{dokania2023idd3d} and UVH-26 \cite{sharma2025uvh26} document how
-Indian roads differ; UVH-26 reports large detection gains from Indian training data. HETRA
-\cite{shukla2026hetra} tracks Indian traffic with YOLOv8 and DeepSORT but reports counting accuracy, not identity
-metrics. \emph{Position:} we found no public Indian tracking set with identities from 2022 or later that could
-be downloaded (TrafficMOT's data is unreleased; IDD-X and IDD-3D need approval), so we annotated our own clip.
+\textbf{Indian traffic.} IDD-3D \cite{dokania2023idd3d} and UVH-26 \cite{sharma2025uvh26} document how Indian
+roads differ, and HETRA \cite{shukla2026hetra} tracks Indian traffic with YOLOv8 and DeepSORT but reports counting
+accuracy, not identity metrics. \emph{Position:} we found no public Indian tracking set with identities from 2022
+or later that could be downloaded (TrafficMOT's data is unreleased; IDD-X and IDD-3D need approval), so Indian
+data enters through UVH-26's occlusion statistics.
 
 %-------------------------------------------------------------------------------------------
 \section{Method}
 \label{sec:method}
 \textbf{What we reused and what we implemented.} We reused, unchanged except for compatibility shims, the
-official code of SORT, ByteTrack and OC-SORT, TrackEval for MOTA/IDF1/HOTA, Ultralytics YOLOv8m
-\cite{ultralytics2023yolov8} with COCO weights, RT-DETR \cite{zhao2024rtdetr} (only to pre-draw boxes for
-annotation), UVH-26's YOLO11-X weights, and CVAT \cite{cvat}. We implemented everything else in
-\texttt{p23/}: the occlusion measure, event extraction and outcomes, the oracle detector, the gap sweep, the
-controls, the cluster bootstrap, switch attribution, the case-study rule and every figure. Our one change to
-reused code is a switch that turns off ByteTrack's second association for the ablation.
+official code of SORT, ByteTrack and OC-SORT, TrackEval for MOTA/IDF1/HOTA, and Ultralytics YOLOv8m
+\cite{ultralytics2023yolov8} with COCO weights. We implemented everything else in \texttt{p23/}: the occlusion
+measure, event extraction and outcomes, the oracle detector, the gap sweep, the controls, the cluster bootstrap,
+switch attribution, the case-study rule and every figure. Our one change to reused code is a switch that turns
+off ByteTrack's second association for the ablation.
 
 \textbf{Occlusion (Eq.~1).} In an elevated view, the box with the lower bottom edge is nearer the camera. The
 hidden fraction of object $i$ at frame $t$ is the share of its box covered by the union of nearer boxes,
@@ -148,8 +145,8 @@ and OC-SORT receive the boxes scoring $\ge0.5$, the same set as ByteTrack's firs
 \textbf{Oracle detector.} Ground-truth boxes, score 1.0, only while the object is visible
 ($\mathrm{occ}<0.5$). Every occlusion then becomes a gap in the input, and no detector error remains.
 
-\textbf{Controlled gap sweep (Eq.~3).} For up to 50 targets drawn with the seed and stratified by class, the
-oracle boxes are deleted for $k\in\{2,5,10,20,30,60\}$ frames and every arm is re-run. $k_{50}$ is the gap at
+\textbf{Controlled gap sweep (Eq.~3).} For up to 5 targets per video drawn with the seed and stratified by class,
+the oracle boxes are deleted for $k\in\{2,5,10,20,30,60\}$ frames and every arm is re-run. $k_{50}$ is the gap at
 which $S(k)$ first crosses 0.5, by linear interpolation:
 $k_{50}=k_a+\frac{S(k_a)-0.5}{S(k_a)-S(k_b)}(k_b-k_a)$. Each tracker runs at its default lifetime and at 90
 frames, longer than any gap, so that the long-lifetime curve measures the motion model, not a setting.
@@ -157,30 +154,28 @@ frames, longer than any gap, so that the long-lifetime curve measures the motion
 \textbf{Statistics and controls.} 95\% intervals come from a cluster bootstrap over whole tracks (10{,}000
 resamples), because events of the same object are not independent; paired differences use the events both arms
 tracked. McNemar's test is descriptive only. Three controls must pass before any result is read: the ground truth
-scored as a tracker must give 100/100/100 and no switches; a copy with one planted identity swap must give exactly
-2 switches; and a gap of $k=0$ must give $S=1$.
+scored as a tracker must give 100/100/100 and no switches; a copy with one planted identity swap per video must
+give exactly 2 switches per video; and a gap of $k=0$ must give $S=1$.
 
 \textbf{Switch attribution and case study.} Each switch (a change of the identity matched to a ground-truth
-object) is labelled \emph{occlusion} (inside an event), \emph{detector miss} (no detection in the frames before
-it) or \emph{association} (the boxes were there). Ten ByteTrack switches are drawn with the seed, stratified by
-cause; two fixes were fixed in advance and each run once.
+object) is labelled \emph{occlusion} (the object was hidden by another box), \emph{detector miss} (no detection in
+the frames before it) or \emph{association} (the boxes were there). Ten ByteTrack switches are drawn with the seed,
+stratified by cause; two fixes were fixed in advance and each run once.
 
 %-------------------------------------------------------------------------------------------
 \section{Experiments}
 \label{sec:experiments}
-\textbf{Data.} \emph{DanceTrack} \cite{sun2022dancetrack}, validation split, the first \DTSeqs{} videos in name
-order (\DTFrames{} frames at \DTFps{} fps, \DTEvents{} occlusion events; public ground truth).
-\ifown{\emph{Own clip}: \OWNFrames{} frames at \OWNFps{} fps of a signalised Patiala intersection, filmed from
-an elevated point and annotated in CVAT with six classes (pedestrian, two-wheeler, three-wheeler, car, bus/truck,
-cycle); faces and plates are pixelated in every figure.}{\emph{Own clip}: a signalised Patiala intersection,
-filmed from an elevated point and annotated in CVAT with six classes; results pending.}
-\emph{UVH-26} \cite{sharma2025uvh26}: validation annotations only, for occlusion statistics. No model is
-trained and nothing is tuned: every threshold was fixed in the proposal, so there is no split to leak.
+\textbf{Data.} \emph{Dense traffic:} FastTracker-MOT \cite{hashempoor2025fasttracker}, all \TRSeqs{} videos
+(\TRFrames{} frames at \TRFps{} fps, \TREvents{} occlusion events): urban CCTV views of intersections,
+crosswalks and a tunnel, by day and at night, with public ground truth for 9 traffic classes. \emph{DanceTrack}
+\cite{sun2022dancetrack}, validation split, the first \DTSeqs{} videos in name order (\DTFrames{} frames,
+\DTEvents{} events). \emph{UVH-26} \cite{sharma2025uvh26}: Bengaluru CCTV validation annotations, for occlusion
+statistics only. No model is trained and nothing is tuned: every threshold was fixed in the proposal.
 
 \textbf{Metrics, seeds, hardware.} MOTA, IDF1 and HOTA (TrackEval), IDSW, and survival $S$ with its interval.
 Seed \Seed{} (printed in \fpath{results/logs/pipeline.log}); \GPU{} GPU; the full run takes \RuntimeMin{}
-minutes. \textbf{Controls:} perfect tracker \DTCtrlPerfect, single swap \DTCtrlSwap{} (exactly 2 switches in
-each video), zero gap \DTCtrlZeroGap.
+minutes. \textbf{Controls} passed on both data sets: perfect tracker \TRCtrlPerfect/\DTCtrlPerfect, single swap
+\TRCtrlSwap/\DTCtrlSwap, zero gap \TRCtrlZeroGap/\DTCtrlZeroGap{} (traffic/DanceTrack).
 
 \begin{table*}[t]
 \centering\small
@@ -191,53 +186,55 @@ identity, with a 95\% cluster-bootstrap interval. The same arms on oracle boxes:
 \label{tab:main}
 \end{table*}
 
-\textbf{Q1: the ranking depends on the metric (Tab.~\ref{tab:main}, Fig.~\ref{fig:rank}).} On DanceTrack,
-ByteTrack leads MOTA (\DTbMOTA) and IDF1 (\DTbIDFone), while OC-SORT leads HOTA (\DToHOTA) and has the fewest
-identity switches (\DToIDSW). Per occlusion event, the trackers that keep lost tracks equally long are within each
-other's intervals: $S=$ \DTapS{} for SORT with matched lifetime, \DTbS{} for ByteTrack and \DToS{} for OC-SORT.
-The clear gap is default SORT (\DTaS), which deletes a track after one missed frame. On the same events,
-ByteTrack beats default SORT by \DTdBvsA{} \DTdBvsACI{} but SORT with the matched lifetime by only \DTdBvsAP{}
-\DTdBvsAPCI: most of ByteTrack's advantage in surviving an occlusion is its longer lifetime. Matching the
-lifetime raises SORT's survival but not its IDF1 (\DTaIDFone{} vs \DTapIDFone), so the two scores measure
-different things.
-\ifown{\resultnote{own-clip paragraph}}{}
-
 \begin{figure*}[t]
 \centering
-\ifown{\includegraphics[width=0.92\textwidth]{own_clip/fig_rankings.png}}{\includegraphics[width=0.92\textwidth]{dancetrack/fig_rankings.png}}
-\caption{Arms ranked by MOTA, IDF1 and event survival $S$ (YOLOv8 boxes)\ifown{ on our clip}{ on DanceTrack}.}
+\includegraphics[width=0.92\textwidth]{traffic/fig_rankings.png}
+\caption{Dense traffic: arms ranked by MOTA, IDF1 and event survival $S$ (YOLOv8 boxes). The aggregate
+leader, ByteTrack, is not the leader per occlusion event.}
 \label{fig:rank}
 \end{figure*}
 
-\textbf{When every occlusion is a gap (oracle boxes).} With the oracle, ByteTrack's lead over matched-lifetime
-SORT grows to \DTdBvsAPOr{} \DTdBvsAPCIOr, and OC-SORT falls below ByteTrack by \DTdOvsBOr{} \DTdOvsBCIOr{},
-although OC-SORT has the best oracle IDF1 (\DToIDFoneOr) and HOTA (\DToHOTAOr) and the fewest switches
-(\DToIDSWOr). The event outcomes explain the disagreement: OC-SORT \emph{switches} fewer identities than
-ByteTrack (\DToSwitchedOr{} vs \DTbSwitchedOr), but \DToLostOr{} of its events end \emph{lost}, with no identity
-within $w$ frames, against \DTbLostOr{} for ByteTrack; matched-lifetime SORT shows the same pattern
-(\DTapLostOr{} lost). We attribute this to output rules, not identity: SORT and OC-SORT report a track only after
-three consecutive matches, ByteTrack as soon as it is re-matched. $S$ counts a late report as a loss
-(Sec.~\ref{sec:limits}).
+\textbf{Q1: the ranking does not survive (Tab.~\ref{tab:main}, Fig.~\ref{fig:rank}).} On dense traffic,
+ByteTrack leads every aggregate metric: MOTA \TRbMOTA, IDF1 \TRbIDFone, HOTA \TRbHOTA, and the fewest identity
+switches (\TRbIDSW). Per occlusion event, the arms that keep lost tracks equally long are within each other's
+intervals: $S=$ \TRapS{} for SORT with matched lifetime, \TRbS{} for ByteTrack and \TRoS{} for OC-SORT. On the
+same events, ByteTrack beats default SORT by \TRdBvsA{} \TRdBvsACI{}, but SORT with the matched lifetime by only
+\TRdBvsAP{} \TRdBvsAPCI{}, and OC-SORT matches it (\TRdOvsB{} \TRdOvsBCI). Most of the gain over default SORT
+is therefore the lifetime. ByteTrack's real advantage is elsewhere: it gives an identity to more objects before
+they are hidden (\TRbUntracked{} untracked events vs \TRapUntracked{} for matched SORT), and it cuts switches from
+\TRapSwTotal{} to \TRbSwTotal, yet the switches inside occlusion events rise from \TRapSwInside{} to
+\TRbSwInside. DanceTrack agrees: ByteTrack leads MOTA (\DTbMOTA) and IDF1 (\DTbIDFone), while survival is
+\DTapS, \DTbS{} and \DToS{} for the three matched arms.
 
-\textbf{Occlusion ceiling (Tab.~\ref{tab:gap}).} At default lifetimes, $k_{50}$ restates the configuration:
-\DTKfiftyByteTrackDef{} and \DTKfiftyOCSORTDef{} frames for a 20-frame lifetime, \DTKfiftySORTDef{} for SORT, as
-documented. At 90 frames it measures the motion model: \DTKfiftySORTLong{} frames for SORT,
-\DTKfiftyOCSORTLong{} for OC-SORT and \DTKfiftyByteTrackLong{} for ByteTrack (at \DTFps{} fps, about 1.3\,s,
-2.8\,s and more than 3\,s). Only \DTGapTargets{} targets qualified (\DTGapTargetsMin{} at $k=60$), so these
-ceilings are coarse; the non-monotone points are sampling noise.
+\textbf{When every occlusion is a gap (oracle boxes).} With the oracle, about half of all identities are lost in
+dense traffic ($S=$ \TRapSOr, \TRbSOr, \TRoSOr); with ByteTrack, \TRbSwitchedOr{} of \TREvents{} events end
+with another object's identity.
+ByteTrack's lead over matched SORT is small but clear (\TRdBvsAPOr{} \TRdBvsAPCIOr), and OC-SORT falls slightly
+below it (\TRdOvsBOr{} \TRdOvsBCIOr) although OC-SORT has the best oracle HOTA (\TRoHOTAOr). As on DanceTrack,
+SORT and OC-SORT end more events \emph{lost} (\TRapLostOr{} and \TRoLostOr{} vs \TRbLostOr): they report a track
+only after three consecutive matches, ByteTrack as soon as it is re-matched, and $S$ counts a late report as a
+loss (Sec.~\ref{sec:limits}).
 
 \begin{table*}[t]
 \centering\small
 \maybeinput{\res/tables/gap_sweep.tex}
 \caption{Survival $S(k)$ after a controlled gap of $k$ frames (oracle boxes), and the occlusion ceiling $k_{50}$:
-the gap at which half of the identities are lost.}
+the gap at which half of the identities are lost. Traffic videos run at 15 or 30 fps, so the default lifetime
+differs by video.}
 \label{tab:gap}
 \end{table*}
 
-\textbf{Is the premise true? (Tab.~\ref{tab:occ}).} By the same measure, \DTHiddenFifty\% of DanceTrack boxes
-are at least half hidden, against \UVHHiddenFifty\% of UVH-26 boxes, although UVH-26 frames hold more objects
-(\UVHObjPerFrame{} vs \DTObjPerFrame{} per frame). Elevated Indian CCTV views are crowded but, by box overlap,
-less deeply occluded than DanceTrack. \ifown{\resultnote{own-clip share: \OWNHiddenFifty\%}}{}
+\textbf{Occlusion ceiling (Tab.~\ref{tab:gap}).} At default lifetimes, survival falls to zero just after the
+lifetime, so $k_{50}$ restates the setting (\TRKfiftySORTDef{} frames for SORT).
+At 90 frames, all three trackers keep more than half of the identities across gaps of 60 frames in traffic
+(\TRKfiftySORTLong{} for each), whereas on DanceTrack SORT's ceiling is \DTKfiftySORTLong{} frames and OC-SORT's
+\DTKfiftyOCSORTLong. Vehicles move smoothly, so a constant-velocity Kalman filter predicts them well: in traffic,
+the occlusion ceiling is set by how long a tracker \emph{waits}, not by how well it predicts.
+
+\textbf{Is dense traffic really more occluded? (Tab.~\ref{tab:occ}).} By the same measure, \TRHiddenFifty\% of
+traffic boxes are at least half hidden, against \DTHiddenFifty\% on DanceTrack and \UVHHiddenFifty\% in UVH-26.
+Bengaluru CCTV frames hold \UVHObjPerFrame{} objects against \TRObjPerFrame{} here: from an elevated pole camera,
+Indian traffic is crowded but, by box overlap, less deeply occluded than these intersections.
 
 \begin{table}[t]
 \centering\scriptsize\setlength{\tabcolsep}{2pt}
@@ -251,15 +248,12 @@ less deeply occluded than DanceTrack. \ifown{\resultnote{own-clip share: \OWNHid
 \label{sec:ablation}
 If ByteTrack's gain comes from re-associating low-score boxes of occluded objects, removing that round (arm c)
 should lower survival in \emph{partial} occlusions, where such boxes exist, and change nothing on oracle boxes,
-which have no low-score tier. The second prediction held exactly: on oracle boxes, arms b and c are identical in
-every metric (Tab.~\ref{tab:abl}), which also confirms that our switch removes only that round. The first did
-not: on DanceTrack, removing the round changes survival by \DTdBvsC{} \DTdBvsCCI{}, in partial and full
-occlusions alike. What the round does buy is boxes: without it, false negatives rise from \DTbFN{} to \DTcFN, MOTA
-falls from \DTbMOTA{} to \DTcMOTA{} and IDF1 from \DTbIDFone{} to \DTcIDFone, with the same number of switches
-(\DTbIDSW). The second association improves \emph{coverage}, not \emph{identity through occlusion}. ByteTrack's
-edge over matched-lifetime SORT is also larger in full occlusions, where there is no box to re-associate, than in
-partial ones (P2, Tab.~\ref{tab:pred}).
-\ifown{\resultnote{own clip: \OWNdBvsC{} \OWNdBvsCCI}}{}
+which have no low-score tier. The second prediction held exactly: on oracle boxes arms b and c are identical in
+every metric (Tab.~\ref{tab:abl}), which also confirms that our switch removes only that round. The first did not:
+removing the round changes survival by \TRdBvsC{} \TRdBvsCCI{} in traffic and \DTdBvsC{} \DTdBvsCCI{} on
+DanceTrack. What the round buys is boxes: in traffic, without it, false negatives rise from \TRbFN{} to \TRcFN,
+MOTA falls from \TRbMOTA{} to \TRcMOTA{} and IDF1 from \TRbIDFone{} to \TRcIDFone. The second association
+improves \emph{coverage}, not \emph{identity through occlusion}.
 
 \begin{table}[t]
 \centering\scriptsize\setlength{\tabcolsep}{2pt}
@@ -271,36 +265,36 @@ partial ones (P2, Tab.~\ref{tab:pred}).
 %-------------------------------------------------------------------------------------------
 \section{Failure Analysis}
 \label{sec:failures}
-ByteTrack on YOLOv8 boxes changes the identity of a ground-truth object \DTbSwTotal{} times on DanceTrack:
-\DTbSwOcc{} inside occlusion events, \DTbSwAssoc{} association errors with the boxes present, and \DTbSwMiss{}
-after a detector miss. (TrackEval's IDSW, \DTbIDSW, counts switches with a different rule.) Ten switches were drawn
-by rule (\fpath{results/dancetrack/tables/case_study_10_switches.csv}); Fig.~\ref{fig:case} shows one or more of
-each cause.
+ByteTrack on YOLOv8 boxes changes the identity of a ground-truth object \TRbSwTotal{} times in traffic:
+\TRbSwOcc{} times after an occlusion by another object, \TRbSwAssoc{} association errors with the boxes present,
+and \TRbSwMiss{} after a detector miss. Ten switches were drawn by rule
+(\fpath{results/traffic/tables/case_study_10_switches.csv}); Fig.~\ref{fig:case} shows one or more of each cause.
 \begin{itemize}
-\item \textbf{Fast motion (switch 1).} A dancer swings sideways within one frame; the Kalman prediction appears to lag,
-its IoU with the new box drops below the threshold, and a new identity is born while the old one lingers as a ghost.
-\item \textbf{Look-alike neighbours (switch 2).} Two dancers in identical white clothes stand side by side; the
-predicted box straddles both, and the identity jumps to the neighbour. A motion-only tracker has no cue to refuse.
-\item \textbf{Unusual pose (switch 5).} A dancer drops to the floor; YOLOv8 misses her for 12 frames, and the
-reappearing box (seated, arms spread) is too different in shape to be matched.
-\item \textbf{Crowd at the start (switch 8).} In the first frames four dancers overlap; a hidden dancer's identity
-passes to a box that already covers the cluster.
+\item \textbf{Leaving the frame (switches 1, 2).} A car drives out at the image border; its box shrinks to the
+visible part while the predicted box stays wide, their IoU drops below the threshold, and the last few
+visible frames receive a new identity.
+\item \textbf{Hidden by the scene (switch 5).} A concrete mixer passes behind a flyover pillar for about two
+seconds. The pillar is not an annotated object, so Eq.~1 sees no occlusion and the switch is labelled a
+\emph{detector miss}: our measure is blind to static occluders.
+\item \textbf{Hidden by a truck (switch 8).} A motorcyclist is covered by a passing truck for about a second and
+reappears with a new identity, the failure the topic describes.
 \end{itemize}
 
 \begin{figure}[t]
 \centering
-\ifown{\includegraphics[width=\linewidth]{own_clip/fig_case_study.png}}{\includegraphics[width=\linewidth]{dancetrack/fig_case_study.png}}
-\caption{One rule-selected switch of each cause (ByteTrack). White: ground truth; blue: identity before the
-switch; orange: identity after.}
+\includegraphics[width=\linewidth]{traffic/fig_case_study.png}
+\caption{One rule-selected switch of each cause (ByteTrack, dense traffic). White: ground truth; blue: identity
+before the switch; orange: identity after.}
 \label{fig:case}
 \end{figure}
 
-\textbf{Fixes (Tab.~\ref{tab:fix}).} Two cheap fixes were declared before the run and each run once. Neither
-helped. Keeping lost tracks three times longer left survival unchanged (\DTFixoneS{} vs \DTFixzeroS) and raised
-switches from \DTFixzeroIDSW{} to \DTFixoneIDSW, probably because a stale track can now capture someone else. Raising the
-high-score threshold to 0.4 raised switches to \DTFixtwoIDSW{} and false positives from \DTFixzeroFP{} to
-\DTFixtwoFP. The case study suggests the remaining failures need cues these trackers lack (appearance, pose), not other settings.
-\ifown{\resultnote{own-clip switches and causes: \OWNbSwTotal{} total, \OWNbSwOcc{} occlusion}}{}
+\textbf{Fixes (Tab.~\ref{tab:fix}).} Two cheap fixes were declared before the run and each run once. In traffic,
+keeping lost tracks three times longer \emph{helped}: survival rose from \TRFixzeroS{} to \TRFixoneS{} and
+switches fell from \TRFixzeroIDSW{} to \TRFixoneIDSW, consistent with the gap sweep. On DanceTrack the same fix
+raised switches (\DTFixzeroIDSW{} to \DTFixoneIDSW), probably because dancers' erratic motion lets a stale track
+capture a neighbour. Raising the high-score threshold to 0.4 raised switches in both (traffic: \TRFixtwoIDSW) and
+added false positives (\TRFixzeroFP{} to \TRFixtwoFP). The remaining failures need cues these trackers lack
+(appearance, scene layout), not other settings.
 
 \begin{table}[t]
 \centering\scriptsize\setlength{\tabcolsep}{2pt}
@@ -312,30 +306,31 @@ high-score threshold to 0.4 raised switches to \DTFixtwoIDSW{} and false positiv
 %-------------------------------------------------------------------------------------------
 \section{Changes from the Proposal}
 \label{sec:changes}
-\textbf{Gates.} Gate 1 (controls pass, $\ge$50 events): passed on DanceTrack (\DTEvents{} events)\ifown{ and
-on our clip (\OWNEvents{} events, \OWNGateOne)}{}. Gate 2 (cached detections, metric table, repository) and
-Gate 3 (survival with intervals, ablation, gap sweep with zero-gap control) passed: every table above was produced
-by one command. Gate 4 (case study, one script rebuilds everything) passed.
+\textbf{Gates.} Gate 1 (controls pass, $\ge$50 events): passed in traffic (\TREvents{} events) and on DanceTrack
+(\DTEvents). Gate 2 (cached detections, metric table, repository) and Gate 3 (survival with intervals, ablation,
+gap sweep with zero-gap control) passed: every table above was produced by one command. Gate 4 (case study, one
+script rebuilds everything) passed.
 
 \textbf{What changed and why.}
 (1)~\emph{Data.} The proposal's public comparators were older benchmarks; the course later required resources
-from 2022 or later, so they were removed entirely. DanceTrack (2022) is now the public benchmark and UVH-26 (2025)
-the Indian comparator; no pre-2022 dataset is used anywhere.
-(2)~\emph{Clip length.} The proposal planned 2 minutes at 30 fps; we annotate 30\,s at 15 fps, within the
-fallback the proposal allowed, to fit the time left after the data change.
+from 2022 or later, so they were removed. DanceTrack (2022) and UVH-26 (2025) replaced them.
+(2)~\emph{Self-annotated clip dropped.} The proposal's main slice was a 2-minute clip of a Patiala intersection
+that we would record and annotate. After the data change we did not have time to record and annotate it, so the
+dense-traffic slice is FastTracker-MOT (2025), a public benchmark with ground truth. Its videos are not from
+India, so we make no claim about tracking on Indian roads; Indian traffic enters only through UVH-26's occlusion
+statistics. The pipeline still accepts our own clip (\fpath{ANNOTATION_GUIDE.md}).
 (3)~\emph{Thresholds.} The proposal planned to set the occlusion threshold and window $w$ on the first 20\,s of
 the clip; we used the proposal's values (0.5, 5) unchanged on all data, which removes tuning altogether.
 (4)~\emph{OC-SORT} moved from a stretch arm into every table.
-(5)~\emph{Gap targets.} Only \DTGapTargets{} DanceTrack targets met the visibility rule, not 50.
-(6)~\emph{Dropped:} the IDD-Temporal spot check (no identities); the score trace and Kalman box in the
-case-study strips; a third fix.
+(5)~\emph{Dropped:} the IDD-Temporal spot check (no identities), annotator agreement (no clip), the Indian-trained
+detector comparison (no Indian video), the score trace in the case-study strips, and a third fix.
 
 \textbf{Outcomes against the direction declared in October (Tab.~\ref{tab:pred}).} ByteTrack did beat SORT on
-MOTA and IDF1 (P1). Its event-level advantage did \emph{not} concentrate in partial occlusions (P2) and did
-\emph{not} vanish with oracle boxes (P3); removing its second association did not lower survival (P4); and it did
-not reduce switches against matched-lifetime SORT (the pre-registered criterion). These are negative results for
-the mechanism ByteTrack proposes: on DanceTrack, its identity advantage comes from how long and how it keeps lost
-tracks, not from low-score boxes.
+MOTA and IDF1 in both data sets (P1). Its event-level advantage did not concentrate in partial occlusions (P2),
+removing its second association did not lower survival (P4), and it did not reduce switches inside occlusion
+events (the pre-registered criterion). P3 could not be tested in traffic, because ByteTrack had no clear advantage
+on detector boxes to lose. These are negative results for the mechanism ByteTrack proposes: its strong aggregate
+scores come from covering more boxes, not from keeping identities through occlusion.
 
 \begin{table*}[t]
 \centering\scriptsize
@@ -349,20 +344,17 @@ tracks, not from low-score boxes.
 \section{Limitations}
 \label{sec:limits}
 \begin{itemize}
-\item \textbf{Data.} DanceTrack is people dancing, not traffic: it tests occlusion recovery, not Indian traffic.
-Our clip is one intersection, one viewpoint and one time of day; nothing here generalises to night, rain,
-dash-cams or other cities.
-\item \textbf{The survival score.} $S$ counts a track that is reported late (after the $w=5$-frame window) as
-lost, which penalises the SORT family's three-hit output rule; this explains part of the oracle results.
-\item \textbf{Annotation.} \ifown{\resultnote{annotator agreement: \AgreeIDFone{} IDF1 over \Agreeseconds\,s, or
-``not measured''.}}{Agreement between annotators is reported with the clip.} Boxes were pre-drawn by RT-DETR and
-corrected by hand; objects that neither saw are missing.
-\item \textbf{Occlusion measure.} ``In front'' uses image position, not depth, and box overlap overstates pixel
-occlusion.
-\item \textbf{Statistics.} Intervals resample occluded tracks but not occluders, so dependence through a shared
-occluder is not modelled. The gap sweep has few targets.
-\item \textbf{Trackers and detector.} Motion-only trackers; appearance-based ones may behave differently under long
-occlusions. YOLOv8 uses COCO weights, which have no auto-rickshaw class.
+\item \textbf{No Indian tracking ground truth.} The traffic videos are not Indian, and DanceTrack is not traffic.
+UVH-26 gives occlusion statistics only; nothing here measures tracking on Indian roads.
+\item \textbf{The survival score.} $S$ counts a track reported after the $w=5$-frame window as lost, which
+penalises the SORT family's three-hit output rule. Events whose object had no identity beforehand are excluded,
+so arms are compared on paired events.
+\item \textbf{Occlusion measure.} ``In front'' uses image position, not depth; box overlap overstates pixel
+occlusion; static occluders (pillars, poles) are invisible to it and their switches count as detector misses.
+\item \textbf{Detector.} YOLOv8 with COCO weights misses many of the 9 traffic classes (MOTA \TRbMOTA{} at best),
+so about half of all events start without an identity.
+\item \textbf{Statistics.} Intervals resample occluded tracks but not occluders; the gap sweep has few targets.
+\item \textbf{Trackers.} Motion-only; appearance-based trackers may behave differently under long occlusions.
 \end{itemize}
 
 \FloatBarrier
@@ -377,10 +369,9 @@ occlusions. YOLOv8 uses COCO weights, which have no auto-rickshaw class.
 
 \section*{AI Declaration}
 We used Claude (Anthropic) as an assistant. It helped design the evaluation, wrote most of the code in
-\texttt{p23/}, \texttt{tools/} and \texttt{tests/}, searched for datasets and drafted this report and the
-slides. \ifown{We recorded and annotated the clip, ran}{We ran} every experiment, checked each citation against its
-source, and can explain every part of the code. Every number in this report is produced by \texttt{bash run\_all.sh} and
-traced in its committed logs.
+\texttt{p23/}, \texttt{tools/} and \texttt{tests/}, searched for datasets, and drafted this report and the slides.
+We ran every experiment, checked each citation against its source, and can explain every part of the code. Every
+number in this report is produced by \texttt{bash run\_all.sh} and traced in its committed logs.
 \resultnote{edit so that it is exactly true for your team, then sign}\\[4pt]
 Signed: \rule{3.2cm}{0.4pt} (Pranav Garg) \quad \rule{3.2cm}{0.4pt} (Jiya Mahajan)
 

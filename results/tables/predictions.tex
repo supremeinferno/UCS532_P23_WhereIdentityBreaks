@@ -7,5 +7,10 @@ DanceTrack (val subset) & P2 advantage concentrated in partial occlusions & DID 
 DanceTrack (val subset) & P3 advantage vanishes with oracle boxes & DID NOT HOLD & S(b)-S(a') YOLOv8 +0.029 (CI low +0.009); oracle +0.138 (95\% CI +0.104 to +0.171) \\
 DanceTrack (val subset) & P4 removing the 2nd association lowers survival & INCONCLUSIVE (95\% CI includes 0) & S(b)-S(c) +0.000 (95\% CI -0.015 to +0.016, 553 events) \\
 DanceTrack (val subset) & Pre-registered criterion (b vs a') & NOT MET & ByteTrack did not reduce switches against a' (339 vs 320) \\
+Dense traffic (FastTracker) & P1 ByteTrack beats SORT on MOTA and IDF1 & HELD & MOTA: b 44.3 vs a 37.6, a' 38.2; IDF1: b 56.8 vs a 42.1, a' 49.8 \\
+Dense traffic (FastTracker) & P2 advantage concentrated in partial occlusions & DID NOT HOLD & S(b)-S(a') partial -0.025 (399 events), full -0.049 (170 events) \\
+Dense traffic (FastTracker) & P3 advantage vanishes with oracle boxes & NOT TESTABLE (no clear advantage on detector boxes to vanish) & S(b)-S(a') YOLOv8 +0.019 (CI low -0.019); oracle +0.033 (95\% CI +0.014 to +0.053) \\
+Dense traffic (FastTracker) & P4 removing the 2nd association lowers survival & INCONCLUSIVE (95\% CI includes 0) & S(b)-S(c) +0.004 (95\% CI -0.022 to +0.031, 476 events) \\
+Dense traffic (FastTracker) & Pre-registered criterion (b vs a') & NOT MET & reduction 141 switches (766 $\rightarrow$ 625), -15 of it inside events (-11\%) \\
 \bottomrule
 \end{tabular}

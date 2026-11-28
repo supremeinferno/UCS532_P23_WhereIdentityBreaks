@@ -9,6 +9,15 @@
     "local_dir": null,
     "_data_dir": "data"
   },
+  "traffic": {
+    "enabled": true,
+    "hf_repo": "Fleyderer/FastTracker-Benchmark-MOT",
+    "subdir": "FastTracker-Benchmark-MOT/train",
+    "revision": null,
+    "sequences": [],
+    "local_dir": null,
+    "_data_dir": "data"
+  },
   "own_clip": {
     "enabled": true,
     "meta": "data_annotations/own_clip.json",
@@ -28,7 +37,8 @@
   "detector": {
     "weights": "yolov8m.pt",
     "conf": 0.1,
-    "imgsz": 1280
+    "imgsz": 1280,
+    "_data_dir": "data"
   },
   "evaluation": {
     "occ_thr": 0.5,
@@ -44,6 +54,7 @@
     ],
     "n_targets": 50,
     "sweep_long_life": 90,
-    "n_boot": 10000
+    "n_boot": 10000,
+    "_data_dir": "data"
   }
 }

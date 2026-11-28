@@ -1,29 +1,29 @@
-2026-11-27 09:53:00  SEED = 0  (numpy, random, torch and every resampling use this seed)
-2026-11-27 09:53:00  environment: {'python': '3.13.16', 'platform': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'cpu': 'x86_64', 'cpu_count': 2, 'git_commit': 'f5bdf9e', 'torch': '2.14.1+cu130', 'gpu': 'Tesla T4', 'numpy': '2.4.6', 'scipy': '1.16.3', 'pandas': '2.2.3', 'ultralytics': '8.4.220', 'cv2': '4.14.0', 'huggingface_hub': '1.33.0', 'ram_gb': '12'}
-2026-11-27 09:53:00  === public tracker and metric code (pinned commits) ===
-2026-11-27 09:53:14  SORT 2236dff501, ByteTrack d1bf0191ad, OC-SORT 8462e7e729, TrackEval 12c8791b30
-2026-11-27 09:53:14  === public tracker and metric code (pinned commits) done in 13 s ===
-2026-11-27 09:53:14  === DanceTrack: download / locate ===
-2026-11-27 09:53:15  DanceTrack repository noahcao/dancetrack: 8 files, e.g. ['.gitattributes', 'README.md', 'dancetrack_url.xlsx', 'test1.zip', 'test2.zip', 'train1.zip', 'train2.zip', 'val.zip']
-2026-11-27 09:53:15  downloading noahcao/dancetrack/val.zip (several GB; a few minutes) ...
-2026-11-27 09:53:56  extracting ['dancetrack0004', 'dancetrack0005', 'dancetrack0007', 'dancetrack0010', 'dancetrack0014'] (6040 files)
-2026-11-27 09:54:11  DanceTrack subset used (5 sequences): ['dancetrack0004', 'dancetrack0005', 'dancetrack0007', 'dancetrack0010', 'dancetrack0014']
-2026-11-27 09:54:11  === DanceTrack: download / locate done in 57 s ===
-2026-11-27 09:54:11  === dancetrack: occlusion (Eq. 1) and events ===
-2026-11-27 09:54:16  dancetrack: 570 occlusion events (PASS); 34 tracks, 38480 boxes
-2026-11-27 09:54:16  === dancetrack: occlusion (Eq. 1) and events done in 5 s ===
-2026-11-27 09:54:16  === dancetrack: negative controls ===
-2026-11-27 09:54:27  dancetrack: perfect-tracker control PASS (MOTA 100.0000, IDF1 100.0000, HOTA 100.0000, IDSW 0); single-swap control PASS (IDSW per sequence [2, 2, 2, 2, 2])
-2026-11-27 09:54:27  === dancetrack: negative controls done in 12 s ===
-2026-11-27 09:54:27  === dancetrack: detections ===
-2026-11-27 09:55:57  dancetrack0004: 4595 boxes from yolov8m.pt cached to results/detections/dancetrack/dancetrack0004_yolov8.txt.gz
-2026-11-27 09:57:19  dancetrack0005: 4873 boxes from yolov8m.pt cached to results/detections/dancetrack/dancetrack0005_yolov8.txt.gz
-2026-11-27 09:58:45  dancetrack0007: 9142 boxes from yolov8m.pt cached to results/detections/dancetrack/dancetrack0007_yolov8.txt.gz
-2026-11-27 10:00:11  dancetrack0010: 6776 boxes from yolov8m.pt cached to results/detections/dancetrack/dancetrack0010_yolov8.txt.gz
-2026-11-27 10:01:34  dancetrack0014: 13044 boxes from yolov8m.pt cached to results/detections/dancetrack/dancetrack0014_yolov8.txt.gz
-2026-11-27 10:01:37  === dancetrack: detections done in 430 s ===
-2026-11-27 10:01:37  === dancetrack: tracking and TrackEval ===
-2026-11-27 10:03:46  dancetrack: MOTA / IDF1 / HOTA
+2026-11-27 19:28:33  SEED = 0  (numpy, random, torch and every resampling use this seed)
+2026-11-27 19:28:33  environment: {'python': '3.13.16', 'platform': 'Linux-6.6.159+-x86_64-with-glibc2.39', 'cpu': 'x86_64', 'cpu_count': 2, 'git_commit': 'f6382aa', 'torch': '2.14.1+cu130', 'gpu': 'Tesla T4', 'numpy': '2.4.6', 'scipy': '1.16.3', 'pandas': '2.2.3', 'ultralytics': '8.4.220', 'cv2': '4.14.0', 'huggingface_hub': '1.33.0', 'ram_gb': '12'}
+2026-11-27 19:28:34  === public tracker and metric code (pinned commits) ===
+2026-11-27 19:28:41  SORT 2236dff501, ByteTrack d1bf0191ad, OC-SORT 8462e7e729, TrackEval 12c8791b30
+2026-11-27 19:28:41  === public tracker and metric code (pinned commits) done in 7 s ===
+2026-11-27 19:28:41  === DanceTrack: download / locate ===
+2026-11-27 19:28:42  DanceTrack repository noahcao/dancetrack: 8 files, e.g. ['.gitattributes', 'README.md', 'dancetrack_url.xlsx', 'test1.zip', 'test2.zip', 'train1.zip', 'train2.zip', 'val.zip']
+2026-11-27 19:28:42  downloading noahcao/dancetrack/val.zip (several GB; a few minutes) ...
+2026-11-27 19:29:18  extracting ['dancetrack0004', 'dancetrack0005', 'dancetrack0007', 'dancetrack0010', 'dancetrack0014'] (6040 files)
+2026-11-27 19:29:32  DanceTrack subset used (5 sequences): ['dancetrack0004', 'dancetrack0005', 'dancetrack0007', 'dancetrack0010', 'dancetrack0014']
+2026-11-27 19:29:32  === DanceTrack: download / locate done in 51 s ===
+2026-11-27 19:29:32  === dancetrack: occlusion (Eq. 1) and events ===
+2026-11-27 19:29:37  dancetrack: 570 occlusion events (PASS); 34 tracks, 38480 boxes
+2026-11-27 19:29:37  === dancetrack: occlusion (Eq. 1) and events done in 5 s ===
+2026-11-27 19:29:37  === dancetrack: negative controls ===
+2026-11-27 19:29:48  dancetrack: perfect-tracker control PASS (MOTA 100.0000, IDF1 100.0000, HOTA 100.0000, IDSW 0); single-swap control PASS (IDSW per sequence [2, 2, 2, 2, 2])
+2026-11-27 19:29:48  === dancetrack: negative controls done in 11 s ===
+2026-11-27 19:29:48  === dancetrack: detections ===
+2026-11-27 19:29:48  dancetrack0004: reusing cached detections results/detections/dancetrack/dancetrack0004_yolov8.txt.gz
+2026-11-27 19:29:49  dancetrack0005: reusing cached detections results/detections/dancetrack/dancetrack0005_yolov8.txt.gz
+2026-11-27 19:29:49  dancetrack0007: reusing cached detections results/detections/dancetrack/dancetrack0007_yolov8.txt.gz
+2026-11-27 19:29:50  dancetrack0010: reusing cached detections results/detections/dancetrack/dancetrack0010_yolov8.txt.gz
+2026-11-27 19:29:50  dancetrack0014: reusing cached detections results/detections/dancetrack/dancetrack0014_yolov8.txt.gz
+2026-11-27 19:29:53  === dancetrack: detections done in 5 s ===
+2026-11-27 19:29:53  === dancetrack: tracking and TrackEval ===
+2026-11-27 19:32:03  dancetrack: MOTA / IDF1 / HOTA
  input                        arm  MOTA  IDF1  HOTA  DetA  AssA  IDSW   FP    FN    GT
 YOLOv8                    a  SORT 82.73 33.91 36.10 70.95 18.45   364  416  5867 38480
 YOLOv8  a' SORT, matched lifetime 83.07 33.82 36.06 70.32 18.56   280  441  5794 38480
@@ -35,46 +35,137 @@ oracle  a' SORT, matched lifetime 71.37 38.96 38.33 64.80 22.69   210    3 10803
 oracle               b  ByteTrack 73.60 38.15 36.06 63.00 20.66   221  139  9799 38480
 oracle c  ByteTrack, no 2nd round 73.60 38.15 36.06 63.00 20.66   221  139  9799 38480
 oracle                 o  OC-SORT 71.50 42.45 45.74 71.25 29.37   189    0 10776 38480
-2026-11-27 10:03:46  === dancetrack: tracking and TrackEval done in 129 s ===
-2026-11-27 10:03:46  === dancetrack: identity survival per occlusion event ===
-2026-11-27 10:04:50  === dancetrack: identity survival per occlusion event done in 64 s ===
-2026-11-27 10:04:50  === dancetrack: switch attribution and the pre-registered criterion ===
-2026-11-27 10:05:59  dancetrack: prediction P1 ByteTrack beats SORT on MOTA and IDF1: HELD -- MOTA: b 85.0 vs a 82.7, a' 83.1; IDF1: b 40.3 vs a 33.9, a' 33.8
-2026-11-27 10:05:59  dancetrack: prediction P2 advantage concentrated in partial occlusions: DID NOT HOLD -- S(b)-S(a') partial +0.007 (351 events), full +0.067 (205 events)
-2026-11-27 10:05:59  dancetrack: prediction P3 advantage vanishes with oracle boxes: DID NOT HOLD -- S(b)-S(a') YOLOv8 +0.029 (CI low +0.009); oracle +0.138 (95% CI +0.104 to +0.171)
-2026-11-27 10:05:59  dancetrack: prediction P4 removing the 2nd association lowers survival: INCONCLUSIVE (95% CI includes 0) -- S(b)-S(c) +0.000 (95% CI -0.015 to +0.016, 553 events)
-2026-11-27 10:05:59  dancetrack: prediction Pre-registered criterion (b vs a'): NOT MET -- ByteTrack did not reduce switches against a' (339 vs 320)
-2026-11-27 10:05:59  === dancetrack: switch attribution and the pre-registered criterion done in 70 s ===
-2026-11-27 10:05:59  === dancetrack: controlled gap sweep (oracle boxes) ===
-2026-11-27 10:06:23  dancetrack: dancetrack0004 gap sweep, 3 targets
-2026-11-27 10:06:52  dancetrack: dancetrack0005 gap sweep, 4 targets
-2026-11-27 10:07:48  dancetrack: dancetrack0007 gap sweep, 8 targets
-2026-11-27 10:08:22  dancetrack: dancetrack0010 gap sweep, 5 targets
-2026-11-27 10:09:29  dancetrack: dancetrack0014 gap sweep, 7 targets
-2026-11-27 10:09:29  dancetrack: zero-gap control PASS; targets {'person': 27}
-k                                 0     2     5    10    20    30    60        k50
-arm                                                                               
-ByteTrack, 90 frames            1.0  0.96  0.96  0.83  0.59  0.68  0.53        >60
-ByteTrack, default (20 frames)  1.0  0.96  0.96  0.83  0.59  0.11  0.00  21.871921
-OC-SORT, 90 frames              1.0  1.00  1.00  0.78  0.64  0.68  0.47  55.869565
-OC-SORT, matched (20 frames)    1.0  1.00  1.00  0.83  0.68  0.00  0.00  22.666667
-SORT, 90 frames                 1.0  1.00  1.00  0.70  0.55  0.47  0.41  26.333333
-SORT, default (1 frame)         1.0  0.00  0.00  0.00  0.00  0.00  0.00         <2
-2026-11-27 10:09:30  === dancetrack: controlled gap sweep (oracle boxes) done in 211 s ===
-2026-11-27 10:09:30  === dancetrack: case study and fixes ===
-2026-11-27 10:10:29  dancetrack: fixes
+2026-11-27 19:32:03  === dancetrack: tracking and TrackEval done in 130 s ===
+2026-11-27 19:32:03  === dancetrack: identity survival per occlusion event ===
+2026-11-27 19:33:06  === dancetrack: identity survival per occlusion event done in 63 s ===
+2026-11-27 19:33:06  === dancetrack: switch attribution and the pre-registered criterion ===
+2026-11-27 19:34:14  dancetrack: prediction P1 ByteTrack beats SORT on MOTA and IDF1: HELD -- MOTA: b 85.0 vs a 82.7, a' 83.1; IDF1: b 40.3 vs a 33.9, a' 33.8
+2026-11-27 19:34:14  dancetrack: prediction P2 advantage concentrated in partial occlusions: DID NOT HOLD -- S(b)-S(a') partial +0.007 (351 events), full +0.067 (205 events)
+2026-11-27 19:34:14  dancetrack: prediction P3 advantage vanishes with oracle boxes: DID NOT HOLD -- S(b)-S(a') YOLOv8 +0.029 (CI low +0.009); oracle +0.138 (95% CI +0.104 to +0.171)
+2026-11-27 19:34:14  dancetrack: prediction P4 removing the 2nd association lowers survival: INCONCLUSIVE (95% CI includes 0) -- S(b)-S(c) +0.000 (95% CI -0.015 to +0.016, 553 events)
+2026-11-27 19:34:14  dancetrack: prediction Pre-registered criterion (b vs a'): NOT MET -- ByteTrack did not reduce switches against a' (339 vs 320)
+2026-11-27 19:34:14  === dancetrack: switch attribution and the pre-registered criterion done in 69 s ===
+2026-11-27 19:34:14  === dancetrack: controlled gap sweep (oracle boxes) ===
+2026-11-27 19:34:38  dancetrack: dancetrack0004 gap sweep, 3 targets
+2026-11-27 19:35:06  dancetrack: dancetrack0005 gap sweep, 4 targets
+2026-11-27 19:36:00  dancetrack: dancetrack0007 gap sweep, 8 targets
+2026-11-27 19:36:35  dancetrack: dancetrack0010 gap sweep, 5 targets
+2026-11-27 19:37:41  dancetrack: dancetrack0014 gap sweep, 7 targets
+2026-11-27 19:37:41  dancetrack: zero-gap control PASS; targets {'person': 27}
+k                                 0     2     5    10    20    30    60   k50
+arm                                                                          
+ByteTrack, 90 frames            1.0  0.96  0.96  0.83  0.59  0.68  0.53   >60
+ByteTrack, default (20 frames)  1.0  0.96  0.96  0.83  0.59  0.11  0.00  21.9
+OC-SORT, 90 frames              1.0  1.00  1.00  0.78  0.64  0.68  0.47  55.9
+OC-SORT, matched (20 frames)    1.0  1.00  1.00  0.83  0.68  0.00  0.00  22.7
+SORT, 90 frames                 1.0  1.00  1.00  0.70  0.55  0.47  0.41  26.3
+SORT, default (1 frame)         1.0  0.00  0.00  0.00  0.00  0.00  0.00    <2
+2026-11-27 19:37:41  === dancetrack: controlled gap sweep (oracle boxes) done in 207 s ===
+2026-11-27 19:37:41  === dancetrack: case study and fixes ===
+2026-11-27 19:38:40  dancetrack: fixes
                           setting     S  IDSW   IDF1   MOTA   HOTA   FP   FN
              ByteTrack (baseline) 0.748   287 40.339 85.003 39.043 1117 4367
 fix 1: keep lost tracks 3x longer 0.746   307 39.838 85.026 38.279 1132 4323
   fix 2: high-score threshold 0.4 0.740   321 39.033 84.790 38.564 1329 4203
-2026-11-27 10:10:29  === dancetrack: case study and fixes done in 59 s ===
-2026-11-27 10:10:30  === own clip: video, frames, annotations ===
-2026-11-27 10:10:30  own clip: data_annotations/own_clip.json or data_annotations/own_clip_mot.zip not found -> skipped
-2026-11-27 10:10:30  === own clip: video, frames, annotations done in 0 s ===
-2026-11-27 10:10:30  === UVH-26: annotations and occlusion statistics ===
-2026-11-27 10:10:43  UVH-26: using UVH-26-Val/UVH-26-MV-Val.json (revision v1.0)
-2026-11-27 10:10:46  UVH-26 validation: 5297 images, 63497 boxes, categories ['Hatchback', 'Sedan', 'SUV', 'MUV', 'Bus', 'Truck', 'Three-wheeler', 'Two-wheeler', 'LCV', 'Mini-bus', 'Tempo-traveller', 'Bicycle', 'Van', 'Others']
-2026-11-27 10:10:52  === UVH-26: annotations and occlusion statistics done in 22 s ===
-2026-11-27 10:10:52  === occlusion statistics figure and exports ===
-2026-11-27 10:10:53  === occlusion statistics figure and exports done in 1 s ===
-2026-11-27 10:10:53  done in 17.9 min; results in results/ (summary.json, RESULTS.md, tables/, figures)
+2026-11-27 19:38:40  === dancetrack: case study and fixes done in 58 s ===
+2026-11-27 19:38:41  === traffic benchmark: download / locate ===
+2026-11-27 19:38:41  downloading Fleyderer/FastTracker-Benchmark-MOT ['*'] (about 1 GB per video) ...
+2026-11-27 19:56:31  traffic benchmark: 12 videos used: ['task_day_left_turn', 'task_day_occlusion', 'task_day_pedestrian_crossing', 'task_day_right_turn', 'task_day_right_turn_occlusion', 'task_day_right_turn_pedestrian', 'task_night_far_objects', 'task_night_occlusion', 'task_night_occlusion_far_objects', 'task_night_right_turn_pedestrian', 'task_night_right_turn_pedestrian_occlusion', 'task_tunnel']
+2026-11-27 19:56:31    task_day_left_turn: 1962 frames, 30 fps, 1920x1080, 132 tracks, 66705 boxes, classes [2, 3, 4, 5, 6, 9, 13]
+2026-11-27 19:56:31    task_day_occlusion: 1780 frames, 30 fps, 1920x1080, 194 tracks, 86358 boxes, classes [1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-11-27 19:56:31    task_day_pedestrian_crossing: 1679 frames, 30 fps, 1920x1080, 175 tracks, 73377 boxes, classes [1, 2, 3, 4, 6, 9]
+2026-11-27 19:56:31    task_day_right_turn: 1828 frames, 30 fps, 1920x1080, 119 tracks, 77521 boxes, classes [1, 3, 4, 5, 6, 7, 8, 9, 14]
+2026-11-27 19:56:31    task_day_right_turn_occlusion: 1795 frames, 30 fps, 1920x1080, 89 tracks, 68564 boxes, classes [1, 3, 4, 5, 6, 7, 9, 14]
+2026-11-27 19:56:31    task_day_right_turn_pedestrian: 1735 frames, 30 fps, 1920x1080, 118 tracks, 125669 boxes, classes [1, 3, 4, 6, 9, 14]
+2026-11-27 19:56:31    task_night_far_objects: 895 frames, 15 fps, 1920x1080, 76 tracks, 25799 boxes, classes [1, 3, 4, 6, 8, 9]
+2026-11-27 19:56:32    task_night_occlusion: 1567 frames, 30 fps, 1920x1080, 93 tracks, 21698 boxes, classes [1, 3, 4, 5, 6, 7, 9]
+2026-11-27 19:56:32    task_night_occlusion_far_objects: 888 frames, 15 fps, 1920x1080, 46 tracks, 14103 boxes, classes [1, 2, 3, 6, 9]
+2026-11-27 19:56:32    task_night_right_turn_pedestrian: 1710 frames, 30 fps, 1920x1080, 95 tracks, 104521 boxes, classes [1, 3, 4, 6, 7, 8, 9]
+2026-11-27 19:56:32    task_night_right_turn_pedestrian_occlusion: 1841 frames, 30 fps, 1920x1080, 99 tracks, 92717 boxes, classes [1, 3, 4, 6, 7, 8, 9]
+2026-11-27 19:56:32    task_tunnel: 1800 frames, 30 fps, 1280x720, 23 tracks, 23707 boxes, classes [4, 6, 9]
+2026-11-27 19:56:32  === traffic benchmark: download / locate done in 1071 s ===
+2026-11-27 19:56:32  === traffic: occlusion (Eq. 1) and events ===
+2026-11-27 19:57:50  traffic: 1000 occlusion events (PASS); 1259 tracks, 780739 boxes
+2026-11-27 19:57:50  === traffic: occlusion (Eq. 1) and events done in 78 s ===
+2026-11-27 19:57:50  === traffic: negative controls ===
+2026-11-27 19:59:13  traffic: perfect-tracker control PASS (MOTA 100.0000, IDF1 100.0000, HOTA 100.0000, IDSW 0); single-swap control PASS (IDSW per sequence [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+2026-11-27 19:59:13  === traffic: negative controls done in 83 s ===
+2026-11-27 19:59:13  === traffic: detections ===
+2026-11-27 20:02:24  task_day_left_turn: 62118 boxes from yolov8m.pt cached to results/detections/traffic/task_day_left_turn_yolov8.txt.gz
+2026-11-27 20:05:23  task_day_occlusion: 76407 boxes from yolov8m.pt cached to results/detections/traffic/task_day_occlusion_yolov8.txt.gz
+2026-11-27 20:08:09  task_day_pedestrian_crossing: 70662 boxes from yolov8m.pt cached to results/detections/traffic/task_day_pedestrian_crossing_yolov8.txt.gz
+2026-11-27 20:11:06  task_day_right_turn: 64013 boxes from yolov8m.pt cached to results/detections/traffic/task_day_right_turn_yolov8.txt.gz
+2026-11-27 20:14:05  task_day_right_turn_occlusion: 62951 boxes from yolov8m.pt cached to results/detections/traffic/task_day_right_turn_occlusion_yolov8.txt.gz
+2026-11-27 20:17:03  task_day_right_turn_pedestrian: 84786 boxes from yolov8m.pt cached to results/detections/traffic/task_day_right_turn_pedestrian_yolov8.txt.gz
+2026-11-27 20:18:32  task_night_far_objects: 24035 boxes from yolov8m.pt cached to results/detections/traffic/task_night_far_objects_yolov8.txt.gz
+2026-11-27 20:21:04  task_night_occlusion: 29068 boxes from yolov8m.pt cached to results/detections/traffic/task_night_occlusion_yolov8.txt.gz
+2026-11-27 20:22:33  task_night_occlusion_far_objects: 17394 boxes from yolov8m.pt cached to results/detections/traffic/task_night_occlusion_far_objects_yolov8.txt.gz
+2026-11-27 20:25:26  task_night_right_turn_pedestrian: 82857 boxes from yolov8m.pt cached to results/detections/traffic/task_night_right_turn_pedestrian_yolov8.txt.gz
+2026-11-27 20:28:31  task_night_right_turn_pedestrian_occlusion: 79559 boxes from yolov8m.pt cached to results/detections/traffic/task_night_right_turn_pedestrian_occlusion_yolov8.txt.gz
+2026-11-27 20:30:56  task_tunnel: 23381 boxes from yolov8m.pt cached to results/detections/traffic/task_tunnel_yolov8.txt.gz
+2026-11-27 20:31:08  === traffic: detections done in 1915 s ===
+2026-11-27 20:31:08  === traffic: tracking and TrackEval ===
+2026-11-27 20:52:10  traffic: MOTA / IDF1 / HOTA
+ input                        arm  MOTA  IDF1  HOTA  DetA  AssA  IDSW    FP     FN     GT
+YOLOv8                    a  SORT 37.64 42.10 40.36 32.68 51.49  2896 11508 472437 780739
+YOLOv8  a' SORT, matched lifetime 38.21 49.78 44.29 32.89 61.37   692 11753 469953 780739
+YOLOv8               b  ByteTrack 44.31 56.85 48.86 38.23 64.36   518 25881 408429 780739
+YOLOv8 c  ByteTrack, no 2nd round 38.24 50.78 44.68 32.98 62.47   554 14938 466724 780739
+YOLOv8                 o  OC-SORT 38.07 50.35 44.89 32.89 62.96   691 12364 470456 780739
+oracle                    a  SORT 70.04 72.42 72.79 69.27 76.49   881   384 232653 780739
+oracle  a' SORT, matched lifetime 70.14 75.51 74.87 69.30 80.89   471   389 232253 780739
+oracle               b  ByteTrack 69.83 75.32 74.38 68.72 80.52   551  3482 231505 780739
+oracle c  ByteTrack, no 2nd round 69.83 75.32 74.38 68.72 80.52   551  3482 231505 780739
+oracle                 o  OC-SORT 70.30 75.68 75.76 70.26 81.69   463     0 231441 780739
+2026-11-27 20:52:10  === traffic: tracking and TrackEval done in 1262 s ===
+2026-11-27 20:52:10  === traffic: identity survival per occlusion event ===
+2026-11-27 20:56:42  === traffic: identity survival per occlusion event done in 272 s ===
+2026-11-27 20:56:42  === traffic: switch attribution and the pre-registered criterion ===
+2026-11-27 21:02:18  traffic: prediction P1 ByteTrack beats SORT on MOTA and IDF1: HELD -- MOTA: b 44.3 vs a 37.6, a' 38.2; IDF1: b 56.8 vs a 42.1, a' 49.8
+2026-11-27 21:02:18  traffic: prediction P2 advantage concentrated in partial occlusions: DID NOT HOLD -- S(b)-S(a') partial -0.025 (399 events), full -0.049 (170 events)
+2026-11-27 21:02:18  traffic: prediction P3 advantage vanishes with oracle boxes: NOT TESTABLE (no clear advantage on detector boxes to vanish) -- S(b)-S(a') YOLOv8 +0.019 (CI low -0.019); oracle +0.033 (95% CI +0.014 to +0.053)
+2026-11-27 21:02:18  traffic: prediction P4 removing the 2nd association lowers survival: INCONCLUSIVE (95% CI includes 0) -- S(b)-S(c) +0.004 (95% CI -0.022 to +0.031, 476 events)
+2026-11-27 21:02:18  traffic: prediction Pre-registered criterion (b vs a'): NOT MET -- reduction 141 switches (766 -> 625), -15 of it inside events (-11%)
+2026-11-27 21:02:18  === traffic: switch attribution and the pre-registered criterion done in 336 s ===
+2026-11-27 21:02:18  === traffic: controlled gap sweep (oracle boxes) ===
+2026-11-27 21:04:39  traffic: task_day_left_turn gap sweep, 5 targets
+2026-11-27 21:07:37  traffic: task_day_occlusion gap sweep, 5 targets
+2026-11-27 21:09:51  traffic: task_day_pedestrian_crossing gap sweep, 5 targets
+2026-11-27 21:11:42  traffic: task_day_right_turn gap sweep, 5 targets
+2026-11-27 21:13:20  traffic: task_day_right_turn_occlusion gap sweep, 5 targets
+2026-11-27 21:16:19  traffic: task_day_right_turn_pedestrian gap sweep, 5 targets
+2026-11-27 21:18:18  traffic: task_night_far_objects gap sweep, 5 targets
+2026-11-27 21:19:46  traffic: task_night_occlusion gap sweep, 5 targets
+2026-11-27 21:21:03  traffic: task_night_occlusion_far_objects gap sweep, 5 targets
+2026-11-27 21:23:52  traffic: task_night_right_turn_pedestrian gap sweep, 5 targets
+2026-11-27 21:26:09  traffic: task_night_right_turn_pedestrian_occlusion gap sweep, 5 targets
+2026-11-27 21:27:06  traffic: task_tunnel gap sweep, 5 targets
+2026-11-27 21:27:06  traffic: zero-gap control PASS; targets {'1': 44, 'class 3': 7, 'class 4': 5, 'class 2': 2, 'class 6': 2}
+k                                 0    2    5    10    20    30    60   k50
+arm                                                                        
+ByteTrack, 90 frames            1.0  1.0  1.0  0.98  0.96  0.94  0.74   >60
+ByteTrack, default (15 frames)  1.0  1.0  1.0  1.00  0.00  0.00  0.00  15.0
+ByteTrack, default (30 frames)  1.0  1.0  1.0  0.98  0.98  0.95  0.03  44.6
+OC-SORT, 90 frames              1.0  1.0  1.0  0.98  0.96  0.90  0.57   >60
+OC-SORT, matched (15 frames)    1.0  1.0  1.0  1.00  0.00  0.00  0.00  15.0
+OC-SORT, matched (30 frames)    1.0  1.0  1.0  0.98  0.98  0.93  0.03  44.2
+SORT, 90 frames                 1.0  1.0  1.0  1.00  0.98  0.92  0.55   >60
+SORT, default (1 frame)         1.0  0.0  0.0  0.00  0.00  0.00  0.00    <2
+2026-11-27 21:27:07  === traffic: controlled gap sweep (oracle boxes) done in 1489 s ===
+2026-11-27 21:27:07  === traffic: case study and fixes ===
+2026-11-27 21:34:27  traffic: fixes
+                          setting     S  IDSW   IDF1   MOTA   HOTA    FP     FN
+             ByteTrack (baseline) 0.582   518 56.845 44.306 48.859 25881 408429
+fix 1: keep lost tracks 3x longer 0.611   495 57.303 44.367 49.026 26353 407499
+  fix 2: high-score threshold 0.4 0.568   706 58.167 46.438 50.146 38142 379331
+2026-11-27 21:34:27  === traffic: case study and fixes done in 440 s ===
+2026-11-27 21:34:29  === own clip: video, frames, annotations ===
+2026-11-27 21:34:29  own clip: data_annotations/own_clip.json or data_annotations/own_clip_mot.zip not found -> skipped
+2026-11-27 21:34:29  === own clip: video, frames, annotations done in 0 s ===
+2026-11-27 21:34:29  === UVH-26: annotations and occlusion statistics ===
+2026-11-27 21:34:33  UVH-26: using UVH-26-Val/UVH-26-MV-Val.json (revision v1.0)
+2026-11-27 21:34:34  UVH-26 validation: 5297 images, 63497 boxes, categories ['Hatchback', 'Sedan', 'SUV', 'MUV', 'Bus', 'Truck', 'Three-wheeler', 'Two-wheeler', 'LCV', 'Mini-bus', 'Tempo-traveller', 'Bicycle', 'Van', 'Others']
+2026-11-27 21:34:42  === UVH-26: annotations and occlusion statistics done in 13 s ===
+2026-11-27 21:34:42  === occlusion statistics figure and exports ===
+2026-11-27 21:34:43  === occlusion statistics figure and exports done in 1 s ===
+2026-11-27 21:34:43  done in 126.1 min; results in results/ (summary.json, RESULTS.md, tables/, figures)

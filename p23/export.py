@@ -176,7 +176,8 @@ def _macros(summ, path, rd=None):
         for k, kk in (("control_perfect", "CtrlPerfect"), ("control_swap", "CtrlSwap"),
                       ("zero_gap_control", "CtrlZeroGap"), ("gate1_events", "GateOne")):
             M[P + kk] = _tex_escape(s.get(k, "--"))
-        M[P + "Fps"] = f"{s['fps'][0]:g}" if s.get("fps") else "--"
+        fps = sorted(set(s.get("fps") or []))
+        M[P + "Fps"] = "--" if not fps else (f"{fps[0]:g}" if len(fps) == 1 else f"{fps[0]:g}--{fps[-1]:g}")
         gt = s.get("gap_targets", {})
         if gt:
             M[P + "GapTargets"] = gt.get("n", "--")
@@ -217,7 +218,7 @@ def _macros(summ, path, rd=None):
             if r["input"] == "YOLOv8" and r["arm"] in _ARM:
                 a = _ARM[r["arm"]]
                 for k, kk in (("total", "SwTotal"), ("occlusion", "SwOcc"), ("detector_miss", "SwMiss"),
-                              ("association", "SwAssoc")):
+                              ("association", "SwAssoc"), ("inside_events", "SwInside")):
                     M[name(P, a, kk)] = r[k]
         for i, (k, v) in enumerate(s.get("predictions", {}).items()):
             M[name(P, "Pred", str(i + 1))] = _tex_escape(v["verdict"])

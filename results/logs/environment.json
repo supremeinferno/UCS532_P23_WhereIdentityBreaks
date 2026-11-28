@@ -3,7 +3,7 @@
   "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
   "cpu": "x86_64",
   "cpu_count": 2,
-  "git_commit": "f5bdf9e",
+  "git_commit": "f6382aa",
   "torch": "2.14.1+cu130",
   "gpu": "Tesla T4",
   "numpy": "2.4.6",

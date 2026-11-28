@@ -36,9 +36,14 @@ Detector boxes: YOLOv8m (COCO), cached in `results/detections/`. S = share of oc
 | DanceTrack (val subset) | ByteTrack | 85.0 | 40.3 | 39.0 | 287 | 0.75 [0.71, 0.79] |
 | DanceTrack (val subset) | ByteTrack, no 2nd round | 84.1 | 38.1 | 38.0 | 287 | 0.75 [0.71, 0.78] |
 | DanceTrack (val subset) | OC-SORT | 83.1 | 38.9 | 40.8 | 253 | 0.74 [0.70, 0.78] |
+| Dense traffic (FastTracker) | SORT (default) | 37.6 | 42.1 | 40.4 | 2896 | 0.37 [0.30, 0.43] |
+| Dense traffic (FastTracker) | SORT, matched lifetime | 38.2 | 49.8 | 44.3 | 692 | 0.61 [0.56, 0.67] |
+| Dense traffic (FastTracker) | ByteTrack | 44.3 | 56.8 | 48.9 | 518 | 0.58 [0.53, 0.63] |
+| Dense traffic (FastTracker) | ByteTrack, no 2nd round | 38.2 | 50.8 | 44.7 | 554 | 0.61 [0.55, 0.66] |
+| Dense traffic (FastTracker) | OC-SORT | 38.1 | 50.3 | 44.9 | 691 | 0.63 [0.57, 0.68] |
 
 **Hardware:** Tesla T4 GPU, 2 CPU cores, 12 GB RAM; Python 3.13.16, PyTorch 2.14.1+cu130, Ultralytics 8.4.220.  
-**Runtime of `bash run_all.sh`:** 18 min in total (per stage: `results/logs/runtime.json`). **Seed:** 0 (printed at the top of `results/logs/run_all.log`).
+**Runtime of `bash run_all.sh`:** 126 min in total (per stage: `results/logs/runtime.json`). **Seed:** 0 (printed at the top of `results/logs/run_all.log`).
 <!-- RESULTS:END -->
 
 Full tables: [`results/RESULTS.md`](results/RESULTS.md), `results/*/tables/*.csv`.
@@ -146,8 +151,8 @@ The tracker and metric repositories are cloned at run time and are not redistrib
 <!-- Edit this so that it is TRUE for your team before you submit. -->
 We used **Claude (Anthropic)** as an assistant throughout this project. It helped design the evaluation, wrote
 most of the code in `p23/`, `tools/` and `tests/`, analysed public tracking leaderboards for the proposal, searched for datasets,
-and drafted the report and slides. We read and ran all of the code ourselves; we recorded and annotated our own
-clip; every number in the report comes from `bash run_all.sh` and its committed logs. We checked each citation
+and drafted the report and slides. We read and ran all of the code ourselves; every number in the report comes
+from `bash run_all.sh` and its committed logs. We checked each citation
 against the original paper. We can explain every part of the code.
 
 ## Contribution statement

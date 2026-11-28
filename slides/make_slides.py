@@ -140,7 +140,7 @@ def main():
     # 1 title ------------------------------------------------------------------------------
     s = D.slide(dark=True)
     D.text(s, "Where Identity Breaks", Lx, Inches(1.7), Tw, Inches(1.2), size=54, bold=True, font=HEAD, color=WHITE)
-    D.text(s, "Occlusion-anchored evaluation of SORT, ByteTrack and OC-SORT in dense Indian traffic",
+    D.text(s, "Occlusion-anchored evaluation of SORT, ByteTrack and OC-SORT in dense traffic",
            Lx, Inches(2.9), Inches(11.5), Inches(1.2), size=30, color=AMBER)
     D.text(s, ["Pranav Garg (1024170298)  ·  Jiya Mahajan (1024170296)",
                "UCS532 Computer Vision · Topic P23 · Guide: Dr. Shailendra Tiwari"],
@@ -156,7 +156,8 @@ def main():
     ], Lx, Inches(1.6), Inches(6.2), Inches(5), size=26, bullets=True, space=18)
     occ = {o["source"].split(" ")[0]: o for o in S.get("occlusion", [])}
     y = Inches(1.65)
-    for k, label in (("Own", "Own clip, Patiala"), ("UVH-26", "UVH-26, Bengaluru"), ("DanceTrack", "DanceTrack")):
+    for k, label in (("Own", "Own clip, Patiala"), ("FastTracker", "Dense traffic CCTV"), ("UVH-26", "UVH-26, Bengaluru"),
+                     ("DanceTrack", "DanceTrack")):
         if k in occ:
             D.card(s, Inches(7.3), y, Inches(5.4), Inches(1.45))
             D.text(s, f"{100 * occ[k]['share_hidden_50']:.1f}%", Inches(7.6), y + Inches(0.18), Inches(2.2),
@@ -288,7 +289,11 @@ def main():
     for arm, g in sl.get(gkey, {}).get("gap_sweep", {}).items():
         if "90" in arm:
             lines.append([(arm.split(",")[0] + ": ", {"bold": True}), (f"k50 {k50txt(g['k50'])} frames", {})])
-    D.text(s, lines, Inches(8.3), Inches(1.6), Inches(4.4), Inches(5), size=24, bullets=True, space=14)
+    if gkey == "traffic" and dt.get("gap_sweep"):
+        g90 = {arm.split(",")[0]: k50txt(g["k50"]) for arm, g in dt["gap_sweep"].items() if "90" in arm}
+        lines.append([("DanceTrack, for contrast: ", {"bold": True}),
+                      (f"SORT {g90.get('SORT', '--')}, OC-SORT {g90.get('OC-SORT', '--')} frames", {})])
+    D.text(s, lines, Inches(8.3), Inches(1.6), Inches(4.4), Inches(5.4), size=24, bullets=True, space=12)
 
     # 10 limitations + repo ----------------------------------------------------------------
     s = D.slide(dark=True)
