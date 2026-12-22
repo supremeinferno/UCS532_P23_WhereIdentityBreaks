@@ -1,0 +1,69 @@
+# Detection study: deviations from the pre-registration
+
+This records every departure from `docs/v2_detection_preregistration.md` (stamped and merged on 23 Dec 2026), each with its reason, in the order it happened. Nothing here changes the stamped files.
+
+## 1. The frame-alignment check: proposed, awaiting the team's OK
+
+**What the pre-registration says (Section 4).**
+- 40 frames per video, in 8 segments of 5.
+- For shifts of −30 to +30 frames, count the share of car, bus and truck detections that match the ground truth at IoU ≥ 0.5.
+- A video passes if the best shift over the whole video is within ±1 frame and no segment with a clear peak is off by more than 2 frames.
+- A video with no clear peak is checked by eye: ground-truth boxes drawn on 3 frames.
+- A failing video may be refetched from the mirror and checked again; if it still fails, it is left out.
+
+**What happened.**
+- The frame counts match in all 12 videos.
+- The alignment check failed 11 of 12 videos (`runs/v2/detstudy/frames.json`). Only `task_day_occlusion` passed.
+- Over the whole video, all 7 study videos had their best shift within ±1 frame (0, 0, +1, 0, 0, +1 and −1). They failed only on the segment rule.
+- Following the rule would leave 1 of the 7 study videos.
+
+**Why the check failed, not the frames.**
+- When several shifts tie for the highest score, the check reports the first one, and its list of shifts starts at −30. So a tie is always reported as the most negative of the tied shifts.
+- In the 6 failed study videos, the check flagged 19 segments. In 18 of them, shift 0 scored exactly as high as the shift that was reported.
+- The one segment that really scored higher away from 0 is in `task_night_right_turn_pedestrian_occlusion`, frames 487–670: +3 frames, 0.881 against 0.847 at shift 0, from 5 frames.
+- Across all 12 videos, 78 segments reported a shift other than 0. 61 of these were ties with shift 0, all of them on the negative side.
+- Ties are common because at shift 0, 86–96% of detections already match. Vehicles move only a few pixels per frame, so a box still overlaps its ground truth at IoU ≥ 0.5 over several shifts, and with 5 frames per segment the share often takes the same value at several shifts.
+- The "clear peak" test compares the highest score with the lowest over the whole ±30 range. Far shifts always score low, so a flat top still counts as a clear peak.
+- This flaw was missed in the review before the stamp.
+- Fetching the mirror's frames would not help: the same check would give the same ties.
+
+**Exploratory diagnostic.** `tools/detstudy_align_diag.py`; results in `runs/v2/detstudy/align_diag/align_diag.json`.
+- Car, bus and truck boxes only, so no two-wheeler output exists.
+- 120 frames per video.
+- One-to-one matching, then the mean IoU over ground-truth boxes that move at least 2 px per frame.
+- The best shift is bootstrapped over frames.
+
+| Video | Best shift | 95% range of the best shift | Mean IoU at −1 / 0 / +1 |
+|---|---|---|---|
+| `task_day_occlusion` | 0 | −1 to 0 | 0.805 / **0.808** / 0.757 |
+| `task_day_right_turn` | 0 | 0 to 0 | 0.848 / **0.903** / 0.835 |
+| `task_day_right_turn_occlusion` | 0 | 0 to 0 | 0.744 / **0.767** / 0.753 |
+| `task_night_far_objects` | 0 | 0 to 0 | 0.767 / **0.831** / 0.769 |
+| `task_night_occlusion` | 0 | 0 to 0 | 0.815 / **0.848** / 0.792 |
+| `task_night_right_turn_pedestrian` | 0 | 0 to +1 | 0.801 / **0.889** / 0.865 |
+| `task_night_right_turn_pedestrian_occlusion` | 0 | 0 to 0 | 0.790 / **0.805** / 0.783 |
+| The other 5 videos (not in the study) | 0 in 4; +1 in `task_tunnel` | within 0 to +1 | |
+
+All 7 study videos peak at shift 0, and none of their ranges goes beyond ±1 frame.
+
+**Eye check.** `tools/detstudy_eye_check.py`; frames chosen in `runs/v2/detstudy/eye_check/eye_check_frames.json`.
+- The stamped runner lets a video into detection only if its verdict is "pass" or `frames.json` records `eye_check: "pass"` for it. The pre-registration keeps the eye check for videos with no clear peak, so using it for failed videos is part of this deviation.
+- For each of the 6 failed study videos, 3 segments were used: the one that really scored higher away from shift 0 first, then the largest reported shifts. `task_day_right_turn` has only 2 flagged segments, so one unflagged segment was added. That makes 18 frames, 17 of them from flagged segments.
+- In each segment, the frame used is the one where a visible ground-truth object moves fastest, since fast objects show a time shift best. Visible means a hidden share under 0.25 (Eq. 1) and fully inside the picture.
+- The two fastest visible objects in that frame were cropped at full resolution. The crops show the ground-truth box at that frame (green) and the boxes 3 frames earlier (magenta) and 3 frames later (cyan). No detector output was drawn.
+- Result: in all 18 frames, the objects fill the green boxes.
+- In 16 of the 18 frames, at least one object moves fast enough (6–78 px per frame) that its boxes 3 frames away overlap the green box by IoU 0.75 or less. A shift of 3 frames would be plain to see there, and none is. This rules out the shifts reported for those 15 flagged segments (−3 to −30 frames).
+- The other 2 frames show only big, slow vehicles, so even 3 frames cannot be judged by eye:
+  - `task_night_occlusion` frame 1389, where the check reported −8;
+  - `task_night_right_turn_pedestrian_occlusion` frame 556, in the one segment that really scored higher at +3.
+- A shift of 1 frame cannot be seen by eye anywhere. For these two segments, and for ±1 frame in every video, the evidence comes from the diagnostic.
+- The pictures were looked at by Claude, the AI assistant that wrote the code, on 23 Dec 2026. They show dataset frames, so they are kept out of git, in `runs/v2/detstudy/eye_check/`. The script remakes them, and the team can look at them too.
+
+**Proposed deviation.**
+- Use all 7 study videos.
+- After the team's OK, record `eye_check: "pass"` for the 6 failed study videos in `frames.json`, with a note pointing here. This goes in its own change, merged before any detection run.
+- No stamped file changes, and nothing else in the study changes.
+- The 5 videos outside the study are not affected.
+- The paper will report the failed check, its flaw, the diagnostic and the eye check.
+
+**Status.** Waiting for the team's OK. No detector has been run on the study videos with two-wheeler classes switched on.

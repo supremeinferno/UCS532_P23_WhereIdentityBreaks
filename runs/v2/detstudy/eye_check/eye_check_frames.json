@@ -1,0 +1,436 @@
+{
+ "task_day_right_turn": [
+  {
+   "frame": 1390,
+   "segment": [
+    1390,
+    1571
+   ],
+   "check_said": -7,
+   "moving_objects": 2,
+   "shown": [
+    {
+     "id": 111,
+     "cls": "car",
+     "speed_px": 11.3,
+     "iou_with_minus3": 0.787,
+     "iou_with_plus3": 0.699
+    },
+    {
+     "id": 106,
+     "cls": "car",
+     "speed_px": 2.8,
+     "iou_with_minus3": 0.744,
+     "iou_with_plus3": 0.804
+    }
+   ]
+  },
+  {
+   "frame": 1325,
+   "segment": [
+    1164,
+    1345
+   ],
+   "check_said": -3,
+   "moving_objects": 4,
+   "shown": [
+    {
+     "id": 109,
+     "cls": "car",
+     "speed_px": 28.5,
+     "iou_with_minus3": 0.714,
+     "iou_with_plus3": 0.74
+    },
+    {
+     "id": 108,
+     "cls": "car",
+     "speed_px": 8.1,
+     "iou_with_minus3": 0.656,
+     "iou_with_plus3": 0.723
+    }
+   ]
+  },
+  {
+   "frame": 729,
+   "segment": [
+    711,
+    892
+   ],
+   "check_said": -1,
+   "moving_objects": 4,
+   "shown": [
+    {
+     "id": 83,
+     "cls": "truck_big",
+     "speed_px": 41.6,
+     "iou_with_minus3": 0.622,
+     "iou_with_plus3": 0.679
+    },
+    {
+     "id": 85,
+     "cls": "car",
+     "speed_px": 35.7,
+     "iou_with_minus3": 0.612,
+     "iou_with_plus3": 0.599
+    }
+   ]
+  }
+ ],
+ "task_day_right_turn_occlusion": [
+  {
+   "frame": 720,
+   "segment": [
+    698,
+    876
+   ],
+   "check_said": -5,
+   "moving_objects": 3,
+   "shown": [
+    {
+     "id": 41,
+     "cls": "car",
+     "speed_px": 16.7,
+     "iou_with_minus3": 0.603,
+     "iou_with_plus3": 0.605
+    },
+    {
+     "id": 38,
+     "cls": "car",
+     "speed_px": 10.3,
+     "iou_with_minus3": 0.654,
+     "iou_with_plus3": 0.667
+    }
+   ]
+  },
+  {
+   "frame": 194,
+   "segment": [
+    31,
+    209
+   ],
+   "check_said": -4,
+   "moving_objects": 3,
+   "shown": [
+    {
+     "id": 27,
+     "cls": "car",
+     "speed_px": 44.5,
+     "iou_with_minus3": 0.74,
+     "iou_with_plus3": 0.709
+    },
+    {
+     "id": 2,
+     "cls": "car",
+     "speed_px": 3.4,
+     "iou_with_minus3": 0.735,
+     "iou_with_plus3": 0.779
+    }
+   ]
+  },
+  {
+   "frame": 301,
+   "segment": [
+    253,
+    431
+   ],
+   "check_said": -4,
+   "moving_objects": 3,
+   "shown": [
+    {
+     "id": 33,
+     "cls": "car",
+     "speed_px": 20.6,
+     "iou_with_minus3": 0.561,
+     "iou_with_plus3": 0.711
+    },
+    {
+     "id": 27,
+     "cls": "car",
+     "speed_px": 5.0,
+     "iou_with_minus3": 0.611,
+     "iou_with_plus3": 0.752
+    }
+   ]
+  }
+ ],
+ "task_night_far_objects": [
+  {
+   "frame": 523,
+   "segment": [
+    459,
+    544
+   ],
+   "check_said": -5,
+   "moving_objects": 8,
+   "shown": [
+    {
+     "id": 48,
+     "cls": "car",
+     "speed_px": 7.5,
+     "iou_with_minus3": 0.743,
+     "iou_with_plus3": 0.714
+    },
+    {
+     "id": 31,
+     "cls": "person",
+     "speed_px": 3.7,
+     "iou_with_minus3": 0.567,
+     "iou_with_plus3": 0.556
+    }
+   ]
+  },
+  {
+   "frame": 585,
+   "segment": [
+    566,
+    651
+   ],
+   "check_said": -3,
+   "moving_objects": 4,
+   "shown": [
+    {
+     "id": 41,
+     "cls": "truck_small",
+     "speed_px": 19.3,
+     "iou_with_minus3": 0.654,
+     "iou_with_plus3": 0.654
+    },
+    {
+     "id": 63,
+     "cls": "car",
+     "speed_px": 6.4,
+     "iou_with_minus3": 0.715,
+     "iou_with_plus3": 0.703
+    }
+   ]
+  },
+  {
+   "frame": 737,
+   "segment": [
+    673,
+    758
+   ],
+   "check_said": -3,
+   "moving_objects": 1,
+   "shown": [
+    {
+     "id": 61,
+     "cls": "car",
+     "speed_px": 22.2,
+     "iou_with_minus3": 0.611,
+     "iou_with_plus3": 0.606
+    }
+   ]
+  }
+ ],
+ "task_night_occlusion": [
+  {
+   "frame": 1389,
+   "segment": [
+    1383,
+    1537
+   ],
+   "check_said": -8,
+   "moving_objects": 1,
+   "shown": [
+    {
+     "id": 90,
+     "cls": "truck_big",
+     "speed_px": 4.0,
+     "iou_with_minus3": 0.875,
+     "iou_with_plus3": 0.873
+    }
+   ]
+  },
+  {
+   "frame": 326,
+   "segment": [
+    224,
+    379
+   ],
+   "check_said": -3,
+   "moving_objects": 2,
+   "shown": [
+    {
+     "id": 42,
+     "cls": "car",
+     "speed_px": 51.6,
+     "iou_with_minus3": 0.657,
+     "iou_with_plus3": 0.724
+    },
+    {
+     "id": 39,
+     "cls": "car",
+     "speed_px": 3.3,
+     "iou_with_minus3": 0.742,
+     "iou_with_plus3": 0.74
+    }
+   ]
+  },
+  {
+   "frame": 1116,
+   "segment": [
+    996,
+    1151
+   ],
+   "check_said": -3,
+   "moving_objects": 2,
+   "shown": [
+    {
+     "id": 86,
+     "cls": "car",
+     "speed_px": 77.9,
+     "iou_with_minus3": 0.556,
+     "iou_with_plus3": 0.699
+    },
+    {
+     "id": 85,
+     "cls": "car",
+     "speed_px": 5.4,
+     "iou_with_minus3": 0.676,
+     "iou_with_plus3": 0.729
+    }
+   ]
+  }
+ ],
+ "task_night_right_turn_pedestrian": [
+  {
+   "frame": 1109,
+   "segment": [
+    1088,
+    1257
+   ],
+   "check_said": -30,
+   "moving_objects": 6,
+   "shown": [
+    {
+     "id": 52,
+     "cls": "person",
+     "speed_px": 5.8,
+     "iou_with_minus3": 0.665,
+     "iou_with_plus3": 0.546
+    },
+    {
+     "id": 90,
+     "cls": "person",
+     "speed_px": 4.1,
+     "iou_with_minus3": 0.67,
+     "iou_with_plus3": 0.66
+    }
+   ]
+  },
+  {
+   "frame": 477,
+   "segment": [
+    454,
+    623
+   ],
+   "check_said": -4,
+   "moving_objects": 1,
+   "shown": [
+    {
+     "id": 81,
+     "cls": "car",
+     "speed_px": 10.9,
+     "iou_with_minus3": 0.67,
+     "iou_with_plus3": 0.672
+    }
+   ]
+  },
+  {
+   "frame": 826,
+   "segment": [
+    665,
+    834
+   ],
+   "check_said": -4,
+   "moving_objects": 9,
+   "shown": [
+    {
+     "id": 85,
+     "cls": "car",
+     "speed_px": 55.8,
+     "iou_with_minus3": 0.631,
+     "iou_with_plus3": 0.633
+    },
+    {
+     "id": 88,
+     "cls": "motorbike",
+     "speed_px": 36.8,
+     "iou_with_minus3": 0.537,
+     "iou_with_plus3": 0.432
+    }
+   ]
+  }
+ ],
+ "task_night_right_turn_pedestrian_occlusion": [
+  {
+   "frame": 556,
+   "segment": [
+    487,
+    670
+   ],
+   "check_said": 3,
+   "moving_objects": 2,
+   "shown": [
+    {
+     "id": 37,
+     "cls": "bus_big",
+     "speed_px": 6.3,
+     "iou_with_minus3": 0.845,
+     "iou_with_plus3": 0.893
+    },
+    {
+     "id": 34,
+     "cls": "bus_big",
+     "speed_px": 3.5,
+     "iou_with_minus3": 0.876,
+     "iou_with_plus3": 0.89
+    }
+   ]
+  },
+  {
+   "frame": 353,
+   "segment": [
+    259,
+    442
+   ],
+   "check_said": -6,
+   "moving_objects": 1,
+   "shown": [
+    {
+     "id": 34,
+     "cls": "bus_big",
+     "speed_px": 27.7,
+     "iou_with_minus3": 0.746,
+     "iou_with_plus3": 0.798
+    }
+   ]
+  },
+  {
+   "frame": 844,
+   "segment": [
+    716,
+    898
+   ],
+   "check_said": -5,
+   "moving_objects": 3,
+   "shown": [
+    {
+     "id": 61,
+     "cls": "car",
+     "speed_px": 57.2,
+     "iou_with_minus3": 0.629,
+     "iou_with_plus3": 0.519
+    },
+    {
+     "id": 59,
+     "cls": "motorbike",
+     "speed_px": 11.5,
+     "iou_with_minus3": 0.29,
+     "iou_with_plus3": 0.275
+    }
+   ]
+  }
+ ]
+}
