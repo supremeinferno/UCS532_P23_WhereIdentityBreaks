@@ -144,7 +144,7 @@ Don't tick it for objects hidden by other road users; the code handles those. Yo
 You may start from machine-drawn boxes only if they come from a model that is **not** one of the detectors we benchmark and **not** trained on UVH-26.
 - v1's kit (RT-DETR-L with COCO weights, plus ByteTrack) meets that rule.
 - Every box must be checked by a person. Expect to fix:
-  - every two-wheeler and cycle: COCO boxes the rider separately, so delete the person box and stretch the vehicle box over the rider;
+  - every two-wheeler and cycle: COCO boxes the rider apart from the vehicle. The kit folds riders into the vehicle box automatically, with the same rule as the detection study, but check each one: a person standing just behind a parked two-wheeler can be folded in by mistake;
   - every auto-rickshaw and e-rickshaw: COCO has no such class.
 - We report the share of pre-label boxes that people changed.
 - Starting from scratch is fine too: another sports-tracking dataset team (TeamTrack, 2024) found that pre-labels often cost as much fixing as they save.
@@ -163,7 +163,7 @@ Recording is at 30 fps; **annotation is at 10 frames per second.** The time budg
 
 ## To do before the pilot (Claude)
 
-1. Update the annotation kit (`tools/pre_annotate.py`, `p23/data.py`): the 12 labels, 10 fps, and the label mapping for pre-labels. It still uses v1's six labels.
+1. Done (23 Dec 2026): the kit (`tools/pre_annotate.py`, `p23/data.py`) uses the 12 labels plus `ignore_region`, cuts frames at 10 fps, maps COCO classes to the new labels, and folds riders into two-wheeler and cycle boxes.
 2. Done (23 Dec 2026): the Step 0 checker, `tools/check_cvat_export.py`. It has been tested on made-up exports only, so the real Step 0 export is its first real test.
 3. Done (23 Dec 2026): `p23/cvat.py` reads "CVAT for video 1.1" files (Outside, `scene_hidden`, ignore regions) into a sequence. Still to do: connect it to the pipeline once the pilot clip exists.
 4. Write the occluder-sheet tool: event list plus picture strips.

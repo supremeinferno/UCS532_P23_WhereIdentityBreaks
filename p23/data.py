@@ -20,9 +20,10 @@ import pandas as pd
 from .core import Sequence, load_mot_txt, load_mot_sequence, GT_COLS
 
 # Labels used for our own clip (and pre-loaded into CVAT). Order = class id 1..6.
-OWN_LABELS = ["pedestrian", "two-wheeler", "three-wheeler", "car", "bus-truck", "cycle"]
+OWN_LABELS = ["pedestrian", "cycle", "two-wheeler", "auto-rickshaw", "e-rickshaw", "car", "lcv", "mini-bus", "bus",
+              "truck", "animal", "other", "ignore_region"]   # v2 guide, Step 3 (same list as p23/cvat.py)
 # COCO -> our labels, used only to pre-draw boxes for the annotators.
-COCO_TO_OWN = {0: "pedestrian", 1: "cycle", 2: "car", 3: "two-wheeler", 5: "bus-truck", 7: "bus-truck"}
+COCO_TO_OWN = {0: "pedestrian", 1: "cycle", 2: "car", 3: "two-wheeler", 5: "bus", 7: "truck"}
 
 
 # ----------------------------------------------------------------------------
