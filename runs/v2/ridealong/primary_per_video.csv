@@ -1,0 +1,7 @@
+seq,events,kept_ride,kept_base
+task_day_occlusion,4,3,3
+task_day_right_turn,3,1,1
+task_day_right_turn_occlusion,2,1,1
+task_night_far_objects,3,1,2
+task_night_occlusion_far_objects,12,3,9
+task_night_right_turn_pedestrian,3,0,0

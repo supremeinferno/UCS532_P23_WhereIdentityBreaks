@@ -1,0 +1,25 @@
+input,host,L,variant,verdict,guards_failed
+YOLOv8,ocsort,30,free,NO-GO,all-events survival drop <= 0.01
+YOLOv8,ocsort,30,locked,NO-GO,all-events survival drop <= 0.01; IDSW rise <= 2%
+YOLOv8,ocsort,30,ride,NO-GO,all-events survival drop <= 0.01
+YOLOv8,ocsort,90,free,NO-GO,"all-events survival drop <= 0.01; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+YOLOv8,ocsort,90,locked,NO-GO,"all-events survival drop <= 0.01; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+YOLOv8,ocsort,90,ride,NO-GO,"all-events survival drop <= 0.01; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+YOLOv8,sort,30,free,NO-GO,all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%
+YOLOv8,sort,30,locked,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+YOLOv8,sort,30,ride,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+YOLOv8,sort,90,free,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+YOLOv8,sort,90,locked,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+YOLOv8,sort,90,ride,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+oracle,ocsort,30,free,NO-GO,none
+oracle,ocsort,30,locked,NO-GO,all-events survival drop <= 0.01; IDSW rise <= 2%
+oracle,ocsort,30,ride,NO-GO,none
+oracle,ocsort,90,free,NO-GO,"all-events survival drop <= 0.01; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+oracle,ocsort,90,locked,NO-GO,"all-events survival drop <= 0.01; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+oracle,ocsort,90,ride,NO-GO,"all-events survival drop <= 0.01; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+oracle,sort,30,free,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+oracle,sort,30,locked,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+oracle,sort,30,ride,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+oracle,sort,90,free,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+oracle,sort,90,locked,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"
+oracle,sort,90,ride,NO-GO,"all-events survival drop <= 0.01; HOTA drop <= 0.5; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)"

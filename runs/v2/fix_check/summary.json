@@ -1,0 +1,8 @@
+{
+ "perfect": "PASS",
+ "swap": "PASS",
+ "events_v1": 1000,
+ "events_v2": 995,
+ "target_v1": 64,
+ "target_v2": 64
+}
