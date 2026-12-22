@@ -18,7 +18,7 @@ def main(argv=None):
     over = {}
     if args.smoke:
         over = {"results_dir": "results_smoke", "data_dir": "data_smoke", "dancetrack.local_dir": "data_smoke/dancetrack",
-                "traffic.local_dir": "data_smoke/traffic",
+                "traffic.local_dir": "data_smoke/traffic", "traffic.verify_gt": False,
                 "own_clip.meta": "data_smoke/own_clip.json", "own_clip.annotations": "data_smoke/own_clip_mot.zip",
                 "own_clip.video_path": "data_smoke/video.mp4",
                 "own_clip.reannotation": "data_smoke/own_clip_reannot_mot.zip", "uvh26.enabled": False,

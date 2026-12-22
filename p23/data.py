@@ -102,6 +102,8 @@ def get_traffic(cfg, log):
     names = [s for s in wanted if s in have] if wanted else sorted(have)
     if not names:
         raise RuntimeError(f"traffic sequences not found under {root}")
+    if cfg.get("verify_gt", True):
+        check_traffic_gt({s: have[s] for s in names}, cfg.get("gt_sha256") or {}, log)
     log.info(f"traffic benchmark: {len(names)} videos used: {names}")
     seqs = []
     for s in names:
@@ -111,6 +113,23 @@ def get_traffic(cfg, log):
                  f"classes {q.gt.cls.map(q.class_names).value_counts().to_dict()}")
         seqs.append(q)
     return seqs
+
+
+def check_traffic_gt(dirs, expected, log):
+    """Stop unless every video's gt/gt.txt is the pinned 2026 release.
+
+    The October 2025 release differs in 8 of the 12 files, and scores on the two
+    cannot be compared. dirs maps video name -> folder; expected maps name -> sha256.
+    """
+    bad = []
+    for name, d in sorted(dirs.items()):
+        got = sha256(os.path.join(d, "gt", "gt.txt"))
+        if expected.get(name) != got:
+            bad.append(f"{name} (expected {expected.get(name, 'no hash listed')}, found {got})")
+    if bad:
+        raise RuntimeError("traffic ground truth is not the pinned release: " + "; ".join(bad) +
+                           ". Delete these videos and run again to download the pinned revision.")
+    log.info(f"traffic benchmark: all {len(dirs)} ground-truth files match the pinned release")
 
 
 # FastTracker-MOT's gt/labels.txt (class id = line number); used only if a video lacks the file.

@@ -1,6 +1,6 @@
 # How we score trackers on FastTracker-MOT (corrected protocol, v2)
 
-Status: 22 Dec 2026. These rules match the code on `main` at commit **6fa305a**, in both the public and the private repo. That commit differs from b26c3ec, where the fixes landed, only by removed unused code. Anything it does not yet do is marked **to do**.
+Status: 23 Dec 2026. These rules match the code on the private repo's `main`. The public repo's `main` (6fa305a) has the same scoring code but does not pin the data version (Section 1). Anything the code does not yet do is marked **to do**.
 
 FastTracker-MOT is our outside test set: 12 Korean city-CCTV videos with public ground truth. Our own Indian clips will be scored with the same rules, plus hand-checked occlusion labels.
 
@@ -33,7 +33,7 @@ Scores on the two releases cannot be compared.
 | task_night_right_turn_pedestrian_occlusion | `436da68b6faf4b8ca384266699b6ad22b54ec0ef61f7c4bfa925f218b5fd3340` |
 | task_tunnel | `4b96c3be696735245827370dbf073e55041cffe03bae931b40fe11f64bcfd4b3` |
 
-**To do (code).** The config still has `traffic.revision: null`, so it downloads whatever the mirror holds that day. Set it to `c4069d2…`, and make the loader check the 12 hashes above.
+**Done (code).** `traffic.revision` is pinned to the mirror commit `c4069d2…`, and the loader checks the 12 hashes above every time it loads the data. A different `gt.txt` stops the run. The check is off only in the smoke test, whose stand-in videos reuse two of these names.
 
 ### The 12 videos
 
@@ -186,7 +186,7 @@ Effect: overall metrics move by about 1 point, the intervals are 1.5–1.8 times
 
 ## 11. To do (code), not yet done
 
-1. Pin `traffic.revision` and check the 12 hashes when loading.
+1. Done (23 Dec 2026): `traffic.revision` is pinned, and the 12 hashes are checked when loading.
 2. Add per-class scores, if the paper needs them.
 3. Add the v2 detectors (YOLO11-X, COCO and UVH-26) and the BoxMOT trackers, all at pinned versions.
 4. Decide whether to report MOTA and IDF1. If we do, their pre-2023 papers must be cited; see `docs/v2_related_work.md`.
