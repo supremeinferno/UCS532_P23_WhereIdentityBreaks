@@ -353,37 +353,46 @@ def uvh26_sequence(coco, log=None):
                     {v: k for k, v in gid.items()}, False)
 
 
+def check_sha256(path, expected, what):
+    """Stop if a downloaded file is not the pinned one."""
+    if not expected:
+        raise RuntimeError(f"{what}: no sha256 listed in the config, so {path} cannot be checked")
+    got = sha256(path)
+    if got != expected:
+        raise RuntimeError(f"{what}: {path} has sha256 {got}, expected {expected}. "
+                           "Delete the file and run again to download the pinned version.")
+
+
 def get_uvh26_annotations(cfg, log):
-    """Download only the UVH-26 validation COCO file and return it as one Sequence per image."""
+    """Download only the UVH-26 validation COCO file at the pinned dataset commit, check its hash, and
+    return it as one Sequence. v2 fix: v1 fell back to the newest files when its revision failed."""
     from huggingface_hub import list_repo_files, hf_hub_download
-    repo, rev = cfg["hf_repo"], cfg.get("revision") or None
-    try:
-        files = list_repo_files(repo, repo_type="dataset", revision=rev)
-    except Exception:
-        rev = None
-        files = list_repo_files(repo, repo_type="dataset")
+    repo, rev = cfg["hf_repo"], cfg["revision"]
+    files = list_repo_files(repo, repo_type="dataset", revision=rev)
     js = [f for f in files if f.endswith(".json") and cfg["ann_pattern"].lower() in f.lower()]
-    if not js:
-        raise RuntimeError(f"UVH-26: no file matching '{cfg['ann_pattern']}' in {repo}; files e.g. {files[:30]}")
-    log.info(f"UVH-26: using {js[0]} (revision {rev})")
+    if len(js) != 1:
+        raise RuntimeError(f"UVH-26: {len(js)} files match '{cfg['ann_pattern']}' in {repo}@{rev}, need exactly 1: {js[:10]}")
     p = hf_hub_download(repo, js[0], repo_type="dataset", revision=rev,
                         local_dir=os.path.join(cfg["_data_dir"], "uvh26"))
-    coco = json.load(open(p))
+    check_sha256(p, cfg.get("ann_sha256"), "UVH-26 annotations")
+    log.info(f"UVH-26: using {js[0]} (dataset commit {rev[:8]}, sha256 checked)")
+    with open(p) as f:
+        coco = json.load(f)
     return uvh26_sequence(coco, log), js[0], rev
 
 
 def get_uvh26_detector(cfg, log):
-    """Path to UVH-26's released YOLO11-X weights (Bengaluru CCTV, 14 vehicle classes), or None."""
+    """Path to UVH-26's released YOLO11-X weights (Bengaluru CCTV, 14 vehicle classes) at the pinned
+    model-repository commit, or None if they cannot be downloaded. Downloaded bytes that are not the
+    pinned file stop the run. v2 fix: v1 looked in the wrong folder and never found the weights."""
     from huggingface_hub import hf_hub_download
-    errors = []
-    for repo_type in ("dataset", "model"):
-        for rev in (cfg.get("revision") or None, None):
-            try:
-                p = hf_hub_download(cfg["hf_repo"], cfg["detector_weights"], repo_type=repo_type, revision=rev,
-                                    local_dir=os.path.join(cfg["_data_dir"], "uvh26"))
-                log.info(f"UVH-26 detector: {p} ({repo_type} repository, revision {rev})")
-                return p
-            except Exception as e:
-                errors.append(f"{repo_type}@{rev}: {repr(e)[:120]}")
-    log.info(f"UVH-26 detector not available -> Indian-detector comparison skipped. Tried: {errors}")
-    return None
+    rev = cfg["detector_revision"]
+    try:
+        p = hf_hub_download(cfg["hf_repo"], cfg["detector_weights"], repo_type="model", revision=rev,
+                            local_dir=os.path.join(cfg["_data_dir"], "uvh26"))
+    except Exception as e:
+        log.info(f"UVH-26 detector not available -> Indian-detector comparison skipped: {repr(e)[:200]}")
+        return None
+    check_sha256(p, cfg.get("detector_sha256"), "UVH-26 detector weights")
+    log.info(f"UVH-26 detector: {p} (model commit {rev[:8]}, sha256 checked)")
+    return p
