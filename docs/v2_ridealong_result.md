@@ -147,7 +147,7 @@ So on this data the motion model while hidden is not the bottleneck. The bottlen
 - **Ride-along should be dropped as v2's method.** Tuning it on the same Korean data until it works would be p-hacking, which is exactly what the pre-registration exists to prevent.
 - A narrower version, for vehicles moving with the bus such as motorbikes beside it in traffic, cannot be judged here: two-wheelers already keep their identity 22 of 26 times. It could only be tested on new Indian footage, with a new pre-registration, and it is a long shot.
 - **The evidence points to detection.** Small two-wheelers near large vehicles are mostly never detected by a COCO detector. The planned comparison of the UVH-26 Indian detector against COCO YOLO targets exactly this. It could become the core of v2, together with the dataset and the corrected protocol. The UVH-26 class map is now fixed; the study still needs the video frames (about 13 GB) and a GPU.
-- That is a decision for the team and sir.
+- The team chose this on 23 Dec 2026: v2's core is the benchmark plus this detection study.
 
 ## Files
 
