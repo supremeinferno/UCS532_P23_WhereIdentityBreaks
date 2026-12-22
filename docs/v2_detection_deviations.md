@@ -56,14 +56,26 @@ All 7 study videos peak at shift 0, and none of their ranges goes beyond ±1 fra
 - The other 2 frames show only big, slow vehicles, so even 3 frames cannot be judged by eye:
   - `task_night_occlusion` frame 1389, where the check reported −8;
   - `task_night_right_turn_pedestrian_occlusion` frame 556, in the one segment that really scored higher at +3.
-- A shift of 1 frame cannot be seen by eye anywhere. For these two segments, and for ±1 frame in every video, the evidence comes from the diagnostic.
+- A shift of 1 frame cannot be seen by eye anywhere.
+  - For the −8 segment, the stamped check itself scored shift 0 just as high (a tie).
+  - For the +3 segment, see the segment check below.
+  - For ±1 frame in every video, the evidence comes from the diagnostic.
 - The pictures were looked at by Claude, the AI assistant that wrote the code, on 23 Dec 2026. They show dataset frames, so they are kept out of git, in `runs/v2/detstudy/eye_check/`. The script remakes them, and the team can look at them too.
+
+**Segment check: `task_night_right_turn_pedestrian_occlusion`, frames 487–670.** Run with `tools/detstudy_align_diag.py --range 487-670 --n 60`, then `tools/detstudy_align_by_object.py`; the results are in `runs/v2/detstudy/align_diag/`.
+- This is the one segment where the stamped check scored higher away from shift 0 (+3), and the eye check could not judge it.
+- The sharper measure on 60 frames of the segment peaks at +2, with a bootstrap 95% range of +1 to +4. The mean IoU is 0.815 at shift 0 and 0.831 at +2.
+- Almost all of this comes from two big buses creeping at 1.6 and 2.2 px per frame. Traffic there is stopped: the fastest visible object in the segment moves 6.3 px per frame.
+- At these speeds, a shift of a few frames moves a bus box by a few pixels, which is within the noise of the boxes. This segment carries no usable timing evidence either way.
+- For the same reason, an offset here would matter little. At 6.3 px per frame or less, a 2-frame offset moves a box by at most about 13 px, and it moves the same ground truth for both detectors.
+- The segments on either side line up at shift 0 by eye, with vehicles moving 28–57 px per frame (frames 353 and 844).
 
 **Proposed deviation.**
 - Use all 7 study videos.
 - After the team's OK, record `eye_check: "pass"` for the 6 failed study videos in `frames.json`, with a note pointing here. This goes in its own change, merged before any detection run.
 - No stamped file changes, and nothing else in the study changes.
 - The 5 videos outside the study are not affected.
-- The paper will report the failed check, its flaw, the diagnostic and the eye check.
+- The paper will report the failed check, its flaw, the diagnostic, the eye check and the segment check.
+- The result doc will also show, as an exploratory check, the numbers without frames 487–670 of `task_night_right_turn_pedestrian_occlusion`.
 
 **Status.** Waiting for the team's OK. No detector has been run on the study videos with two-wheeler classes switched on.
