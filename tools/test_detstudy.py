@@ -110,7 +110,7 @@ def evaluate_labels_and_cells():
               (1, [600, 200, 640, 300], 0.95, "car"),           # not a two-wheeler class: not scored
               (2, [602, 300, 642, 340], 0.04, "bicycle")])      # below min_conf: dropped
     G, D = DS.evaluate(q, d, GTG, DETG, P)
-    assert len(G) == 4 and set(G.id) == {1, 2}, G
+    assert len(G) == 4 and set(G.id) == {1, 2} and G.ev.all(), G
     g1 = G[(G.frame == 1)].set_index("id")
     assert g1.loc[1, "hit"] == 0.9 and g1.loc[2, "hit"] == 0.3, g1
     assert G[G.frame == 2].hit.isna().all()
@@ -128,8 +128,8 @@ def evaluate_greedy_order_and_frames():
     d = dets([(1, [600, 300, 640, 340], 0.5, "bicycle"),        # perfect box, lower score
               (1, [596, 296, 640, 344], 0.9, "bicycle")])       # rougher box, higher score: takes the bike
     G, D = DS.evaluate(q, d, GTG, DETG, P, frames=[1])
-    assert set(G.frame) == {1}
-    assert G.set_index("id").loc[1, "hit"] == 0.9
+    assert set(G.frame) == {1, 2} and set(G[G.ev].frame) == {1} and G[~G.ev].hit.isna().all(), G
+    assert G[G.frame == 1].set_index("id").loc[1, "hit"] == 0.9
     assert list(D.sort_values("conf").label) == ["fp", "tp"]
 
 
@@ -164,7 +164,7 @@ def boxes(spec):
     rows = []
     for v, (n, ra, rb) in spec.items():
         for i in range(n):
-            rows.append(dict(video=v, id=i % 7, hit_A=0.9 if i < round(ra * n) else np.nan,
+            rows.append(dict(video=v, id=i % 7, ev=True, hit_A=0.9 if i < round(ra * n) else np.nan,
                              hit_B=0.9 if i < round(rb * n) else np.nan))
     return pd.DataFrame(rows)
 
@@ -202,7 +202,7 @@ def gap_boxes(spec):
     for v, parts in spec.items():
         for near, n, ra, rb in parts:
             for i in range(n):
-                rows.append(dict(video=v, id=i % 5, vis="visible", near=near,
+                rows.append(dict(video=v, id=i % 5, vis="visible", near=near, ev=True,
                                  hit_A=0.9 if i < round(ra * n) else np.nan, hit_B=0.9 if i < round(rb * n) else np.nan))
     return pd.DataFrame(rows)
 
@@ -226,6 +226,35 @@ def recall_by_table():
     B = gap_boxes({"a": [("near", 10, 0.5, 0.2), ("far", 10, 1.0, 0.6)]})
     T = DS.recall_by(B, ["A", "B"], ["near"], 0.25).set_index("near")
     assert T.loc["near", "recall_A"] == 0.5 and T.loc["far", "recall_B"] == 0.6 and T.loc["far", "boxes"] == 10, T
+
+
+@test
+def near_measured_on_joined_box():
+    names = {1: "person", 2: "bus_small", 7: "bike"}
+    g = pd.DataFrame([[1, 1, *xywh([600, 300, 640, 340]), 1, 7, 1],        # bare bike, height 40
+                      [1, 2, *xywh([605, 250, 635, 335]), 1, 1, 1],        # its rider: joined box height 90
+                      [1, 3, *xywh([700, 250, 900, 360]), 1, 2, 1]],       # bus 60 px to the right
+                     columns=C.GT_COLS)
+    q = C.Sequence("j", g.copy(), g.copy(), 1, 30.0, 1920, 1080, None, "", names, False, 0, None)
+    C.add_occlusion(q)
+    G = DS.add_cells(DS.evaluate(q, dets([]), GTG, DETG, P)[0], P)
+    r = G.iloc[0]
+    assert (r.h, r.gap, r.near) == (90.0, 60.0, "near"), r          # bare box: 60 > 40 would be far
+    G2 = DS.add_cells(DS.evaluate(q, dets([]), dict(GTG, person=[]), DETG, P)[0], P)
+    assert (G2.iloc[0].h, G2.iloc[0].near) == (40.0, "far"), G2
+
+
+@test
+def minimum_sizes_use_every_frame():
+    B = boxes({v: (100, 0.8, 0.5) for v in "abc"})
+    B["ev"] = B.index % 4 == 0                       # only every 4th box evaluated: 25 per video
+    r = DS.paired(B, "A", "B", np.ones(len(B), bool), 0.25, P)
+    assert r["videos"] == 3 and r["boxes_all_frames"] == 300 and r["boxes"] == 75 and r["testable"], r
+    G = gap_boxes({v: [("near", 60, 0.5, 0.7), ("far", 100, 0.9, 0.8)] for v in "abcd"})
+    G["ev"] = G.index % 3 == 0
+    r = DS.near_far_gap(G, ["A", "B"], ["visible"], 0.25, P)
+    assert r["videos"] == 4 and r["boxes_near_all_frames"] == 240 and r["boxes_near"] == 80 and r["testable"], r
+    assert DS.recall_by(G, ["A"], ["video"], 0.25).boxes.sum() == G.ev.sum()
 
 
 if __name__ == "__main__":

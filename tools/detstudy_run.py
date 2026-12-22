@@ -22,7 +22,7 @@ frames, timing, detect and analyse refuse to start unless the stamped files are 
     python tools/detstudy_run.py detect --imgsz 1280
     python tools/detstudy_run.py analyse
 """
-import os, sys, re, json, time, glob, math, hashlib, zipfile, argparse, platform
+import os, sys, re, json, time, glob, math, hashlib, zipfile, argparse, platform, inspect
 import numpy as np
 import pandas as pd
 
@@ -32,6 +32,11 @@ from p23 import core as C, data as D, detstudy as DS
 from p23.util import load_config
 
 STAMPED = ["docs/v2_detection_preregistration.md", "p23/detstudy.py", "tools/detstudy_run.py", "tools/test_detstudy.py"]
+# functions in shared files the analysis depends on: their source is stamped, not the whole file,
+# so unrelated fixes elsewhere in core.py and data.py stay possible
+STAMPED_FUNCS = [C.Sequence, C.in_ignore, C.load_mot_txt, C.load_mot_sequence, C.to_xyxy, C.iou_matrix,
+                 C._union_area, C.add_occlusion, C.fast_cluster_boot, D.load_traffic_sequence, D.check_traffic_gt,
+                 D.sha256, D.check_sha256]
 KEEP = re.compile(r"^(task_[a-z_]+)/(img1/\d{6}\.jpg|gt/gt\.txt|gt/labels\.txt|seqinfo\.ini)$")
 
 
@@ -45,6 +50,8 @@ def section_hash(S):
 
 def current_hashes(S):
     h = {p: D.sha256(os.path.join(ROOT, p)) for p in STAMPED}
+    for fn in STAMPED_FUNCS:
+        h[f"p23/{fn.__module__.split('.')[-1]}.py#{fn.__name__}"] = hashlib.sha256(inspect.getsource(fn).encode()).hexdigest()
     h["configs/default.yaml#detection_study"] = section_hash(S)
     return h
 
@@ -209,15 +216,7 @@ def timing(S, cfg, root, out):
         kw = dict(conf=S["conf"], iou=S["nms_iou"], max_det=S["max_det"], verbose=False)
         a = m.predict(paths[3:8], imgsz=S["imgsz"], device="mps", **kw)
         b = m.predict(paths[3:8], imgsz=S["imgsz"], device="cpu", **kw)
-        ok = True
-        for ra, rb in zip(a, b):
-            xa, xb = ra.boxes.xyxy.cpu().numpy(), rb.boxes.xyxy.cpu().numpy()
-            if len(xa) != len(xb) or sorted(ra.boxes.cls.tolist()) != sorted(rb.boxes.cls.tolist()):
-                ok = False; break
-            if len(xa):
-                iou = C.iou_matrix(xa, xb); j = iou.argmax(1)
-                ok &= bool(np.abs(xa - xb[j]).max() <= 2 and np.abs(ra.boxes.conf.cpu().numpy() - rb.boxes.conf.cpu().numpy()[j]).max() <= 0.02)
-        eq[name] = ok
+        eq[name] = all(_same_boxes(ra, rb) and _same_boxes(rb, ra) for ra, rb in zip(a, b))
     device = "mps" if all(eq.values()) else "cpu"
     for name, det in S["detectors"].items():
         m = YOLO(weights(det))
@@ -242,6 +241,22 @@ def timing(S, cfg, root, out):
 # ----------------------------------------------------------------------------
 # detect
 # ----------------------------------------------------------------------------
+def _same_boxes(ra, rb, firm=0.30):
+    """Every box of ra scoring >= firm has a box in rb (any score >= the run's 0.25) of the same class,
+    within 2 px and 0.02 in score. Boxes near the 0.25 cut-off are not compared, so a score of 0.249
+    on one device and 0.251 on the other does not count as a difference."""
+    xa, sa, ca = ra.boxes.xyxy.cpu().numpy(), ra.boxes.conf.cpu().numpy(), ra.boxes.cls.cpu().numpy()
+    xb, sb, cb = rb.boxes.xyxy.cpu().numpy(), rb.boxes.conf.cpu().numpy(), rb.boxes.cls.cpu().numpy()
+    for i in np.flatnonzero(sa >= firm):
+        same = np.flatnonzero(cb == ca[i])
+        if not len(same):
+            return False
+        j = same[np.abs(xb[same] - xa[i]).max(1).argmin()]
+        if np.abs(xb[j] - xa[i]).max() > 2 or abs(sb[j] - sa[i]) > 0.02:
+            return False
+    return True
+
+
 def usable_videos(S, out):
     F = json.load(open(os.path.join(out, "frames.json")))
     use = [v for v in S["videos"] if F[v]["verdict"] == "pass" or F[v].get("eye_check") == "pass"]

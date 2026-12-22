@@ -81,15 +81,19 @@ def evaluate(seq, dets, gt_groups, det_groups, P, frames=None):
     dets       DataFrame: frame, x, y, w, h, conf, cls (class name), every class, conf >= P['min_conf']
     gt_groups  dict tw / big / person / skip -> GT class names
     det_groups dict tw / person -> detector class names
-    frames     the frames evaluated (every k-th frame); default all frames with GT or detections
+    frames     the frames the detector ran on (every k-th frame); default: every frame
 
     Returns (G, D):
-    G  one row per GT two-wheeler box outside ignore regions: frame, id, cls, occ, h, gap
-       (to the nearest bus or truck, in pixels) and hit (score of the detection matched to it, NaN if none).
-    D  one row per two-wheeler-class detection: frame, conf, label (tp, fp or ignored).
+    G  one row per GT two-wheeler box outside ignore regions, in EVERY frame: frame, id, cls, occ,
+       h and gap (height of the rider-joined box, and its distance to the nearest bus or truck box),
+       ev (True if the frame was evaluated) and hit (score of the matched detection; NaN if none or
+       not evaluated). Full-frame rows set the minimum sizes; only ev rows give recall.
+    D  one row per two-wheeler-class detection in the evaluated frames: frame, conf, label
+       (tp, fp or ignored).
 
     Matching is greedy, highest score first, so the result at any score threshold t is exactly the
-    first part of this one run: recall(t) = mean(hit >= t), precision(t) = tp / (tp + fp) over conf >= t.
+    first part of this one run: recall(t) = mean(hit >= t) over ev rows, precision(t) = tp / (tp + fp)
+    over conf >= t.
     """
     names = seq.class_names
     tw, big = ids_for(names, gt_groups["tw"]), ids_for(names, gt_groups["big"])
@@ -100,14 +104,13 @@ def evaluate(seq, dets, gt_groups, det_groups, P, frames=None):
     d = dets[dets.conf >= P["min_conf"]]
     dtw = d[d.cls.map(_norm).isin({_norm(x) for x in det_groups["tw"]})]
     dper = d[d.cls.map(_norm).isin({_norm(x) for x in det_groups.get("person", [])}) & (d.conf >= P["rider_conf"])]
-    if frames is None:
-        frames = sorted(set(g[g.cls.isin(tw)].frame) | set(dtw.frame))
-    frames = np.asarray(sorted(frames), int)
-    gb, db, pb = (dict(tuple(x.groupby("frame"))) for x in (g[g.frame.isin(frames)], dtw[dtw.frame.isin(frames)],
-                                                             dper[dper.frame.isin(frames)]))
+    ev = set(range(1, int(seq.n_frames) + 1)) if frames is None else {int(f) for f in frames}
+    dtw, dper = dtw[dtw.frame.isin(ev)], dper[dper.frame.isin(ev)]
+    every = sorted(set(int(f) for f in g[g.cls.isin(tw)].frame) | set(int(f) for f in dtw.frame))
+    gb, db, pb = (dict(tuple(x.groupby("frame"))) for x in (g, dtw, dper))
     thr = P["match_iou"]
     G, D = [], []
-    for f in frames:
+    for f in every:
         fr = gb.get(f); dd = db.get(f)
         if fr is not None:
             t = fr[fr.cls.isin(tw)]
@@ -115,12 +118,12 @@ def evaluate(seq, dets, gt_groups, det_groups, P, frames=None):
             tb = to_xyxy(t[["x", "y", "w", "h"]].values)
             tj = join_riders(tb, to_xyxy(fr[fr.cls.isin(person)][["x", "y", "w", "h"]].values),
                              P["rider_min_overlap"], P["rider_below"])
-            gap = gap_matrix(tb, to_xyxy(fr[fr.cls.isin(big)][["x", "y", "w", "h"]].values)).min(1, initial=np.inf)
+            gap = gap_matrix(tj, to_xyxy(fr[fr.cls.isin(big)][["x", "y", "w", "h"]].values)).min(1, initial=np.inf)
             sk = to_xyxy(fr[fr.cls.isin(skip)][["x", "y", "w", "h"]].values)
         else:
             t = g.iloc[:0]; tb = tj = sk = np.zeros((0, 4)); gap = np.zeros(0)
         hit = np.full(len(tb), np.nan)
-        if dd is not None and len(dd):
+        if f in ev and dd is not None and len(dd):
             dd = dd.sort_values("conf", ascending=False, kind="stable")
             ign = in_ignore(dd.frame.values, dd[["x", "y", "w", "h"]].values, seq.ignore)
             xb = to_xyxy(dd[["x", "y", "w", "h"]].values)
@@ -142,9 +145,9 @@ def evaluate(seq, dets, gt_groups, det_groups, P, frames=None):
                 else:
                     D.append((f, c, "fp"))
         for k, (_, r) in enumerate(t.iterrows()):
-            G.append((f, int(r["id"]), names.get(int(r.cls), str(r.cls)), float(r.occ), float(tb[k, 3] - tb[k, 1]),
-                      float(gap[k]), hit[k]))
-    G = pd.DataFrame(G, columns=["frame", "id", "cls", "occ", "h", "gap", "hit"])
+            G.append((f, int(r["id"]), names.get(int(r.cls), str(r.cls)), float(r.occ), float(tj[k, 3] - tj[k, 1]),
+                      float(gap[k]), f in ev, hit[k]))
+    G = pd.DataFrame(G, columns=["frame", "id", "cls", "occ", "h", "gap", "ev", "hit"])
     D = pd.DataFrame(D, columns=["frame", "conf", "label"])
     return G, D
 
@@ -177,27 +180,31 @@ def sign_test(diffs):
 def paired(B, a, b, mask, t, P):
     """Recall of detector a minus detector b on the GT boxes in mask, at score threshold t.
 
-    B has one row per GT box (video, id, ...) and hit_<detector> columns. Videos with fewer than
-    P['min_boxes_per_video'] boxes in the cell are left out of the test and the pooled difference.
+    B has one row per GT box in every frame (video, id, ev, hit_<detector>, ...). The minimum sizes
+    (P['min_boxes_per_video'], P['min_cell_boxes']) count every frame's boxes, so they do not depend
+    on the frame step; recall uses only the evaluated frames (ev).
     """
     s = B[mask]
+    full = s.groupby("video").size()
+    el = sorted(full[full >= P["min_boxes_per_video"]].index)
+    s = s[s.video.isin(el) & s.ev.astype(bool)]
     ka = (s[f"hit_{a}"] >= t).to_numpy(float); kb = (s[f"hit_{b}"] >= t).to_numpy(float)
     per = pd.DataFrame({"video": s.video.values, "ka": ka, "kb": kb}).groupby("video").agg(
         n=("ka", "size"), ra=("ka", "mean"), rb=("kb", "mean"))
-    el = per[per.n >= P["min_boxes_per_video"]]
-    m = s.video.isin(el.index).to_numpy()
-    pos, neg, p = sign_test(el.ra - el.rb)
-    out = dict(boxes=int(m.sum()), videos=int(len(el)), objects=int(s[m].groupby("video").id.nunique().sum()),
-               recall_a=float(ka[m].mean()) if m.any() else float("nan"),
-               recall_b=float(kb[m].mean()) if m.any() else float("nan"),
+    pos, neg, p = sign_test(per.ra - per.rb)
+    out = dict(boxes_all_frames=int(full[el].sum()), boxes=int(len(s)), videos=int(len(el)),
+               objects=int(s.groupby("video").id.nunique().sum()),
+               recall_a=float(ka.mean()) if len(s) else float("nan"),
+               recall_b=float(kb.mean()) if len(s) else float("nan"),
                videos_a_higher=pos, videos_b_higher=neg, sign_p=p,
-               per_video={v: dict(n=int(r.n), recall_a=float(r.ra), recall_b=float(r.rb)) for v, r in el.iterrows()})
+               per_video={v: dict(n_all_frames=int(full[v]), n=int(r.n), recall_a=float(r.ra), recall_b=float(r.rb))
+                          for v, r in per.iterrows()})
     out["diff"] = out["recall_a"] - out["recall_b"]
-    vids = s.video.to_numpy()[m]
-    objs = (s.video.astype(str) + ":" + s.id.astype(str)).to_numpy()[m]
-    out["ci_videos"] = [float(x) for x in fast_cluster_boot(ka[m], vids, P["n_boot"], P["seed"], kept_b=kb[m])]
-    out["ci_objects"] = [float(x) for x in fast_cluster_boot(ka[m], objs, P["n_boot"], P["seed"], kept_b=kb[m])]
-    out["testable"] = bool(out["videos"] >= P["min_cell_videos"] and out["boxes"] >= P["min_cell_boxes"])
+    vids = s.video.to_numpy()
+    objs = (s.video.astype(str) + ":" + s.id.astype(str)).to_numpy()
+    out["ci_videos"] = [float(x) for x in fast_cluster_boot(ka, vids, P["n_boot"], P["seed"], kept_b=kb)]
+    out["ci_objects"] = [float(x) for x in fast_cluster_boot(ka, objs, P["n_boot"], P["seed"], kept_b=kb)]
+    out["testable"] = bool(out["videos"] >= P["min_cell_videos"] and out["boxes_all_frames"] >= P["min_cell_boxes"])
     return out
 
 
@@ -240,22 +247,25 @@ def near_far_gap(B, dets, vis, t, P):
     """Recall far from buses and trucks minus recall near them, per detector, on GT boxes whose
     hidden-share band is in vis; plus the first detector's gap minus the second's.
 
-    Only videos with at least P['min_boxes_per_video'] boxes both near and far are used.
+    Only videos with at least P['min_boxes_per_video'] boxes both near and far, counted over every
+    frame, are used. Recall uses the evaluated frames.
     """
     s = B[B.vis.isin(vis)]
     rows = []
     for v, x in s.groupby("video"):
-        r = dict(video=v, n_near=int((x.near == "near").sum()), n_far=int((x.near == "far").sum()))
+        e = x[x.ev.astype(bool)]
+        r = dict(video=v, all_near=int((x.near == "near").sum()), all_far=int((x.near == "far").sum()),
+                 n_near=int((e.near == "near").sum()), n_far=int((e.near == "far").sum()))
         for d in dets:
-            hit = x[f"hit_{d}"] >= t
-            r[f"{d}_near"] = int((hit & (x.near == "near")).sum()); r[f"{d}_far"] = int((hit & (x.near == "far")).sum())
+            hit = e[f"hit_{d}"] >= t
+            r[f"{d}_near"] = int((hit & (e.near == "near")).sum()); r[f"{d}_far"] = int((hit & (e.near == "far")).sum())
         rows.append(r)
     per = pd.DataFrame(rows).set_index("video") if rows else pd.DataFrame()
-    el = per[(per.n_near >= P["min_boxes_per_video"]) & (per.n_far >= P["min_boxes_per_video"])] if len(per) else per
+    el = per[(per.all_near >= P["min_boxes_per_video"]) & (per.all_far >= P["min_boxes_per_video"])] if len(per) else per
     gap = lambda q, d: q[f"{d}_far"] / q.n_far - q[f"{d}_near"] / q.n_near
-    out = dict(videos=int(len(el)), boxes_near=int(el.n_near.sum()) if len(el) else 0,
-               boxes_far=int(el.n_far.sum()) if len(el) else 0)
-    out["testable"] = bool(out["videos"] >= P["min_cell_videos"] and out["boxes_near"] >= P["min_cell_boxes"])
+    out = dict(videos=int(len(el)), boxes_near_all_frames=int(el.all_near.sum()) if len(el) else 0,
+               boxes_near=int(el.n_near.sum()) if len(el) else 0, boxes_far=int(el.n_far.sum()) if len(el) else 0)
+    out["testable"] = bool(out["videos"] >= P["min_cell_videos"] and out["boxes_near_all_frames"] >= P["min_cell_boxes"])
     tot = el.sum() if len(el) else None
     for d in dets:
         if tot is None:
@@ -275,8 +285,9 @@ def near_far_gap(B, dets, vis, t, P):
 
 
 def recall_by(B, dets, by, t):
-    """Pooled recall at threshold t for each detector, by the columns in by (descriptive only)."""
+    """Pooled recall at threshold t for each detector, by the columns in by, over the evaluated
+    frames (descriptive only)."""
     agg = {"boxes": ("id", "size"), "videos": ("video", "nunique")}
     for d in dets:
         agg[f"recall_{d}"] = (f"hit_{d}", lambda x, t=t: float((x >= t).mean()))
-    return B.groupby(by, observed=True).agg(**agg).reset_index()
+    return B[B.ev.astype(bool)].groupby(by, observed=True).agg(**agg).reset_index()

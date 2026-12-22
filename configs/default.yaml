@@ -107,7 +107,7 @@ detection_study:              # v2: are two-wheelers near buses and trucks misse
   datasets:
     fasttracker: {tw: [bike, motorbike], big: [bus_small, bus_big, truck_small, truck_big, heavy_equipment],
                   person: [person], skip: [pm]}
-    own: {tw: [two-wheeler, cycle], big: [bus, truck, mini-bus], person: [pedestrian], skip: []}
+    own: {tw: [two-wheeler, cycle], big: [bus, truck, mini-bus], person: [], skip: []}   # riders are inside our boxes
   alignment:                  # frames vs ground truth, car/bus/truck boxes only
     det: [car, bus, truck]
     gt: [car, bus_small, bus_big, truck_small, truck_big]
