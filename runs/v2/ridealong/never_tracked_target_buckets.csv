@@ -1,0 +1,38 @@
+seq,gt_id,who,best_iou,conf,yolo_class,bucket
+task_day_occlusion,2,motorbike,0.01,0.3,bus,no box (IoU < 0.1)
+task_day_occlusion,2,motorbike,0.02,0.86,bus,no box (IoU < 0.1)
+task_day_occlusion,2,motorbike,0.01,0.91,truck,no box (IoU < 0.1)
+task_day_occlusion,46,person,0.07,0.34,bicycle,no box (IoU < 0.1)
+task_day_occlusion,47,person,0.45,0.48,person,box mismatch (0.1 <= IoU < 0.5)
+task_day_occlusion,48,bike,0.58,0.25,bicycle,"below threshold (IoU >= 0.5, conf < 0.5)"
+task_day_occlusion,48,bike,0.68,0.48,bicycle,"below threshold (IoU >= 0.5, conf < 0.5)"
+task_day_occlusion,48,bike,0.0,0.92,truck,no box (IoU < 0.1)
+task_day_occlusion,55,person,0.08,0.22,bicycle,no box (IoU < 0.1)
+task_day_occlusion,55,person,0.01,0.88,bus,no box (IoU < 0.1)
+task_day_occlusion,55,person,0.0,0.91,truck,no box (IoU < 0.1)
+task_day_occlusion,101,person,0.62,0.15,person,"below threshold (IoU >= 0.5, conf < 0.5)"
+task_day_occlusion,101,person,0.01,0.87,truck,no box (IoU < 0.1)
+task_day_right_turn,37,bike,0.69,0.45,bicycle,"below threshold (IoU >= 0.5, conf < 0.5)"
+task_day_right_turn,37,bike,0.04,0.84,car,no box (IoU < 0.1)
+task_day_right_turn,37,bike,0.61,0.43,bicycle,"below threshold (IoU >= 0.5, conf < 0.5)"
+task_day_right_turn,38,bike,0.0,0.36,bus,no box (IoU < 0.1)
+task_day_right_turn,38,bike,0.0,0.79,truck,no box (IoU < 0.1)
+task_day_right_turn,38,bike,0.01,0.89,truck,no box (IoU < 0.1)
+task_day_right_turn,39,person,0.73,0.45,person,"below threshold (IoU >= 0.5, conf < 0.5)"
+task_day_right_turn,39,person,0.17,0.34,person,box mismatch (0.1 <= IoU < 0.5)
+task_day_right_turn,40,bike,0.23,0.42,person,box mismatch (0.1 <= IoU < 0.5)
+task_day_right_turn,40,bike,0.02,0.92,car,no box (IoU < 0.1)
+task_day_right_turn,40,bike,0.05,0.43,bicycle,no box (IoU < 0.1)
+task_day_right_turn,42,pm,0.01,0.35,bus,no box (IoU < 0.1)
+task_day_right_turn,42,pm,0.05,0.92,car,no box (IoU < 0.1)
+task_day_right_turn,42,pm,0.0,,-1,no box (IoU < 0.1)
+task_day_right_turn,43,bike,0.58,0.42,bicycle,"below threshold (IoU >= 0.5, conf < 0.5)"
+task_day_right_turn,43,bike,0.07,0.84,truck,no box (IoU < 0.1)
+task_day_right_turn,87,motorbike,0.54,0.16,person,"below threshold (IoU >= 0.5, conf < 0.5)"
+task_day_right_turn_occlusion,14,person,0.52,0.58,person,"tracker (IoU >= 0.5, conf >= 0.5)"
+task_night_far_objects,25,person,0.5,0.41,person,box mismatch (0.1 <= IoU < 0.5)
+task_night_occlusion_far_objects,3,person,0.78,0.7,person,"tracker (IoU >= 0.5, conf >= 0.5)"
+task_night_right_turn_pedestrian,48,person,0.84,0.34,person,"below threshold (IoU >= 0.5, conf < 0.5)"
+task_night_right_turn_pedestrian,51,person,0.0,0.6,bus,no box (IoU < 0.1)
+task_night_right_turn_pedestrian,52,person,0.0,0.89,bus,no box (IoU < 0.1)
+task_night_right_turn_pedestrian_occlusion,59,motorbike,0.78,0.3,car,"below threshold (IoU >= 0.5, conf < 0.5)"

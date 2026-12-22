@@ -1,0 +1,13 @@
+seq,gt_rows_v1,gt_rows_v2,ignore_rows,events_v1,events_v2,events_with_absent_v2,target_v1,target_v2,full_v1,full_v2,occluder_is_ignore_v1
+task_day_left_turn,66705,64743,1962,77,77,0,0,0,19,19,0
+task_day_occlusion,86358,84578,1780,114,114,0,17,17,17,17,0
+task_day_pedestrian_crossing,73377,71698,1679,155,155,0,0,0,29,29,0
+task_day_right_turn,77521,75693,1828,177,177,0,20,20,75,75,0
+task_day_right_turn_occlusion,68564,66769,1795,28,25,0,3,3,18,15,0
+task_day_right_turn_pedestrian,125669,123934,1735,118,118,0,0,0,14,14,0
+task_night_far_objects,25799,24904,895,128,128,1,4,4,35,35,0
+task_night_occlusion,21698,20131,1567,17,15,4,0,0,9,7,0
+task_night_occlusion_far_objects,14103,13215,888,59,59,1,13,13,23,23,0
+task_night_right_turn_pedestrian,104521,102811,1710,59,59,0,6,6,16,16,0
+task_night_right_turn_pedestrian_occlusion,92717,90876,1841,44,44,0,1,1,15,15,0
+task_tunnel,23707,21907,1800,24,24,1,0,0,9,9,0
