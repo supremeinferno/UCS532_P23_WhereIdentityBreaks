@@ -146,7 +146,19 @@ python tools/occluder_sheet.py <clip>_cvat.zip --frames annotate_kit/frames.zip 
 
 1. **Self-check.** Play the clip at normal speed with only IDs shown. Every ID should stay on one object.
 2. **Blind second annotation, about 10% of the video.** For one clip, a second person annotates from scratch, without pre-labels and without seeing the first version. Agreement between the two (HOTA, IDF1 and MOTA, with the first annotator as ground truth) goes in the paper.
+   ```
+   python tools/agreement.py boxes <clip>_cvat.zip <clip>_B_cvat.zip --clip <clip>
+   ```
+   - Add `--frames 301-600` if the second person did only part of the clip.
+   - Add `--b-offset` if their CVAT task starts later in the clip.
+   - The tool also reports how often the two gave a matched object the same label and the same `scene_hidden` tick.
 3. **Occluder agreement.** Both people fill in the occluder sheet for the same 30 occlusions, without talking. We report how often they agree.
+   - For the second person, run `tools/occluder_sheet.py` again with another `--out` folder. That gives a blank sheet with the same occlusions and pictures.
+   - Then compare the two sheets:
+     ```
+     python tools/agreement.py occluders <clip>_events.csv <clip>_events_B.csv --cvat <clip>_cvat.zip --clip <clip>
+     ```
+   - It reports agreement on the verdict, on the occluder's ID and on its label, and each person against the code's own guess (Eq. 1).
 4. **Time log.** Log the hours for every clip and every pass (boxes and IDs, `scene_hidden`, occluder sheet). The paper needs it, and so does the dataset-size plan.
 
 ## Pre-labels (optional)
@@ -177,4 +189,4 @@ Recording is at 30 fps; **annotation is at 10 frames per second.** The time budg
 2. Done (23 Dec 2026): the Step 0 checker, `tools/check_cvat_export.py`. It has been tested on made-up exports only, so the real Step 0 export is its first real test.
 3. Done (23 Dec 2026): `p23/cvat.py` reads "CVAT for video 1.1" files (Outside, `scene_hidden`, ignore regions) into a sequence. Still to do: connect it to the pipeline once the pilot clip exists.
 4. Done (23 Dec 2026): `tools/occluder_sheet.py` writes the event list and the picture strips. It has been tested on made-up exports (`tools/test_occluder_sheet.py`), and on Korean ground truth turned into a CVAT export.
-5. Write the agreement scripts: second annotation, and occluder sheet.
+5. Done (23 Dec 2026): `tools/agreement.py` covers the second annotation (TrackEval scores, plus label and `scene_hidden` agreement) and the occluder sheet (verdict, occluder ID and label, and each person against Eq. 1). It has been tested on made-up exports (`tools/test_agreement.py`).
