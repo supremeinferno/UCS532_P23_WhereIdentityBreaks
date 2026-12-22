@@ -3,7 +3,7 @@ Entry point:  python -m p23 [--config configs/default.yaml] [--seed 0] [--smoke]
 
 Runs every experiment in order and writes results/. `bash run_all.sh` calls this.
 """
-import os, sys, argparse, traceback
+import os, sys, argparse
 
 from .util import load_config, set_seed, get_logger, environment, Timer, dump
 
@@ -96,7 +96,7 @@ def main(argv=None):
     with timer.stage("occlusion statistics figure and exports"):
         F.occlusion(occ, f"{rd}/fig_occlusion_statistics.png")
         dump(timer.t, f"{rd}/logs/runtime.json")
-        summ = EX.build(results, occ, extra, cfg, env, timer.t)
+        EX.build(results, occ, extra, cfg, env, timer.t)
     dump(timer.t, f"{rd}/logs/runtime.json")
     log.info(f"done in {sum(timer.t.values()) / 60:.1f} min; results in {rd}/ (summary.json, RESULTS.md, tables/, figures)")
     return 0

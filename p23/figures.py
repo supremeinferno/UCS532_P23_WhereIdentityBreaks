@@ -86,10 +86,9 @@ def second_association(ST, inputs, path, title):
     fig, ax = plt.subplots(figsize=(7.4, 3.3))
     for j, arm in enumerate([C.ARM_B, C.ARM_C]):
         v = [t[(t.input == i) & (t.value == d) & (t.arm == arm)].S.mean() for i, d in groups]
-        n = [t[(t.input == i) & (t.value == d) & (t.arm == arm)].events.sum() for i, d in groups]
         x = np.arange(len(groups)) + (j - 0.5) * 0.37
         ax.bar(x, np.nan_to_num(v), 0.34, color=ARM_COLOR[arm], label=arm.strip())
-        for xi, vi, ni in zip(x, v, n):
+        for xi, vi in zip(x, v):
             if vi == vi:
                 ax.text(xi, vi + 0.02, f"{vi:.2f}", ha="center", fontsize=8.5, color=INK)
     ax.set_xticks(range(len(groups)))

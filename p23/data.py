@@ -15,7 +15,6 @@ p23/data.py - getting the three data sources onto disk, the same way on every ma
 Datasets are never committed to the repository; they are downloaded into data/.
 """
 import os, re, io, json, glob, shutil, zipfile, tarfile, hashlib
-import numpy as np
 import pandas as pd
 
 from .core import Sequence, load_mot_txt, load_mot_sequence, GT_COLS
