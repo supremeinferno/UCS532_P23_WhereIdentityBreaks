@@ -144,9 +144,33 @@ class Sequence:
     class_names: dict = field(default_factory=dict)
     pedestrian_only: bool = False     # keep only class-1 boxes with flag 1 (not used by our datasets)
     img_offset: int = 0               # file number = frame number + img_offset (0-based file names)
+    ignore: pd.DataFrame = None       # don't-care regions (frame, x, y, w, h); FastTracker has one per video
 
     def frame_path(self, f):
         return os.path.join(self.img_dir, self.img_pattern.format(f + self.img_offset)) if self.img_dir else None
+
+
+def in_ignore(frames, xywh, ignore):
+    """True for each box whose centre lies inside an ignore region of the same frame.
+
+    v2 fix: v1 scored FastTracker's ignore-region box as an object in every frame.
+    Boxes in a don't-care region are now left out of TrackEval, GT and tracker alike.
+    """
+    frames = np.asarray(frames).astype(int).reshape(-1)
+    out = np.zeros(len(frames), bool)
+    if ignore is None or len(ignore) == 0 or len(frames) == 0:
+        return out
+    b = np.asarray(xywh, float).reshape(-1, 4)
+    cx, cy = b[:, 0] + b[:, 2] / 2, b[:, 1] + b[:, 3] / 2
+    for f, g in ignore.groupby("frame"):
+        rows = np.flatnonzero(frames == int(f))
+        if len(rows) == 0:
+            continue
+        r = g[["x", "y", "w", "h"]].values
+        x, y = cx[rows][:, None], cy[rows][:, None]
+        hit = ((x >= r[:, 0]) & (x <= r[:, 0] + r[:, 2]) & (y >= r[:, 1]) & (y <= r[:, 1] + r[:, 3])).any(1)
+        out[rows[hit]] = True
+    return out
 
 
 def load_mot_txt(path):
@@ -258,37 +282,64 @@ def add_occlusion(seq):
 # ----------------------------------------------------------------------------
 # 4. Occlusion events
 # ----------------------------------------------------------------------------
-def extract_events(seq, thr=0.5, use_visibility=False):
+def extract_events(seq, thr=0.5, use_visibility=False, border=8):
     """An event = a maximal run of hidden frames with a visible frame on both sides.
 
     Hidden means occ >= thr, or (optionally) annotator visibility < thr, or the
     object has no box in that frame (CVAT 'outside').
+
+    v2 fix: a run of missing boxes next to a box that touches the image border
+    (within `border` pixels) is the object leaving the picture and coming back,
+    not an occlusion, so an event that contains one is dropped. So is an event
+    whose box centre enters an ignore region (the don't-care rule TrackEval uses).
+    The occluder of an event is read at its most-hidden frame that has a box (v1
+    could read it at a missing frame, where no occluder is known). Column
+    `absent` counts the event's frames without a box.
     """
     cls_of = dict(zip(seq.gt_all["id"], seq.gt_all["cls"]))
+    W, H = seq.width, seq.height
     ev = []
     for gid, tr in seq.gt.groupby("id"):
         tr = tr.sort_values("frame")
         f0, f1 = int(tr.frame.iloc[0]), int(tr.frame.iloc[-1])
-        hidden = np.ones(f1 - f0 + 1, bool)              # absent frames stay hidden
-        occ = np.zeros(f1 - f0 + 1); who = np.full(f1 - f0 + 1, -1)
+        n = f1 - f0 + 1
+        hidden = np.ones(n, bool)                        # absent frames stay hidden
+        present = np.zeros(n, bool); edge = np.zeros(n, bool)
+        occ = np.zeros(n); who = np.full(n, -1)
         idx = tr.frame.values - f0
         h = tr.occ.values >= thr
         if use_visibility:
             h |= tr.vis.values < thr
-        hidden[idx] = h; occ[idx] = tr.occ.values; who[idx] = tr.occluder.values
+        hidden[idx] = h; present[idx] = True; occ[idx] = tr.occ.values; who[idx] = tr.occluder.values
+        x1, y1 = tr.x.values, tr.y.values
+        edge[idx] = ((x1 <= border) | (y1 <= border) | (x1 + tr.w.values >= W - border)
+                     | (y1 + tr.h.values >= H - border))
+        dont_care = np.zeros(n, bool)
+        dont_care[idx] = in_ignore(tr.frame.values, tr[["x", "y", "w", "h"]].values, seq.ignore)
+        occ_box = occ.copy()                             # Eq. 1 value where a box exists
         occ[hidden & (occ < thr)] = 1.0                  # absent or flagged: fully hidden
         k = 0
-        while k < len(hidden):
+        while k < n:
             if hidden[k]:
                 j = k
-                while j + 1 < len(hidden) and hidden[j + 1]:
+                while j + 1 < n and hidden[j + 1]:
                     j += 1
-                if k > 0 and j < len(hidden) - 1:        # visible before and after
-                    peak = k + int(np.argmax(occ[k:j + 1]))
-                    ev.append(dict(seq=seq.name, gt_id=int(gid), cls=int(tr.cls.iloc[0]),
-                                   start=f0 + k, end=f0 + j, dur=j - k + 1,
-                                   max_occ=float(occ[k:j + 1].max()),
-                                   occluder_cls=int(cls_of.get(int(who[peak]), -1))))
+                if k > 0 and j < n - 1:                  # visible before and after
+                    gone = np.flatnonzero(~present[k:j + 1]) + k
+                    if len(gone):                        # runs of missing boxes; their neighbours have boxes
+                        first = gone[np.r_[True, np.diff(gone) > 1]]
+                        last = gone[np.r_[np.diff(gone) > 1, True]]
+                        exits = any(edge[a - 1] or edge[b + 1] for a, b in zip(first, last))
+                    else:
+                        exits = False
+                    if not exits and not dont_care[k:j + 1].any():
+                        cand = np.flatnonzero(present[k:j + 1] & (who[k:j + 1] >= 0)) + k
+                        peak = cand[int(np.argmax(occ_box[cand]))] if len(cand) else k + int(np.argmax(occ[k:j + 1]))
+                        ev.append(dict(seq=seq.name, gt_id=int(gid), cls=int(tr.cls.iloc[0]),
+                                       start=f0 + k, end=f0 + j, dur=j - k + 1,
+                                       max_occ=float(occ[k:j + 1].max()),
+                                       occluder_cls=int(cls_of.get(int(who[peak]), -1)),
+                                       absent=int(len(gone))))
                 k = j + 1
             else:
                 k += 1
@@ -523,6 +574,7 @@ def write_gt_for_trackeval(seq, root, bench="P23", split="train"):
     d = f"{root}/gt/{bench}-{split}/{seq.name}/gt"
     os.makedirs(d, exist_ok=True)
     g = seq.gt_all[GT_COLS].copy()
+    g = g[~in_ignore(g.frame.values, g[["x", "y", "w", "h"]].values, seq.ignore)]
     if not seq.pedestrian_only:
         # TrackEval's MOT evaluator scores one class (pedestrian = 1) and drops the
         # rest, so every row is written as class 1 with its evaluation flag set.
@@ -536,6 +588,8 @@ def write_gt_for_trackeval(seq, root, bench="P23", split="train"):
 def write_tracks_for_trackeval(trk, seq, tracker, root, bench="P23", split="train"):
     d = f"{root}/trackers/{bench}-{split}/{tracker}/data"
     os.makedirs(d, exist_ok=True)
+    trk = np.asarray(trk, float).reshape(-1, 7) if len(trk) else np.empty((0, 7))
+    trk = trk[~in_ignore(trk[:, 0], trk[:, 2:6], seq.ignore)]
     with open(f"{d}/{seq.name}.txt", "w") as fh:
         for r in trk:
             fh.write(f"{int(r[0])},{int(r[1])},{r[2]:.2f},{r[3]:.2f},{r[4]:.2f},{r[5]:.2f},1,-1,-1,-1\n")
@@ -585,8 +639,11 @@ def survival(e):
     return float((e.outcome == "kept").mean()) if len(e) else float("nan")
 
 
-def cluster_boot(df, stat, n=10000, seed=0, key=("seq", "gt_id")):
-    """95% interval for stat(df), resampling whole GT tracks (events are not independent)."""
+def cluster_boot(df, stat, n=10000, seed=0, key=("seq",)):
+    """95% interval for stat(df), resampling whole videos (events are not independent).
+
+    v2: the default cluster is the video; pass key=("seq", "gt_id") for v1's per-track resampling.
+    """
     if len(df) == 0:
         return (float("nan"), float("nan"))
     rng = np.random.default_rng(seed)
