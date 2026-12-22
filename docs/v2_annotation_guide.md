@@ -28,7 +28,7 @@ CVAT's documentation does not say how it exports hidden frames, frames marked "o
 3. Make one track leave the picture: mark it **Outside** (O).
 4. Tick `scene_hidden` on two frames of one track.
 5. Export twice, both times with "Save images" unticked: **MOT 1.1**, and **CVAT for video 1.1**.
-6. Give both files to Claude. They are checked for:
+6. Run `python tools/check_cvat_export.py <mot.zip> <cvat.zip>`, or give both files to Claude. They are checked for:
    - a row on every hidden-but-present frame;
    - no row, or a clearly flagged one, after Outside;
    - the same track IDs in both exports;
@@ -164,7 +164,7 @@ Recording is at 30 fps; **annotation is at 10 frames per second.** The time budg
 ## To do before the pilot (Claude)
 
 1. Update the annotation kit (`tools/pre_annotate.py`, `p23/data.py`): the 12 labels, 10 fps, and the label mapping for pre-labels. It still uses v1's six labels.
-2. Write the checker for the Step 0 test.
-3. Add a loader for "CVAT for video 1.1" files (`scene_hidden`, Outside), plus ignore-region support for our own clips (FastTracker's loader already has it).
+2. Done (23 Dec 2026): the Step 0 checker, `tools/check_cvat_export.py`. It has been tested on made-up exports only, so the real Step 0 export is its first real test.
+3. Done (23 Dec 2026): `p23/cvat.py` reads "CVAT for video 1.1" files (Outside, `scene_hidden`, ignore regions) into a sequence. Still to do: connect it to the pipeline once the pilot clip exists.
 4. Write the occluder-sheet tool: event list plus picture strips.
 5. Write the agreement scripts: second annotation, and occluder sheet.
