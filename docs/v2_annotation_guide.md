@@ -121,7 +121,16 @@ Don't tick it for objects hidden by other road users; the code handles those. Yo
 - **MOT 1.1** → name it `<clip>_mot.zip`;
 - **CVAT for video 1.1** → name it `<clip>_cvat.zip`.
 
-**The occluder sheet (last pass).** A tool, still **to be written** (Claude, see below), reads your export and lists every **proposed occlusion**: a run of frames where an object is at least half hidden, either worked out from your boxes or ticked `scene_hidden`. For each one, it draws a strip of frames (before, during and after) with every box's ID shown, plus a row in `<clip>_events.csv` for you to fill in.
+**The occluder sheet (last pass).** `tools/occluder_sheet.py` reads your export and lists every **proposed occlusion**: a run of frames where an object is at least half hidden, either worked out from your boxes or ticked `scene_hidden`, with the object visible just before and just after.
+- An object leaving the picture at its edge does not count, and neither does one inside an ignore region.
+- For each occlusion, it draws a strip of frames (before, first hidden, most hidden, last hidden, after). Every box's ID is shown, and the object's own box is yellow.
+- It also writes a row in `<clip>_events.csv` for you to fill in.
+
+```
+python tools/occluder_sheet.py <clip>_cvat.zip --frames annotate_kit/frames.zip --clip <clip> --out <private folder>
+```
+
+`--frames` is the folder or zip the CVAT task was made from.
 
 | Column | What to write |
 |---|---|
@@ -131,6 +140,7 @@ Don't tick it for objects hidden by other road users; the code handles those. Yo
 
 - **The `occluder_id` column starts empty on purpose.** Decide from the pictures; don't guess from positions in a table.
 - If you saw an occlusion that the list missed, add a row for it.
+- After fixing a box error, run the tool again. Answers you already gave are kept for occlusions whose object and frames did not change. Rows that no longer match are kept at the end for you to check. The previous sheet is saved as `<clip>_events.prev.csv`.
 
 ## Step 8. Quality checks
 
@@ -166,5 +176,5 @@ Recording is at 30 fps; **annotation is at 10 frames per second.** The time budg
 1. Done (23 Dec 2026): the kit (`tools/pre_annotate.py`, `p23/data.py`) uses the 12 labels plus `ignore_region`, cuts frames at 10 fps, maps COCO classes to the new labels, and folds riders into two-wheeler and cycle boxes.
 2. Done (23 Dec 2026): the Step 0 checker, `tools/check_cvat_export.py`. It has been tested on made-up exports only, so the real Step 0 export is its first real test.
 3. Done (23 Dec 2026): `p23/cvat.py` reads "CVAT for video 1.1" files (Outside, `scene_hidden`, ignore regions) into a sequence. Still to do: connect it to the pipeline once the pilot clip exists.
-4. Write the occluder-sheet tool: event list plus picture strips.
+4. Done (23 Dec 2026): `tools/occluder_sheet.py` writes the event list and the picture strips. It has been tested on made-up exports (`tools/test_occluder_sheet.py`), and on Korean ground truth turned into a CVAT export.
 5. Write the agreement scripts: second annotation, and occluder sheet.
