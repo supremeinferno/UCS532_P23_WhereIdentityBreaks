@@ -87,6 +87,7 @@ def main(argv=None):
         if own is not None:
             w = D.get_uvh26_detector(cfg["uvh26"], log)
             if w:
+                extra["uvh26_detector"] = f"{cfg['uvh26']['detector_weights']} (model commit {cfg['uvh26']['detector_revision']})"
                 try:
                     extra["indian_detector"] = PL.indian_detector(own, w, cfg, log, timer)
                 except Exception as e:

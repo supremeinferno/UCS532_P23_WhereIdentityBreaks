@@ -189,5 +189,6 @@ Effect: overall metrics move by about 1 point, the intervals are 1.5–1.8 times
 1. Done (23 Dec 2026): `traffic.revision` is pinned, and the 12 hashes are checked when loading.
 2. Add per-class scores, if the paper needs them.
 3. Add the v2 detectors (YOLO11-X, COCO and UVH-26) and the BoxMOT trackers, all at pinned versions.
+   - Done (23 Dec 2026): the UVH-26 weights and annotations are pinned to repository commits (`uvh26.detector_revision`, `uvh26.revision`), and their sha256 is checked after download. v1's weights path was wrong, so v1 never ran the UVH-26 detector.
 4. Decide whether to report MOTA and IDF1. If we do, their pre-2023 papers must be cited; see `docs/v2_related_work.md`.
 5. Fix the gap-sweep sampling (v1's last bug). It does not affect anything in this protocol.

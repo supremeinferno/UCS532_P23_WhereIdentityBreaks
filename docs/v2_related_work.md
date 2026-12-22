@@ -38,7 +38,7 @@ Older papers that must still be cited are listed separately in Section G.
 
 | Work | Venue | Link | What it is | Relation to v2 | Check |
 |---|---|---|---|---|---|
-| UVH-26 (Sharma et al.) | arXiv 2025 | [2511.02563](https://arxiv.org/abs/2511.02563) | 26,646 Bengaluru CCTV images, 14 classes, released detector weights (YOLO11, RT-DETRv2). Images only, no IDs. | The Indian detector for the detection study. Its class map is now fixed in our code. | ✓ |
+| UVH-26 (Sharma et al.) | arXiv 2025 | [2511.02563](https://arxiv.org/abs/2511.02563) | 26,646 Bengaluru CCTV images, 14 classes, released detector weights (YOLO11, RT-DETRv2). Images only, no IDs. | The Indian detector for the detection study. Its class map is now fixed in our code. Data CC BY 4.0; weights Apache-2.0 by the repository, though the file carries Ultralytics' AGPL-3.0 stamp; trained at image size 640. Both pinned to a commit with a checked sha256. | ✓ |
 | BMD-45 (Sharma et al.) | CVPR 2026 Findings | [2604.24419](https://arxiv.org/abs/2604.24419) | 45,986 CCTV images with the same 14 classes; detection only | Shows the cost of domain shift for detectors trained elsewhere | ✓✓ |
 | IDD-X (Parikh et al.) | ICRA 2024 | [2404.08561](https://arxiv.org/abs/2404.08561) · [doi](https://doi.org/10.1109/ICRA57147.2024.10609989) | Car-camera clips; tracks for important objects only | Different viewpoint (from a car) | ✓✓ |
 | IDD-PeD (Bokkasam et al.) | ICRA 2025 | [2506.22111](https://arxiv.org/abs/2506.22111) · [doi](https://doi.org/10.1109/ICRA55743.2025.11128395) | Pedestrian tracks with an occlusion label on every box (car view) | The only Indian occlusion labels we found, and for pedestrians only | ✓✓ |

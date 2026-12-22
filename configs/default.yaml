@@ -40,12 +40,15 @@ own_clip:                     # our Indian intersection clip (see ANNOTATION_GUI
   video_path: data/own_clip/video.mp4           # downloaded from video_url in own_clip.json
   reannotation: data_annotations/own_clip_reannot_mot.zip  # optional: blind 2nd annotation of ~10 s (agreement)
 
-uvh26:                        # Sharma et al., IISc 2025 - Bengaluru CCTV, CC BY 4.0
+uvh26:                        # Sharma et al., IISc 2025 - Bengaluru CCTV
   enabled: true
-  hf_repo: iisc-aim/UVH-26
-  revision: v1.0
+  hf_repo: iisc-aim/UVH-26    # a dataset repository and a model repository share this name
+  revision: "89813cfd8e0e6b658db79afd5551675d3107fe0e"   # dataset repository commit (its v1.0 branch on 23 Dec 2026), CC BY 4.0
   ann_pattern: MV-Val.json    # validation annotations only (no images are downloaded)
-  detector_weights: weights/YOLOv11-X/UVH-26-MV/UVH-26-MV-YOLOv11-X.pt
+  ann_sha256: "9d279f48589e653d7749b9636c945a8763b457c067f23ea79def3fa70c8e8ab4"   # UVH-26-Val/UVH-26-MV-Val.json at that commit
+  detector_revision: "50cab97469c74773624426ec6c61fce4196dbbeb"   # model repository commit (its v1.0 branch on 23 Dec 2026), Apache-2.0
+  detector_weights: weights/YOLOv11-X/UVH-26-MV-YOLOv11-X.pt
+  detector_sha256: "60a619d2c75078d8075623ce8bc128ed7efdde97356659e3c02b788cbc021e44"
 
 detector:                     # Ultralytics YOLOv8 (2023), COCO weights, run once and cached
   weights: yolov8m.pt
