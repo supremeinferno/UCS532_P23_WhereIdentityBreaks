@@ -143,14 +143,19 @@ def analyse_slice(name, seqs, cfg, log, timer, det_classes, anonymise=False, ext
             m = C.match_frames(s.gt, trk)
             outs.setdefault((inp, arm), []).append(C.score_events(events[events.seq == sname], m, ev_cfg["w_after"]))
         outs = {k: pd.concat(v, ignore_index=True) for k, v in outs.items()}
+        # v2 fix: the bootstrap resamples whole VIDEOS. Events in one video share the camera,
+        # the scene and the traffic, so v1's resampling of single tracks gave intervals that were
+        # too narrow. The per-track interval is kept as a secondary column (S_lo_track, S_hi_track).
         rows = []
         for (inp, arm), e in outs.items():
             u = e[e.outcome != "untracked"]
             kept = (u.outcome == "kept").values
-            lo, hi = C.fast_cluster_boot(kept, (u.seq + "_" + u.gt_id.astype(str)).values, ev_cfg["n_boot"], seed)
+            lo, hi = C.fast_cluster_boot(kept, u.seq.values, ev_cfg["n_boot"], seed)
+            tlo, thi = C.fast_cluster_boot(kept, (u.seq + "_" + u.gt_id.astype(str)).values, ev_cfg["n_boot"], seed)
             rows.append(dict(input=inp, arm=arm, events=len(u), kept=int(kept.sum()),
                              switched=int((u.outcome == "switched").sum()), lost=int((u.outcome == "lost").sum()),
-                             untracked=int((e.outcome == "untracked").sum()), S=C.survival(e), S_lo=lo, S_hi=hi))
+                             untracked=int((e.outcome == "untracked").sum()), S=C.survival(e), S_lo=lo, S_hi=hi,
+                             S_lo_track=tlo, S_hi_track=thi))
         B = pd.DataFrame(rows)
         B.to_csv(f"{out}/tables/event_survival.csv", index=False)
 
@@ -158,11 +163,13 @@ def analyse_slice(name, seqs, cfg, log, timer, det_classes, anonymise=False, ext
             a, b = outs[(inp, X)], outs[(inp, Y)]
             ok = ((a.outcome != "untracked") & (b.outcome != "untracked")).values
             ka, kb = (a.outcome == "kept").values[ok], (b.outcome == "kept").values[ok]
-            cl = (a.seq + "_" + a.gt_id.astype(str)).values[ok]
-            lo, hi = C.fast_cluster_boot(ka, cl, ev_cfg["n_boot"], seed, kept_b=kb)
+            lo, hi = C.fast_cluster_boot(ka, a.seq.values[ok], ev_cfg["n_boot"], seed, kept_b=kb)
+            tlo, thi = C.fast_cluster_boot(ka, (a.seq + "_" + a.gt_id.astype(str)).values[ok], ev_cfg["n_boot"],
+                                           seed, kept_b=kb)
             mc = C.mcnemar(ka, kb)
             return dict(input=inp, A=X, B=Y, events=int(ok.sum()),
                         diff=float(ka.mean() - kb.mean()) if ok.any() else float("nan"), lo=lo, hi=hi,
+                        lo_track=tlo, hi_track=thi,
                         only_A=mc["only_a"], only_B=mc["only_b"], p=mc["p"], test=mc["test"])
         P = pd.DataFrame([paired(i, X, Y) for i in inputs for X, Y in PAIRS])
         P.to_csv(f"{out}/tables/paired_differences.csv", index=False)
@@ -225,9 +232,8 @@ def analyse_slice(name, seqs, cfg, log, timer, det_classes, anonymise=False, ext
             ci = {}
             for arm in Sk.index:
                 cu = u[u.arm == arm]
-                ci[arm] = {int(k): C.fast_cluster_boot(cu[cu.k == k].kept.values,
-                                                       (cu[cu.k == k].seq + "_" + cu[cu.k == k].gt_id.astype(str)).values,
-                                                       2000, seed) for k in kpos}
+                ci[arm] = {int(k): C.fast_cluster_boot(cu[cu.k == k].kept.values, cu[cu.k == k].seq.values,
+                                                       2000, seed) for k in kpos}   # v2: whole videos
             z = Sk[0].dropna() if 0 in Sk else []
             R["zero_gap_control"] = ("not run (no k=0 target)" if not len(z) else
                                      "PASS" if bool((z == 1.0).all()) else "FAIL")

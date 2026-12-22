@@ -106,12 +106,39 @@ def get_traffic(cfg, log):
     log.info(f"traffic benchmark: {len(names)} videos used: {names}")
     seqs = []
     for s in names:
-        q = load_mot_sequence(have[s])
-        q.class_names = {int(c): f"class {int(c)}" for c in sorted(q.gt_all.cls.unique())}
+        q = load_traffic_sequence(have[s], log)
         log.info(f"  {s}: {q.n_frames} frames, {q.fps:g} fps, {q.width}x{q.height}, "
-                 f"{q.gt['id'].nunique()} tracks, {len(q.gt)} boxes, classes {sorted(q.class_names)}")
+                 f"{q.gt['id'].nunique()} tracks, {len(q.gt)} boxes, "
+                 f"classes {q.gt.cls.map(q.class_names).value_counts().to_dict()}")
         seqs.append(q)
     return seqs
+
+
+# FastTracker-MOT's gt/labels.txt (class id = line number); used only if a video lacks the file.
+FASTTRACKER_LABELS = ["person", "bus_small", "bus_big", "truck_small", "truck_big", "car", "bike", "motorbike",
+                      "ignore_region", "tractor", "trailor", "wheelchair", "heavy_equipment", "pm", "umbrella"]
+
+
+def load_traffic_sequence(seq_dir, log=None):
+    """One FastTracker-MOT video, with its own class names and its ignore region set aside.
+
+    v2 fixes: (1) class names come from the video's labels.txt (v1 printed 'class 9');
+    (2) the 'ignore_region' box is not an object: v1 kept it as a GT object in every
+    frame, as a possible occluder in Eq. 1 and as an oracle detection. It is now
+    removed from the GT and kept in seq.ignore, so TrackEval can skip what lies inside it.
+    """
+    q = load_mot_sequence(seq_dir)
+    lab = next((p for p in (f"{seq_dir}/gt/labels.txt", f"{seq_dir}/labels.txt") if os.path.exists(p)), None)
+    labels = open(lab).read().split() if lab else FASTTRACKER_LABELS
+    if lab is None and log:
+        log.info(f"  {os.path.basename(seq_dir)}: no labels.txt, using the published FastTracker class list")
+    names = {i + 1: n for i, n in enumerate(labels)}
+    ign = [c for c, n in names.items() if n == "ignore_region"]
+    q.ignore = q.gt_all[q.gt_all.cls.isin(ign)][["frame", "x", "y", "w", "h"]].reset_index(drop=True)
+    q.gt_all = q.gt_all[~q.gt_all.cls.isin(ign)].copy()
+    q.gt = q.gt[~q.gt.cls.isin(ign)].copy()
+    q.class_names = {c: n for c, n in names.items() if c not in ign}
+    return q
 
 
 def _extract_subset(path, root, n, split, log):
