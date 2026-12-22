@@ -12,7 +12,7 @@ A year means the year of the published venue. For example, OC-SORT counts as CVP
 - **~**: venue taken from a research report and not re-checked;
 - **!**: details taken from the abstract only.
 
-Older papers that must still be cited are listed separately in Section G, for a decision with sir.
+Older papers that must still be cited are listed separately in Section G.
 
 ## A. Closest work: the paper must discuss these
 
@@ -111,7 +111,7 @@ Older papers that must still be cited are listed separately in Section G, for a 
 - **Per-video paired bootstrap (10,000 resamples) and exact McNemar tests** for per-occlusion outcomes are used in "The generator is the tracker" (A). Cite it as practice.
 - No separate methods paper is needed.
 
-## G. Older papers that must still be cited: decision for sir
+## G. Older papers that must still be cited
 
 No venue sets a recency rule. CVPR and WACV both tell authors to cite all work that informed theirs, whenever it appeared, and a paper that leaves out a metric or tool it actually uses gets flagged. **The list is longer than the three papers named so far:**
 
@@ -125,10 +125,12 @@ No venue sets a recency rule. CVPR and WACV both tell authors to cite all work t
 | TrackEval (software) | 2020 | The scoring tool | Cite the repository |
 | DanceTrack (Sun et al., CVPR) | 2022 · [2111.14690](https://arxiv.org/abs/2111.14690) | Only if we use it; v2 has dropped it | Yes |
 
-**Question for sir (wider than before).** May we cite:
-- HOTA, Quo Vadis and Huang & Essa, which are needed in any case;
-- CLEAR MOT and IDF1 too, which are needed if we report MOTA and IDF1;
-- TrackEval as software?
+**Still open for the team.** Under the 2023+ rule, older work is cited only where we use it, and is marked as older work we cannot avoid. That means:
+- HOTA, Quo Vadis and Huang & Essa, in any case;
+- CLEAR MOT and IDF1, if we report MOTA and IDF1;
+- TrackEval, as software.
+
+Recommendation: report MOTA and IDF1 too, and cite their papers.
 
 Every tracking benchmark still reports MOTA and IDF1, so dropping them would look odd to reviewers.
 
@@ -156,4 +158,4 @@ Every tracking benchmark still reports MOTA and IDF1, so dropping them would loo
 **Still open, so the paper can claim:**
 - the first Indian fixed-camera junction benchmark with **long clips, human-checked IDs and per-occlusion labels, including who hid whom**;
 - a fixed, documented protocol;
-- a study of how detection limits identity for small road users near large vehicles (UVH-26 against COCO weights, same architecture), if sir picks that as the core.
+- a study of how detection limits identity for small road users near large vehicles (UVH-26 against COCO weights, same architecture). The team chose this as v2's core on 23 Dec 2026, together with the benchmark.
