@@ -289,20 +289,50 @@ def vehicles_only(seq, exclude=("pedestrian",)):
 # ----------------------------------------------------------------------------
 # UVH-26
 # ----------------------------------------------------------------------------
-UVH_GROUPS = {"2-Wheeler": "two-wheeler", "3-Wheeler": "three-wheeler", "Cycle": "cycle",
+# UVH-26's 14 classes (v1.0: Hatchback, Sedan, SUV, MUV, Bus, Truck, Three-wheeler, Two-wheeler, LCV,
+# Mini-bus, Tempo-traveller, Bicycle, Van, Others) grouped into our labels. v2 fix: v1 listed
+# '2-Wheeler', '3-Wheeler' and 'Cycle', which are not UVH-26's names, so 30,211 two-wheelers,
+# 10,467 three-wheelers and 681 bicycles of the validation set silently became 'other'.
+UVH_GROUPS = {"Two-wheeler": "two-wheeler", "Three-wheeler": "three-wheeler", "Bicycle": "cycle",
               "Hatchback": "car", "Sedan": "car", "SUV": "car", "MUV": "car", "Van": "car",
-              "Bus": "bus-truck", "Mini-bus": "bus-truck", "M. Bus": "bus-truck", "Tempo-traveller": "bus-truck",
-              "T. Traveller": "bus-truck", "Truck": "bus-truck", "LCV": "bus-truck", "Other": "other"}
+              "Bus": "bus-truck", "Mini-bus": "bus-truck", "Tempo-traveller": "bus-truck",
+              "Truck": "bus-truck", "LCV": "bus-truck", "Others": "other",
+              # v1's spellings, kept as aliases so either form maps the same way
+              "2-Wheeler": "two-wheeler", "3-Wheeler": "three-wheeler", "Cycle": "cycle",
+              "M. Bus": "bus-truck", "T. Traveller": "bus-truck", "Other": "other"}
+
+
+def _norm(name):
+    return str(name).lower().replace(" ", "").replace(".", "").replace("-", "").replace("_", "")
 
 
 def _uvh_group(name):
+    """Our label for one UVH-26 class name. An unknown name stops the run (v1 guessed, and guessed wrong)."""
     if name in UVH_GROUPS:
         return UVH_GROUPS[name]
-    n = name.lower().replace(" ", "").replace(".", "").replace("-", "")
     for k, v in UVH_GROUPS.items():
-        if k.lower().replace(" ", "").replace(".", "").replace("-", "") == n:
+        if _norm(k) == _norm(name):
             return v
-    return "bus-truck" if ("bus" in n or "truck" in n or "travel" in n) else "other"
+    raise ValueError(f"UVH-26 class '{name}' is not in UVH_GROUPS; add it there. Known: {sorted(UVH_GROUPS)}")
+
+
+def uvh26_sequence(coco, log=None):
+    """UVH-26 COCO annotations -> one Sequence with one 'frame' per image, classes grouped by UVH_GROUPS."""
+    cats = {c["id"]: c["name"] for c in coco["categories"]}
+    grp = {k: _uvh_group(n) for k, n in cats.items()}
+    groups = sorted(set(grp.values()))
+    gid = {g: i + 1 for i, g in enumerate(groups)}
+    img = {im["id"]: (im.get("width", 1920), im.get("height", 1080)) for im in coco["images"]}
+    order = {iid: k + 1 for k, iid in enumerate(sorted(img))}
+    rows = [[order[a["image_id"]], k + 1, *a["bbox"], 1, gid[grp[a["category_id"]]], 1.0]
+            for k, a in enumerate(coco["annotations"]) if a["image_id"] in order]
+    g = pd.DataFrame(rows, columns=GT_COLS)
+    g = g[(g.w > 1) & (g.h > 1)]
+    if log:
+        log.info(f"UVH-26 validation: {len(img)} images, {len(g)} boxes, class groups "
+                 f"{ {n: grp[k] for k, n in cats.items()} }")
+    return Sequence("UVH-26-val", g, g.copy(), len(img), 1.0, 1920, 1080, None, "",
+                    {v: k for k, v in gid.items()}, False)
 
 
 def get_uvh26_annotations(cfg, log):
@@ -321,18 +351,7 @@ def get_uvh26_annotations(cfg, log):
     p = hf_hub_download(repo, js[0], repo_type="dataset", revision=rev,
                         local_dir=os.path.join(cfg["_data_dir"], "uvh26"))
     coco = json.load(open(p))
-    cats = {c["id"]: c["name"] for c in coco["categories"]}
-    groups = sorted({_uvh_group(n) for n in cats.values()})
-    gid = {g: i + 1 for i, g in enumerate(groups)}
-    img = {im["id"]: (im.get("width", 1920), im.get("height", 1080)) for im in coco["images"]}
-    order = {iid: k + 1 for k, iid in enumerate(sorted(img))}
-    rows = [[order[a["image_id"]], k + 1, *a["bbox"], 1, gid[_uvh_group(cats[a["category_id"]])], 1.0]
-            for k, a in enumerate(coco["annotations"]) if a["image_id"] in order]
-    g = pd.DataFrame(rows, columns=GT_COLS)
-    g = g[(g.w > 1) & (g.h > 1)]
-    log.info(f"UVH-26 validation: {len(img)} images, {len(g)} boxes, categories {list(cats.values())}")
-    seq = Sequence("UVH-26-val", g, g.copy(), len(img), 1.0, 1920, 1080, None, "", {v: k for k, v in gid.items()}, False)
-    return seq, js[0], rev
+    return uvh26_sequence(coco, log), js[0], rev
 
 
 def get_uvh26_detector(cfg, log):
