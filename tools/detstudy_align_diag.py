@@ -8,10 +8,20 @@ mean IoU is taken over ground-truth boxes that move at least 2 px per frame (onl
 carry timing information). The best shift is bootstrapped over frames (1,000 resamples).
 
     python tools/detstudy_align_diag.py . runs/v2/detstudy/align_diag
+
+One segment of one video (writes align_segment_<video>_<A>-<B>_n<N>.json):
+
+    python tools/detstudy_align_diag.py . runs/v2/detstudy/align_diag --video V --range 487-670 --n 60
 """
-import sys, os, json, numpy as np
+import sys, os, json, argparse, numpy as np
 sys.modules["huggingface_hub"] = None
-ROOT, OUT = os.path.abspath(sys.argv[1]), sys.argv[2]; sys.path.insert(0, ROOT)
+ap = argparse.ArgumentParser()
+ap.add_argument("root"); ap.add_argument("out")
+ap.add_argument("--video", help="one video only (default: all 12)")
+ap.add_argument("--range", help="sample frames only within A-B (default: 41 to the last frame - 40)")
+ap.add_argument("--n", type=int, default=120, help="number of frames to sample")
+args = ap.parse_args()
+ROOT, OUT = os.path.abspath(args.root), args.out; sys.path.insert(0, ROOT)
 os.makedirs(OUT, exist_ok=True)
 from scipy.optimize import linear_sum_assignment
 from p23.util import load_config
@@ -21,7 +31,7 @@ from ultralytics import YOLO
 model = YOLO(f"{ROOT}/{S['detectors']['COCO']['weights']}")
 cls = sorted(DS.ids_for(model.names, A["det"]))
 res = {}
-for v in sorted(S["frames"]["zip_sha256"]):
+for v in ([args.video] if args.video else sorted(S["frames"]["zip_sha256"])):
     q = D.load_traffic_sequence(f"{ROOT}/data/fasttracker/{v}")
     g = q.gt_all[q.gt_all.cls.isin(DS.ids_for(q.class_names, A["gt"]))].copy()
     g["cx"] = g.x + g.w / 2; g["cy"] = g.y + g.h / 2
@@ -29,8 +39,10 @@ for v in sorted(S["frames"]["zip_sha256"]):
     sp = np.hypot(g.groupby("id").cx.diff(), g.groupby("id").cy.diff())
     g["speed"] = sp.fillna(0).values
     gb = {int(f): (C.to_xyxy(x[["x", "y", "w", "h"]].values), x.speed.values) for f, x in g.groupby("frame")}
-    fr = np.unique(np.linspace(41, q.n_frames - 40, 120).round().astype(int))
-    cache = f"{OUT}/dets_{v}.npz"
+    lo, hi = (int(x) for x in args.range.split("-")) if args.range else (41, q.n_frames - 40)
+    fr = np.unique(np.linspace(lo, hi, args.n).round().astype(int))
+    tag = f"{v}_{lo}-{hi}_n{args.n}" if args.range else v
+    cache = f"{OUT}/dets_{tag}.npz"
     if os.path.exists(cache):
         z = np.load(cache, allow_pickle=True); dets = z["dets"].item()
     else:
@@ -56,10 +68,11 @@ for v in sorted(S["frames"]["zip_sha256"]):
         k = rng.integers(0, len(fr), len(fr)); t2 = np.nansum(per[k], 0)
         arg.append(shifts[int(np.argmax(t2[:, 0] / np.maximum(t2[:, 1], 1)))])
     best = shifts[int(np.argmax(curve))]
-    res[v] = dict(best_shift=best, boot_2_5=float(np.percentile(arg, 2.5)), boot_97_5=float(np.percentile(arg, 97.5)),
+    res[tag] = dict(best_shift=best, boot_2_5=float(np.percentile(arg, 2.5)), boot_97_5=float(np.percentile(arg, 97.5)),
                   share_boot_at_best=float(np.mean(np.array(arg) == best)), moving_pairs_at_0=int(tot[10, 1]),
                   curve={s: round(float(c), 4) for s, c in zip(shifts, curve)})
-    c = res[v]["curve"]
-    print(f"{v:44s} best {best:+d} boot95 [{res[v]['boot_2_5']:+.0f},{res[v]['boot_97_5']:+.0f}] "
-          f"pairs {res[v]['moving_pairs_at_0']:4d} | mIoU s=-3..3: " + " ".join(f"{c[s]:.3f}" for s in range(-3, 4)), flush=True)
-json.dump(res, open(f"{OUT}/align_diag.json", "w"), indent=1)
+    c = res[tag]["curve"]
+    print(f"{tag:44s} best {best:+d} boot95 [{res[tag]['boot_2_5']:+.0f},{res[tag]['boot_97_5']:+.0f}] "
+          f"pairs {res[tag]['moving_pairs_at_0']:4d} | mIoU s=-3..3: " + " ".join(f"{c[s]:.3f}" for s in range(-3, 4)), flush=True)
+name = f"align_segment_{tag}.json" if args.range else ("align_diag.json" if not args.video else f"align_diag_{args.video}.json")
+json.dump(res, open(f"{OUT}/{name}", "w"), indent=1)
