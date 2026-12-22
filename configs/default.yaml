@@ -15,9 +15,23 @@ traffic:                      # FastTracker-MOT, Hashempoor & Hwang 2025 - dense
   enabled: true
   hf_repo: Fleyderer/FastTracker-Benchmark-MOT
   subdir: FastTracker-Benchmark-MOT/train
-  revision: null
+  revision: "c4069d2d2df8ceaff68c729f055dc6164d55d4c4"   # mirror commit of 17 Feb 2026; its gt.txt files equal the official release (7e16fad)
   sequences: []               # empty = all 12 videos (about 13 GB); list names to use a subset
   local_dir: null
+  verify_gt: true             # stop if a video's gt/gt.txt is not the pinned 2026 release (hashes below)
+  gt_sha256:                  # sha256 of each video's gt/gt.txt in the pinned release
+    task_day_left_turn: "d061e084186ac50a41dcf38b688817281186e3263b8f981b1c0589bbc2c8e002"
+    task_day_occlusion: "ea8f82e5c8e551d39533c2e93ad55672ce3f83baacdac8f0066def69eefb2523"
+    task_day_pedestrian_crossing: "09eb16646caca3b85a86d5c8a3e710941c8522131a16259b5c777c6dad7f03bf"
+    task_day_right_turn: "5c391ef775d8bcf356df2afce4e720ade0b09343b32f0e3808a34222fb12d2d7"
+    task_day_right_turn_occlusion: "cee24c878342dbd201bcfe474e8ba688b196f0d404cb2ee83c07d659bd2e403b"
+    task_day_right_turn_pedestrian: "83a7c3413247e8d308c73adbca5d1af2112aad2fd89e6ee716f9fb66cbdbbe2f"
+    task_night_far_objects: "b562c361bf458f91691d995833cb190e65f38f6d36e6699a425eaa06e0e2f786"
+    task_night_occlusion: "10ae8b9ea54db4a1a475d280ba49b3a21133ff351e7fb626ccaadc8808ed7c69"
+    task_night_occlusion_far_objects: "80e5a7a0b982cf769bae9d0340597a7dd15b9ca4a64eb93b2ce5c10e6bf27b7a"
+    task_night_right_turn_pedestrian: "3c2401dad33fb376812347ff657250530d5e71690030eb1a559f8b0c35967854"
+    task_night_right_turn_pedestrian_occlusion: "436da68b6faf4b8ca384266699b6ad22b54ec0ef61f7c4bfa925f218b5fd3340"
+    task_tunnel: "4b96c3be696735245827370dbf073e55041cffe03bae931b40fe11f64bcfd4b3"
 
 own_clip:                     # our Indian intersection clip (see ANNOTATION_GUIDE.md)
   enabled: true               # runs only when both files below exist
