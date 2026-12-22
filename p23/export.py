@@ -8,7 +8,7 @@ Writes, from the result tables:
   README.md                   the results block between the RESULTS markers
 So the report, the README and the slides cannot disagree with the logs.
 """
-import os, re, json
+import os, re
 import numpy as np
 import pandas as pd
 
@@ -29,7 +29,7 @@ def _tex_escape(s):
     return str(s).replace("%", r"\%").replace("_", r"\_").replace("&", r"\&").replace("#", r"\#").replace("->", r"$\rightarrow$").replace("<", r"$<$").replace(">", r"$>$")
 
 
-def _tex_table(path, header, rows, colspec, note=None):
+def _tex_table(path, header, rows, colspec):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     L = [r"\begin{tabular}{" + colspec + "}", r"\toprule", " & ".join(header) + r" \\", r"\midrule"]
     for r in rows:
@@ -46,7 +46,7 @@ def build(results, occ_stats, extra, cfg, env, runtime):
     os.makedirs(td, exist_ok=True)
     summ = {"seed": cfg["seed"], "environment": env, "runtime_s": runtime, "slices": {}, "occlusion": [], "extra": {}}
 
-    main_rows, oracle_rows, abl_rows, pred_rows, gap_rows, fix_rows, md = [], [], [], [], [], [], []
+    main_rows, oracle_rows, abl_rows, pred_rows, gap_rows, fix_rows = [], [], [], [], [], []
     for R in results:
         sl = R["slice"]; T = R["tables"]; nm = SLICE_NAME.get(sl, sl)
         A, B, P, SW, FX, ST = T["A"], T["B"], T["P"], T["SW"], T["FX"], T["ST"]

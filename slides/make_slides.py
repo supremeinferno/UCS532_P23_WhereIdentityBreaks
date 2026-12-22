@@ -16,7 +16,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 
 ASPHALT, INK, MUTED, PAPER, WHITE = "23262B", "1E2126", "4A5058", "F4F5F6", "FFFFFF"
-AMBER, GREEN, RED = "F2A900", "1BAF7A", "E34948"          # signal colours
+AMBER, RED = "F2A900", "E34948"                           # signal colours
 HEAD, BODY = "Cambria", "Calibri"
 W, H = Inches(13.333), Inches(7.5)
 MIN_PT = 24

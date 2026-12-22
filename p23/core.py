@@ -11,7 +11,7 @@ What lives here (and what does not):
     sweep and k50 (Eq. 3), switch attribution, the case-study draw, the negative
     controls and the cluster bootstrap.
 """
-import os, re, sys, io, glob, json, math, shutil, subprocess, contextlib, importlib
+import os, re, sys, io, glob, shutil, subprocess, contextlib, importlib
 from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
@@ -409,27 +409,6 @@ def oracle_detections(seq, thr=0.5):
             for f, d in g.groupby("frame")}
 
 
-def yolo_detections(seq, cache, weights="yolov8m.pt", conf=0.1, classes=(0, 1, 2, 3, 5, 7),
-                    imgsz=1280, device=None):
-    """Run YOLOv8 once and cache. conf=0.1 keeps ByteTrack's low-score tier."""
-    if os.path.exists(cache):
-        return load_detections(cache)
-    from ultralytics import YOLO
-    model = YOLO(weights)
-    rows = []
-    for f in range(1, seq.n_frames + 1):
-        p = seq.frame_path(f)
-        if not p or not os.path.exists(p):
-            continue
-        r = model.predict(p, conf=conf, classes=list(classes), imgsz=imgsz,
-                          device=device, verbose=False)[0]
-        b = r.boxes.xyxy.cpu().numpy(); s = r.boxes.conf.cpu().numpy(); c = r.boxes.cls.cpu().numpy()
-        rows += [[f, -1, x1, y1, x2 - x1, y2 - y1, sc, int(k)] for (x1, y1, x2, y2), sc, k in zip(b, s, c)]
-    os.makedirs(os.path.dirname(cache) or ".", exist_ok=True)
-    pd.DataFrame(rows).to_csv(cache, header=False, index=False)
-    return load_detections(cache)
-
-
 def load_detections(path):
     if os.path.getsize(path) == 0:
         return {}
@@ -639,24 +618,8 @@ def survival(e):
     return float((e.outcome == "kept").mean()) if len(e) else float("nan")
 
 
-def cluster_boot(df, stat, n=10000, seed=0, key=("seq",)):
-    """95% interval for stat(df), resampling whole videos (events are not independent).
-
-    v2: the default cluster is the video; pass key=("seq", "gt_id") for v1's per-track resampling.
-    """
-    if len(df) == 0:
-        return (float("nan"), float("nan"))
-    rng = np.random.default_rng(seed)
-    groups = [g for _, g in df.groupby(list(key))]
-    vals = []
-    for _ in range(n):
-        pick = rng.integers(0, len(groups), len(groups))
-        vals.append(stat(pd.concat([groups[i] for i in pick])))
-    return tuple(np.nanpercentile(vals, [2.5, 97.5]))
-
-
 def fast_cluster_boot(kept, cluster, n=10000, seed=0, kept_b=None):
-    """Same idea, vectorised: resample clusters, return CI of S (or of S_a - S_b)."""
+    """95% interval of S (or of S_a - S_b), resampling whole clusters (events are not independent)."""
     kept = np.asarray(kept, float)
     if len(kept) == 0:
         return (float("nan"), float("nan"))
@@ -803,7 +766,6 @@ def pick_case_study(sw, n=10, seed=0):
     """Stratified, seeded draw: every cause with >= 2 switches is represented."""
     if len(sw) <= n:
         return sw.copy()
-    rng = np.random.default_rng(seed)
     sw = sw.sample(frac=1.0, random_state=seed)
     picked = []
     causes = [c for c, g in sw.groupby("cause") if len(g) >= 2]

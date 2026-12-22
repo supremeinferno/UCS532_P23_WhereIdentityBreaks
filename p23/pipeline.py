@@ -12,14 +12,13 @@ For every slice that has ground-truth tracks (DanceTrack, our own clip):
 Then, across slices: occlusion statistics (O5), adding UVH-26.
 Nothing here is tuned: every threshold is the value fixed in the proposal.
 """
-import os, glob, shutil, json
+import os, shutil
 import numpy as np
 import pandas as pd
 
 from . import core as C
 from . import data as D
 from . import figures as F
-from .util import dump
 
 ARMS = [C.ARM_A, C.ARM_AP, C.ARM_B, C.ARM_C, C.ARM_O]
 PAIRS = [(C.ARM_B, C.ARM_AP), (C.ARM_B, C.ARM_A), (C.ARM_B, C.ARM_C), (C.ARM_O, C.ARM_B)]
