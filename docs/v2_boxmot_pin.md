@@ -95,19 +95,26 @@ The rule has three parts:
 | Hybrid-SORT | `max_age` (ships 230) | `max_obs` 90 |
 | ByteTrack (bridge check only) | `max_lost_frames`, and `max_age` set to the same value (in ByteTrack it changes only how lost tracks are drawn) | – |
 
-**Tested on 23 Dec 2026.** One made-up box was hidden for 10, 11 and 12 frames, with the lifetime set to 10 frames. The official trackers ran from our pinned code (`p23/core.py`); the BoxMOT ones ran with the network blocked.
+**Tested on 23 Dec 2026.** One made-up box was hidden once, with a fresh tracker for every gap length. The table gives the longest gap after which the box kept its ID. The official trackers ran from our pinned code (`p23/core.py`) at settings from 2 to 50 frames, and the BoxMOT ones at 3, 9 and 10 frames with the network blocked.
 
-| Tracker | Hidden 10 frames | Hidden 11 | Hidden 12 |
-|---|---|---|---|
-| SORT, OC-SORT (official) | same ID | new ID | new ID |
-| BoxMOT OC-SORT; Deep OC-SORT, Hybrid-SORT, BoostTrack++ (no ReID) | same ID | new ID | new ID |
-| ByteTrack, official and BoxMOT | same ID | **same ID** | new ID |
+| Tracker | Longest gap kept at a setting of L | After that longest gap |
+|---|---|---|
+| SORT, OC-SORT (official) | L frames | the track carries on as normal |
+| BoxMOT OC-SORT; Deep OC-SORT, Hybrid-SORT, BoostTrack++ (no ReID) | L frames | the track carries on as normal |
+| ByteTrack, official and BoxMOT | **L + 1 frames** | **the track is broken:** the next gap, even of one frame, gives a new ID |
 
-- **So `max_age` = L does what the official SORT and OC-SORT do.** A track survives L missing frames and is gone after L + 1. The same holds at a lifetime of 3 frames (hidden 3 and 4 frames).
-- **ByteTrack keeps a lost track one frame longer than its setting.** This is true of the official code and of BoxMOT's copy alike.
-  - The cause is in the pinned official `byte_tracker.py`. A track removed in one frame stays in the lost list, because line 283 takes away only the tracks removed in earlier frames. So the track can still be matched on the next frame (line 204).
-  - The bridge check compares like with like, so it is unaffected.
-  - Our "matched lifetime" comparisons, however, give ByteTrack one frame more than SORT and OC-SORT. Section 9 lists this as a team decision.
+- **For every gap of up to L frames, all of them behave the same.** The first difference comes at a gap of exactly L + 1 frames.
+- **Why ByteTrack differs.** The cause is in the pinned official `byte_tracker.py`; BoxMOT's copy behaves the same way.
+  - Line 283 takes tracks off the lost list only if they were removed in an earlier frame. So a track removed in this frame can still be matched on the next one (line 204).
+  - Such a track then stays on the "removed" list for good (line 284 only ever adds). The next time it is lost, it is dropped at once.
+- **ByteTrack stays at L, like the others.** This was Claude's choice on 23 Dec 2026; the team can change it before any clip is tracked.
+  - An earlier version of this note offered L − 1 as a way to make all trackers match. That would be worse: every gap of exactly L frames would then go through the faulty path and leave a broken track, which does not happen to SORT or OC-SORT.
+  - We do not patch the official code.
+- **What the paper does about it.** It states the extra frame, and gives every comparison with ByteTrack a second time with a corrected ByteTrack, the row "ByteTrack (exact)" in `tools/track_own.py`.
+  - It runs the same official file. After each frame, the tracks just removed also leave the lost list.
+  - It keeps a track through exactly L missing frames, and the track carries on as normal afterwards, like SORT and OC-SORT.
+- **It can matter.** On FastTracker with perfect boxes, ByteTrack's lead over OC-SORT is no longer clear once the extra frame is removed (`docs/v2_ridealong_result.md`, note under "Rechecked paired comparisons").
+- `tools/test_track_own.py` checks the behaviour of the official trackers and of the corrected ByteTrack.
 
 ## 5. ReID weights
 
@@ -174,9 +181,3 @@ We ran every BoxMOT 26.0.0 tracker at its shipped settings on made-up boxes, wit
 
 - **The FastTracker benchmark.** Its pre-registered analysis uses the official SORT, ByteTrack and OC-SORT only. Any BoxMOT run on it is exploratory and labelled so.
 - **UCMCTrack and TrackTrack:** whether to run them from their own code.
-- **ByteTrack's extra frame (Section 4). This is the team's call.**
-  - The choice is between two options:
-    - give ByteTrack a setting of L − 1, so every tracker keeps a lost track for exactly L frames;
-    - keep ByteTrack's public behaviour and state the one-frame difference in the paper.
-  - At 1 s the extra frame comes on top of 10 frames on our clips, and on top of 15 or 30 on FastTracker, depending on the video's frame rate.
-  - It also touches the FastTracker comparison and the frozen ride-along test, whose "matched lifetime" arms gave SORT and OC-SORT one frame less than ByteTrack. The frozen test is not changed.

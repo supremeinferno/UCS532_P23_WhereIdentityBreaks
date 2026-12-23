@@ -140,7 +140,7 @@ The paper's text and its Table XI also disagree with each other (MOTA 63.8 again
   - **To do (v2 plan):** YOLO11-X with COCO weights against YOLO11-X trained on UVH-26.
 - **Trackers.** Official code at pinned commits: SORT `2236dff5…`, ByteTrack `d1bf0191…`, OC-SORT `8462e7e7…`.
   - **To do (v2 plan):** the 2023+ trackers in BoxMOT at a pinned version. Pinned on 23 Dec 2026 to BoxMOT 26.0.0 (`docs/v2_boxmot_pin.md`). On this benchmark, any BoxMOT run is exploratory.
-- **Track lifetime.** How long a lost track is kept. It is set in seconds and converted with each video's frame rate. The default is 1 s, ByteTrack's public default (30 frames at 30 fps, 15 at 15 fps).
+- **Track lifetime.** How long a lost track is kept. It is set in seconds and converted with each video's frame rate. The default is 1 s, ByteTrack's public default (30 frames at 30 fps, 15 at 15 fps). At the same setting, the official ByteTrack keeps a lost track one frame longer than SORT and OC-SORT do (`docs/v2_boxmot_pin.md`, Section 4).
 - **No tuning on the test set.** FastTracker-MOT is test data only, so tracker settings come from each tracker's published defaults.
   - An exploratory check on these same 12 videos found a 3-second lifetime much better: 59 instead of 27 of the 64 target events kept, with oracle boxes.
   - That setting therefore **cannot** be picked here and then reported as a result here. Fix it on other data first, for example our own pilot clip, or report the full sweep of lifetimes.
