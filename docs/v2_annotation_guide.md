@@ -1,6 +1,6 @@
 # Annotation guide v2: our Indian junction clips
 
-Status: 22 Dec 2026, a draft for the pilot. It replaces v1's `ANNOTATION_GUIDE.md` for v2 work, but leave that file unchanged in the public repo. This guide stays private until the dataset is released.
+Status: 22 Dec 2026, a draft for the pilot. It replaces version 1's annotation guide.
 
 **What we are building.** Long clips of busy Indian junctions, filmed from above, where:
 - every road user has a box and keeps one ID for as long as it is in view;
@@ -28,7 +28,7 @@ CVAT's documentation does not say how it exports hidden frames, frames marked "o
 3. Make one track leave the picture: mark it **Outside** (O).
 4. Tick `scene_hidden` on two frames of one track.
 5. Export twice, both times with "Save images" unticked: **MOT 1.1**, and **CVAT for video 1.1**.
-6. Run `python tools/check_cvat_export.py <mot.zip> <cvat.zip>`, or give both files to Claude. They are checked for:
+6. Run `python tools/check_cvat_export.py <mot.zip> <cvat.zip>`. It checks the two files for:
    - a row on every hidden-but-present frame;
    - no row, or a clearly flagged one, after Outside;
    - the same track IDs in both exports;

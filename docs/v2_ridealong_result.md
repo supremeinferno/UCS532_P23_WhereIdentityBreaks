@@ -1,13 +1,13 @@
 # v2 step 1: bug fixes and the ride-along test (22 Dec 2026)
 
-Two pieces of work, both on the Korean FastTracker-MOT data (12 videos), on branch `v2-fixes-ridealong`. The code was committed on that branch:
+Two pieces of work, both on the Korean FastTracker-MOT data (12 videos). The code was committed as:
 - aabc327: bug fixes;
 - 2d43f08: ride-along;
 - a47c192: UVH-26 class map.
 
-The two bug-fix commits are also on the public repo's main, as 54c0d03 and b26c3ec, with the same changes. The ride-along code is only in the private repo `UCS532_P23_v2`: as tested on `v2-fixes-ridealong`, and merged unchanged into the `v2` branch. Never push either branch to the public repo.
+The two fix commits were also applied to version 1's code, as 54c0d03 and b26c3ec, with the same changes.
 
-These notes are kept in the private repo only. The settings for the ride-along test were fixed in advance in `docs/v2_ridealong_preregistration.md`.
+The settings for the ride-along test were fixed in advance in `docs/v2_ridealong_preregistration.md`.
 
 ## Part 1: the bug fixes
 
@@ -167,15 +167,15 @@ So on this data the motion model while hidden is not the bottleneck. The bottlen
 
 ## Files
 
-**Code.** The bug fixes are also on the public repo's main. The ride-along files are only in the private repo, on `v2-fixes-ridealong` and, unchanged, on `v2`.
-- `p23/core.py`, `p23/data.py`, `p23/pipeline.py`, `configs/default.yaml`: the bug fixes.
+**Code**
+- `p23/core.py`, `p23/data.py`, `configs/default.yaml`: the bug fixes. Version 1's `p23/pipeline.py` was fixed too; it is under the tag `v1`.
 - `p23/ridealong.py`: the method.
 - `tools/ridealong_test.py`: the experiment.
 
-**Results:** `runs/v2/ridealong/`. The private repo holds the small files: `summary.json`, `paired.csv`, `survival.csv`, `trackeval_overall.csv`, `outcomes.csv.gz`, `v1_vs_v2_same_arms.csv` and the attachment logs. The raw tracker outputs (`te/`, 674 MB) are not committed. They stay on the computer that ran the test.
+**Results:** `runs/v2/ridealong/`. It holds the small files, such as `summary.json`, `paired.csv`, `survival.csv`, `trackeval_overall.csv` and `outcomes.csv.gz`. The log of every attachment (288 files) is in commit 663b1ff. The raw tracker outputs (`te/`, 674 MB) are not committed. They stay on the computer that ran the test.
 
 **Pre-registration hashes:** `runs/v2/prereg_hashes.txt`, recorded before the run. The four code files it lists match commit 2d43f08 exactly, so that commit is the code the test ran on.
 
-Later commits changed those files. For example, a47c192 fixed the UVH-26 part of `data.py`, which the test does not use, and 5c79219 removed unused code from `core.py` and `data.py`. So in a newer checkout, `shasum -c` marks `core.py` and `data.py` as changed. This is expected. To check the run's code, compare against commit 2d43f08, for example `git show 2d43f08:p23/core.py | shasum -a 256`.
+Later commits changed those files. For example, a47c192 fixed the UVH-26 part of `data.py`, which the test does not use, and later clean-ups removed unused code from `core.py` and `data.py`. So in a newer checkout, `shasum -c` marks `core.py` and `data.py` as changed. This is expected. To check the run's code, compare against commit 2d43f08, for example `git show 2d43f08:p23/core.py | shasum -a 256`.
 
 The code for both parts was written with an AI assistant (Claude). That must go in the AI-use statement, as in v1.

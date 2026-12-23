@@ -6,7 +6,7 @@ tools/pre_annotate.py - give the annotators a head start on our own clip.
 Writes
   annotate_kit/frames.zip              the exact frames to create the CVAT task from
   annotate_kit/preannotations_mot.zip  boxes + track ids to upload into that task ("MOT 1.1")
-  data_annotations/own_clip.json       how the frames were cut (+ the video's sha256)
+  annotate_kit/own_clip.json           how the frames were cut (+ the video's sha256)
 
 The boxes come from RT-DETR-L (COCO) + ByteTrack, i.e. NOT from a detector under evaluation
 (v2 compares YOLO11-X with COCO weights and with UVH-26 weights): if one of them seeded the
@@ -55,7 +55,7 @@ def main():
     ap.add_argument("--duration", type=float, default=30.0, help="seconds to keep")
     ap.add_argument("--fps", type=float, default=10.0, help="frames per second to keep (the guide: 10)")
     ap.add_argument("--out", default="annotate_kit")
-    ap.add_argument("--meta", default="data_annotations/own_clip.json")
+    ap.add_argument("--meta", default="annotate_kit/own_clip.json")
     ap.add_argument("--name", default="OWN-CLIP-01")
     ap.add_argument("--weights", default="rtdetr-l.pt")
     ap.add_argument("--conf", type=float, default=0.35)

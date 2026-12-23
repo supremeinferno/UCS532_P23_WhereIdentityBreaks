@@ -2,6 +2,8 @@
 
 **Start here:** the [detection result](v2_detection_result.md), then the [paper draft](v2_paper_draft.md).
 
+"v1" is version 1 of this project and "v2" is this version. Where a document says "the team", it means the author, who works alone with an AI assistant.
+
 | Document | What it answers |
 |---|---|
 | [v2_detection_result.md](v2_detection_result.md) | What the first look on public data showed, and what it cannot show |
