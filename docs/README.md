@@ -1,12 +1,13 @@
 # Documents
 
-**Start here:** the [detection result](v2_detection_result.md), then the [paper draft](v2_paper_draft.md).
+**Start here:** the [result of the picture test](v2_pictures_result.md), then the [paper draft](v2_paper_draft.md).
 
 "v1" is version 1 of this project and "v2" is this version. Where a document says "the team", it means the author, who works alone with an AI assistant.
 
 | Document | What it answers |
 |---|---|
-| [v2_detection_result.md](v2_detection_result.md) | What the first look on public data showed, and what it cannot show |
+| [v2_pictures_result.md](v2_pictures_result.md) | The main result so far: is a two-wheeler harder to find when a bus or truck is beside it? |
+| [v2_detection_result.md](v2_detection_result.md) | What the first look on public videos showed, and what it cannot show |
 | [v2_paper_draft.md](v2_paper_draft.md) | The paper's text so far. Everything that waits for our own clips is marked |
 | [v2_ridealong_result.md](v2_ridealong_result.md) | The errors fixed from version 1, and the idea that failed its test |
 | [v2_related_work.md](v2_related_work.md) | The closest published work, and what we can and cannot claim as new |

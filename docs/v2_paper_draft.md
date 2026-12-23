@@ -22,13 +22,13 @@ We first tried the obvious remedy, a better guess of where the hidden object is.
 - **Q1.** Are two-wheelers near a bus or truck missed more often than those far from one, even when they are mostly visible?
 - **Q2.** Does a detector trained on Indian traffic miss fewer of them than the same detector trained on everyday photographs?
 
-Public videos cannot answer these questions. In FastTracker-MOT, only 3 of the 12 videos have at least 50 boxes of two-wheelers near a bus or truck, so even a result that points the same way in every video could not reach p < 0.05. The Indian clips that are public are very short and have no occlusion labels [TrafficMOT 2024]. Single pictures can answer Q1: BMD-45 [BMD-45 2026] has 1,948 pictures from Bengaluru's traffic cameras that the Indian detector never saw and that show a two-wheeler beside a bus or truck. We test Q1 on them, with rules fixed in advance (`docs/v2_pictures_preregistration.md`). They can show Q2 only on the Indian detector's home ground, because it was trained on pictures from the same camera network. [WAITS: the result.] The deciding test of Q2, and all of tracking, need new clips.
+The public videos we have cannot answer these questions. In FastTracker-MOT, only 3 of the 12 videos have at least 50 boxes of two-wheelers near a bus or truck, so even a result that points the same way in every video could not reach p < 0.05. The Indian clips that are public are very short and have no occlusion labels [TrafficMOT 2024]. Single pictures can answer Q1: BMD-45 [BMD-45 2026] has 1,948 pictures from Bengaluru's traffic cameras that the Indian detector never saw and that show a two-wheeler beside a bus or truck. We tested Q1 on them, with rules fixed in advance (`docs/v2_pictures_preregistration.md`), and the answer was no (Section 8.1). None of four detectors missed two-wheelers beside a bus or truck more often than others of the same size in the same picture. A look that we had not planned suggests that being covered matters much more than being beside. For Q2 these pictures show only the Indian detector's home ground, because it was trained on pictures from the same camera network. The deciding test of Q2, and all of tracking, need new clips.
 
 We contribute:
 
 1. **A benchmark** of [WAITS: number] minutes from [WAITS: number] Indian junctions, filmed by fixed cameras. It has long clips, identities checked by people, and a label for every occlusion that says who hid whom.
 2. **An evaluation protocol**, documented and tested with controls, that scores identity per occlusion event.
-3. **A pre-registered detection study** of two-wheelers near buses and trucks. It compares one architecture with two sets of training data.
+3. **Two pre-registered detection studies** of two-wheelers near buses and trucks, one on videos and one on 1,948 pictures. They compare one architecture with two sets of training data. In the pictures, a bus or truck beside a mostly visible two-wheeler did not make it harder to find.
 4. **A negative result.** Carrying a hidden track along with its occluder did not help, in a test whose rules were fixed in advance.
 
 ## 2. Related work
@@ -87,7 +87,9 @@ The questions, data, code and decision rule were written down and stamped with a
 
 **Two datasets.** FastTracker-MOT gives a first look. With 3 eligible videos the smallest possible p is 0.25, so it cannot confirm anything, and we said so before running it. It is not blind either. An older detector with COCO weights, YOLOv8m, had already run on these videos for the test in Section 7, and what it missed there led to our question. Our clips are the confirmatory test, with the same code and the same rules. At least 6 eligible clips are needed for p < 0.05, and we aim for at least 10.
 
-**One deviation.** The planned check that frames and ground truth line up in time failed for 11 of the 12 videos, because of a flaw in the check: when several time shifts scored the same, it reported the most negative one. A sharper check and pictures of 18 frames showed that the videos line up. The team approved using all 7 study videos before the study had any two-wheeler result. One stretch of 184 frames cannot be judged either way, and we also report the result without it.
+**The picture test.** The same detectors and the same matching run on 1,948 pictures of [BMD-45 2026] that are not in UVH-26 and show a two-wheeler beside a bus or truck. Each mostly visible two-wheeler beside one (hidden share below 0.25) is compared with its partners: two-wheelers in the same picture that are not beside one, with height and width both within a factor of 1.35. The gap is the share of partners found minus the share of these two-wheelers found. Pictures that share a scene form one group, and whole groups are resampled 10,000 times. The two main results, one per detector, use 97.5% intervals. The pictures do not name their cameras, so every verdict uses an interval made 1.5 times wider. "No large difference" means that this wider interval includes zero and stays within 10 points on both sides. Two more networks with COCO weights, YOLO26-X [YOLO26 2026] and RT-DETR-X [RT-DETR 2024], show whether a result belongs to one network only. The rules were in our public repository before we ran any detector on any picture of this test.
+
+**One deviation.** It concerns the videos. The planned check that frames and ground truth line up in time failed for 11 of the 12 videos, because of a flaw in the check: when several time shifts scored the same, it reported the most negative one. A sharper check and pictures of 18 frames showed that the videos line up. The team approved using all 7 study videos before the study had any two-wheeler result. One stretch of 184 frames cannot be judged either way, and we also report the result without it.
 
 ## 6. Tracker baselines
 
@@ -107,7 +109,24 @@ Every tracker gets three inputs: perfect boxes of the objects that are not hidde
 
 ## 8. Results
 
-### 8.1 Detection, first look on FastTracker-MOT
+### 8.1 Detection in public pictures
+
+The main comparison has 1,374 two-wheelers beside a bus or truck, from 805 pictures.
+
+| Network | Training data | Found beside a bus or truck | Partners found | Gap in points | Verdict |
+|---|---|---|---|---|---|
+| YOLO11-X | COCO | 48.3% | 45.8% | −2.5 [−6.3, +1.2] | No large difference |
+| YOLO11-X | UVH-26 | 90.3% | 84.4% | −5.9 [−8.9, −3.0] | Missed less often |
+| YOLO26-X | COCO | 56.0% | 54.3% | −1.7 [−5.1, +1.6] | No large difference |
+| RT-DETR-X | COCO | 70.4% | 69.0% | −1.4 [−5.0, +2.1] | No large difference |
+
+**Q1.** Being beside a bus or truck costs the COCO detector less than 10 points, and the UVH-26 detector finds those two-wheelers more often than their partners. The other two networks agree with the first. Both verdicts stay the same at image size 1280, with only the two-wheelers hidden less than 5%, with a stricter and a looser size rule, and with lenient matching. So a bus or truck beside a mostly visible two-wheeler does not make it harder to find. We had expected the opposite. A bus or truck is also within 10 points of any other vehicle, for both detectors.
+
+**Q2.** Of all 4,167 mostly visible two-wheelers beside a bus or truck, UVH-26 found 87.9% and COCO 49.3%, a difference of +38.6 points [+36.9, +40.4]. Its precision was 65.9% against 76.8%. The rule allows at most 5 points less, so we do not call it a win. It is also UVH-26's best case, on its home ground.
+
+**Not planned, looked at afterwards.** We compared 1,751 partly hidden two-wheelers (0.25 to 0.9) with mostly visible ones of the same size in the same picture. COCO found 27.5% against 46.7%, and UVH-26 73.1% against 86.6%. Most of UVH-26's wrong boxes come from one fault: it draws a giant box around a small two-wheeler (3,704 of its 15,727 two-wheeler boxes). Without these its precision would be 86.2%. Both are leads for a new test. All tables are in `docs/v2_pictures_result.md`.
+
+### 8.2 Detection, first look on FastTracker-MOT
 
 Only 3 videos meet the pre-registered minimum of 50 near two-wheeler boxes, so the sign test cannot reach p < 0.05 there (the smallest possible p is 0.25). We report this as a first look. UVH-26's recall on near two-wheelers was 0.316 against COCO's 0.111, a difference of +0.205 (95% interval over videos [+0.153, +0.249]; UVH-26 higher in 3 of 3 videos). Together these videos hold only 10 such two-wheelers. The pre-registered label is "no clear difference", the only one that so few videos allow.
 
@@ -115,11 +134,11 @@ At the same score threshold, precision was 0.235 for UVH-26 and 0.350 for COCO. 
 
 For Q1, far recall minus near recall was +0.051 [−0.052, +0.267] for COCO and −0.142 [−0.302, +0.218] for UVH-26. So only COCO misses a larger share of the two-wheelers near a bus or truck than of those far from one, in these 3 videos. COCO's interval includes zero, so that may be chance. These secondary numbers carry no verdict. All tables, by video, hidden share and box height, are in `docs/v2_detection_result.md`.
 
-### 8.2 Detection on our clips (confirmatory)
+### 8.3 Detection on our clips (confirmatory)
 
 [WAITS]
 
-### 8.3 Trackers on our clips
+### 8.4 Trackers on our clips
 
 [WAITS]
 
@@ -130,6 +149,7 @@ For Q1, far recall minus near recall was +0.051 [−0.052, +0.267] for COCO and 
 - **Two versions of each box.** On FastTracker-MOT, the hidden share uses the vehicle's bare box, while near and far use the box joined with its riders.
 - **More than the training data differs.** The two sets of weights share an architecture and an image size, but their class lists differ, and their training recipes may differ too. The study compares two released models. It does not isolate the training images as the cause.
 - **Shared pedestrians.** The detector inputs for tracking share pedestrian boxes from the COCO model, so they compare vehicle detection only.
+- **Pictures from one city, by day.** The picture test covers Bengaluru's traffic cameras only. "Beside" is measured in the picture, not on the road. Its labels started from a detector's boxes, so a two-wheeler that both this detector and the volunteers missed is not counted. Of the mostly visible two-wheelers beside a bus or truck, a third have a partner of the same size, and Q1 is answered for those.
 - **A first look only, and not a blind one.** FastTracker-MOT has 3 eligible videos with 10 two-wheelers near a large vehicle. We chose the question after a COCO-trained detector had missed many of the two-wheelers in these same videos, so the comparison there may lean towards UVH-26.
 
 ## 10. Ethics and data release
@@ -167,6 +187,7 @@ The code for this project was written by Claude (Anthropic), an AI assistant. Cl
 - **[OC-SORT 2023]** Cao et al., OC-SORT. CVPR 2023. [link](https://arxiv.org/abs/2203.14360)
 - **[Quo Vadis 2022, older]** Dendorfer et al., Quo Vadis. NeurIPS 2022. [link](https://arxiv.org/abs/2210.07681)
 - **[Rathore 2026]** Rathore et al., trajectories from 25 police cameras in Bengaluru. arXiv, 2026. [link](https://arxiv.org/abs/2607.10949)
+- **[RT-DETR 2024]** Zhao et al., DETRs Beat YOLOs on Real-time Object Detection. CVPR 2024. [link](https://doi.org/10.1109/CVPR52733.2024.01605)
 - **[SORT 2016, older]** Bewley et al. ICIP 2016. [link](https://doi.org/10.1109/ICIP.2016.7533003)
 - **[StrongSORT 2023]** Du et al., StrongSORT. IEEE Transactions on Multimedia, 2023. [link](https://doi.org/10.1109/tmm.2023.3240881)
 - **[TAO-Amodal 2023]** Hsieh et al., TAO-Amodal. arXiv, 2023. [link](https://arxiv.org/abs/2312.12433)
@@ -175,5 +196,6 @@ The code for this project was written by Claude (Anthropic), an AI assistant. Cl
 - **[TrafficMOT 2024]** Liu et al., TrafficMOT. ACM Multimedia 2024. [link](https://doi.org/10.1145/3664647.3681153)
 - **[Tuning study 2026]** Adžemović, re-tuning tracking baselines with a multi-fidelity search. arXiv, 2026. [link](https://arxiv.org/abs/2609.12261)
 - **[UVH-26 2025]** Sharma et al., UVH-26. arXiv, 2025. [link](https://arxiv.org/abs/2511.02563)
+- **[YOLO26 2026]** Jocher et al., Ultralytics YOLO26. arXiv, 2026. [link](https://arxiv.org/abs/2606.03748)
 
 Software: Ultralytics YOLO11 and YOLOv8, BoxMOT 26.0.0, TrackEval at commit `12c8791`, CVAT.

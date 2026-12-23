@@ -2,10 +2,11 @@
 tools/picstudy_example.py - draws one picture of the picture test with the comparison on it: the two-wheelers beside a bus or
 truck, their partners of the same size, and which of them a detector found.
 
-    python tools/picstudy_example.py --frame 12 [--detector COCO] [--out runs/v2/pictures/example.jpg]
+    python tools/picstudy_example.py --frame 12 [--detector COCO] [--cover X Y W H] [--out runs/v2/pictures/example.jpg]
 
 --frame is the picture's number in configs/pictures_list.csv. The pictures are not in this repository: run the fetch stage of
 tools/picstudy_run.py first. BMD-45 is CC BY 4.0, so a drawn picture must name its source and say that it was cropped and marked.
+--cover hides a number plate: that part of the picture gets one colour, its own average. Give it once per plate.
 """
 import os, sys, argparse
 import matplotlib
@@ -58,6 +59,14 @@ def draw(image, marks, vehicles, path, detector):
     return f"{detector}: " + ", ".join(f"{sum(ok for r, ok, _ in marks if r == role)} of {sum(r == role for r, _, _ in marks)} {word} found" for role, word in (("beside", "beside a bus or truck"), ("partner", "partners")))
 
 
+def cover(image, parts):
+    """A copy of the picture in which each part (x, y, w, h) has one colour, its own average."""
+    out = image.copy()
+    for x, y, w, h in parts:
+        out[y:y + h, x:x + w] = out[y:y + h, x:x + w].mean((0, 1))
+    return out
+
+
 def main():
     import picstudy_run as RUN
     import yaml
@@ -65,6 +74,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--frame", type=int, required=True)
     ap.add_argument("--detector", default="COCO")
+    ap.add_argument("--cover", type=int, nargs=4, action="append", default=[], metavar=("X", "Y", "W", "H"), help="a number plate to hide, in pixels of the whole picture")
     ap.add_argument("--runs", default=os.path.join(ROOT, "runs", "v2", "pictures"), help="folder with the detectors' boxes")
     ap.add_argument("--out", default=os.path.join(ROOT, "runs", "v2", "pictures", "example.jpg"))
     a = ap.parse_args()
@@ -77,7 +87,7 @@ def main():
     marks, vehicles = compared(name, RUN.labels(P["test"])[0][name], d[d.frame == a.frame], det, S, P)
     if not marks:
         sys.exit(f"picture {a.frame} has no two-wheeler in the main comparison")
-    print(draw(plt.imread(RUN.local(P, picture)), marks, vehicles, a.out, a.detector), "->", a.out)
+    print(draw(cover(plt.imread(RUN.local(P, picture)), a.cover), marks, vehicles, a.out, a.detector), "->", a.out)
 
 
 if __name__ == "__main__":

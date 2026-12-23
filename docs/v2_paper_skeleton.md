@@ -4,6 +4,8 @@ This fixes the paper's story and its result sentences **before** the detection s
 
 Updated later on 23 Dec 2026, after the analysis: status lines, the author and the to-do list only. Section 4, the result sentences, is unchanged since commit 663b1ff.
 
+Updated again the same day, after the picture test: sentence 4 of the story, claim C3b, the exploratory list, the table of sections and the list of figures. The picture test's own result sentences were fixed in its rules (`docs/v2_pictures_preregistration.md`, Section 6).
+
 **Working title:** *Hidden Behind the Bus: an occlusion-labelled tracking benchmark for Indian junctions, and a pre-registered study of detection near large vehicles.*
 **Author:** Pranav Garg. **Affiliation:** [Institute].
 
@@ -19,7 +21,7 @@ Updated later on 23 Dec 2026, after the analysis: status lines, the author and t
 1. In dense mixed traffic, trackers lose small road users (pedestrians, cycles, two-wheelers) when they pass behind buses and trucks.
 2. Our pre-registered test of a method that carries hidden tracks along with the vehicle hiding them failed (`docs/v2_ridealong_result.md`, Part 2). The exploratory follow-up in the same doc ("What actually limits identity here") pointed to two other causes: most small road users were never tracked *before* they went behind the vehicle, and lost tracks were dropped too early. The motion model while hidden was not the bottleneck. Keeping tracks longer is already known (related work §A), so we study detection.
 3. So we ask, pre-registered: does a detector trained on Indian traffic (UVH-26) find more two-wheelers near buses and trucks than the same architecture trained on COCO? (Q2.) Are two-wheelers near large vehicles missed more often than those far from them, even when mostly visible? (Q1.)
-4. Public videos cannot settle this: on FastTracker-MOT only 3 videos have enough near two-wheelers (pre-registration §2). Public pictures can answer Q1: 1,948 pictures from BMD-45 that UVH-26's detector never saw (`docs/v2_pictures_preregistration.md`). They come from the camera network it was trained on, so for Q2 they show only its best case. The deciding test of Q2, and tracking, need our own video, so we built an Indian junction benchmark with long clips, human-checked IDs and per-occlusion labels, including who hid whom.
+4. Public videos cannot settle this: on FastTracker-MOT only 3 videos have enough near two-wheelers (pre-registration §2). Public pictures answered Q1: in 1,948 pictures from BMD-45 that UVH-26's detector never saw, a bus or truck beside a mostly visible two-wheeler did not make it harder to find (`docs/v2_pictures_result.md`). So the question moves from beside the bus to behind it. The pictures come from the camera network UVH-26's detector was trained on, so for Q2 they show only its best case. The deciding test of Q2, and tracking, need our own video, so we built an Indian junction benchmark with long clips, human-checked IDs and per-occlusion labels, including who hid whom.
 5. The confirmatory test runs on our clips, with code and rules hash-stamped before any clip existed.
 
 ## 2. What we claim, and what we must cite instead
@@ -29,6 +31,7 @@ Updated later on 23 Dec 2026, after the analysis: status lines, the author and t
 | C1. The first Indian fixed-camera junction benchmark with long clips, human-checked IDs and per-occlusion labels, including who hid whom | `data/own/`, `docs/v2_annotation_guide.md`, agreement scores (`tools/agreement.py`) | waiting for ethics approval, filming permission and filming |
 | C2. A fixed, documented evaluation protocol, with the v1 errors corrected | `docs/v2_protocol_fasttracker.md` | done |
 | C3. A pre-registered detection study: UVH-26 against COCO YOLO11-X on two-wheelers near buses and trucks | `docs/v2_detection_preregistration.md`, the two hash stamps, `results.json` | FastTracker first look done (`docs/v2_detection_result.md`); the confirmatory test waits for our clips |
+| C3b. A pre-registered picture test: a bus or truck beside a mostly visible two-wheeler does not make it harder to find, for four detectors | `docs/v2_pictures_preregistration.md`, its stamp, `runs/v2/pictures/results.json` | done (`docs/v2_pictures_result.md`) |
 | C4. A pre-registered negative result: carrying hidden tracks with their occluder does not help (open decision, Section 8) | `docs/v2_ridealong_result.md` | done |
 
 **Not new, so cite instead of claiming** (copied from `docs/v2_related_work.md`, "What this means for v2's claims"):
@@ -42,6 +45,7 @@ Updated later on 23 Dec 2026, after the analysis: status lines, the author and t
 - the never-tracked counts before occlusion (`docs/v2_ridealong_result.md`, "What actually limits identity here");
 - the longer track lifetime that kept many more target events on FastTracker (protocol §6). It was found on the test data, so it cannot be chosen there and then reported there. Fix it on our pilot clip first, or report the full sweep;
 - the side result without frames 487–670 of `task_night_right_turn_pedestrian_occlusion` (`tools/detstudy_explore.py`; deviations doc §1);
+- the looks after the picture test: partly covered against visible two-wheelers, size, ridden only, distance to the bus, equal precision and UVH-26's giant boxes (`tools/picstudy_explore.py`; `docs/v2_pictures_result.md`, "What we looked at afterwards");
 - the own-clip checks planned in `docs/v2_detection_own_clips.md` §5: ticked boxes counted as partly hidden, the primary without ticked boxes, and the primary by pre-labels;
 - per-object intervals (pre-registration §9.7).
 
@@ -54,7 +58,7 @@ Updated later on 23 Dec 2026, after the analysis: status lines, the author and t
 | 3 | Related work | Closest work, all of it discussed; Indian and South Asian data; benchmarks; trackers; detectors and annotation | `docs/v2_related_work.md` §A–E | can start now |
 | 4 | The benchmark | Filming (raised spots, 10 fps); the 12 labels plus `ignore_region`; riders inside the vehicle box; ID rules; the `scene_hidden` tick; the occluder sheet; quality checks and the second annotation; a dataset table (clips, minutes, boxes and tracks per label, events, target events, R) | `docs/v2_annotation_guide.md`; the dataset table from `tools/dataset_table.py` | method can be written now; numbers wait for annotation |
 | 5 | Evaluation protocol | Hidden share (Eq. 1); hidden frames and events; dropped events; target events; per-event outcome (kept, switched, lost, untracked) and survival; TrackEval settings; statistics (video bootstrap, exact McNemar) | protocol §3–§7 | can be written now |
-| 6 | Detection study | Q1 and Q2; the detectors table; rider joining; near and far; hidden-share bands; the primary test and its verdict rule; the secondary analyses; FastTracker as a first look; our clips as the confirmatory test; the deviation | pre-registration §1–§11; deviations doc; `report_tables.md` | method now; FastTracker numbers after `analyse`; confirmatory after our clips |
+| 6 | Detection study | Q1 and Q2; the detectors table; rider joining; near and far; hidden-share bands; the primary test and its verdict rule; the secondary analyses; FastTracker as a first look; the picture test for Q1; our clips as the confirmatory test; the deviation | pre-registration §1–§11; deviations doc; `report_tables.md` | method, FastTracker numbers and the picture test are written; confirmatory after our clips |
 | 7 | Tracker baselines | 2023+ trackers at a pinned BoxMOT version, on three inputs (oracle, COCO, UVH-26 with the same pedestrians), at published defaults with a 1 s lifetime, plus the full lifetime sweep; HOTA, IDF1 and MOTA, and survival on all events and on targets | `docs/v2_protocol_own_clips.md`; related work §D | rules and code ready (`tools/track_own.py`); BoxMOT 26.0.0 pinned; its OC-SORT and ByteTrack agree with their official code, the other four were not compared (`docs/v2_boxmot_pin.md`); numbers after the dataset |
 | 8 | Negative result (if kept) | Ride-along: the idea, the pre-registered test and the NO-GO verdict, with the reason found by tracing single events | `docs/v2_ridealong_result.md` Part 2 | can be written now |
 | 9 | Limitations | protocol §10; Eq. 1 is computed on bare boxes while "near" uses joined boxes (pre-registration §7); the frame-check deviation; FastTracker has 3 eligible videos; our clips come from [N] junctions in [city] | protocol §10; pre-registration §7; deviations doc | can start now |
@@ -68,6 +72,7 @@ Updated later on 23 Dec 2026, after the analysis: status lines, the author and t
 - Table: the dataset.
 - Table: the detection study's primary comparison and secondary groups (generated).
 - Fig. 3: recall by hidden-share band, near against far, one line per video from COCO to UVH-26 (made by `tools/detstudy_figure.py` from `results.json`).
+- Fig. 4: the gap in every comparison of the picture test (made by `tools/picstudy_report.py`).
 - Table: tracker baselines.
 
 ## 4. Result sentences, written before the results

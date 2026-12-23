@@ -21,6 +21,9 @@ Run every command from the project's main folder. Each file says at its top what
 | Tool | What it does |
 |---|---|
 | `picstudy_run.py` | Chooses the pictures, stamps the rules, downloads the pictures (6.3 GB), runs the detectors and the analysis, each as its own stage |
+| `picstudy_report.py` | Makes the result tables and the figure from the saved results |
+| `picstudy_explore.py` | The looks after the result that were not planned |
+| `picstudy_example.py` | Draws one picture with the comparison on it |
 
 **Making our own dataset**
 

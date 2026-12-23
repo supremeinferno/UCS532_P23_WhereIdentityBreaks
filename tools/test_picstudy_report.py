@@ -1,5 +1,5 @@
 """
-tools/test_picstudy_report.py - the tables and the figure of the picture test, on made-up results.
+tools/test_picstudy_report.py - the tables, the figure, the example and the later looks of the picture test, on made-up results.
 
     python tools/test_picstudy_report.py
 """
@@ -80,6 +80,73 @@ def the_example_marks_what_the_main_comparison_uses():
     path = os.path.join(TMP, "example.jpg")
     assert X.draw(np.full((800, 900, 3), 120, np.uint8), marks, vehicles, path, "COCO") == "COCO: 0 of 1 beside a bus or truck found, 1 of 1 partners found"
     assert os.path.getsize(path) > 5000
+    im = np.arange(60, dtype=float).reshape(4, 5, 3)
+    c = X.cover(im, [(1, 1, 2, 2)])
+    assert (c[1:3, 1:3] == im[1:3, 1:3].mean((0, 1))).all() and (c[0] == im[0]).all() and im[1, 1, 0] == 18
+
+
+@test
+def the_looks_afterwards_find_what_was_planted():
+    import numpy as np, pandas as pd, yaml
+    import picstudy_explore as E
+    from p23 import picstudy as PS
+    from p23.util import load_config
+    S = {**load_config(os.path.join(ROOT, "configs", "default.yaml"))["detection_study"], "n_boot": 300}
+    with open(os.path.join(ROOT, "configs", "pictures.yaml"), encoding="utf-8") as f:
+        P = yaml.safe_load(f)
+    # one that touches the bus, one half hidden by a car, two clear ones; the second clear one has no rider
+    boxes = {f"{k}.png": [("Bus", 100, 0, 200, 190), ("Two-wheeler", 300, 100, 50, 100), ("Two-wheeler", 600, 100, 50, 100), ("Sedan", 625, 90, 200, 130),
+                          ("Two-wheeler", 1000, 100, 50, 100), ("Two-wheeler", 1300, 100, 50, 100)] for k in range(1, 41)}
+    det = lambda name, k, b, c=0.9: (k, *b, c, name)
+    whole, small = [(300, 100, 50, 100), (1000, 100, 50, 100), (1300, 100, 50, 100)], (1310, 110, 40, 90)
+    d = lambda rows: pd.DataFrame(rows, columns=["frame", *PS.BOX, "conf", "cls"])
+    uvh = d([det("Two-wheeler", k, b) for k in range(1, 41) for b in whole] + [det("Two-wheeler", k, (1000, 0, 600, 600)) for k in range(1, 41)])
+    coco = d([det("motorcycle", k, b) for k in range(1, 41) for b in whole])
+    people = d([det("person", k, (x, 100, 40, 80)) for k in range(1, 41) for x in (305, 605, 1005)] + [det("person", k, small, 0.1) for k in range(1, 41)])
+    R = E.explore(S, P, PS.to_sequence(list(boxes), boxes), np.arange(1, 41), {"UVH-26": uvh, "COCO": coco, "RT-DETR-X": people})
+    h = R["partly_hidden_against_mostly_visible"]
+    assert h["two_wheelers"] == 40 and h["COCO"]["found"] == 0 and h["COCO"]["partners_found"] == 1 and h["COCO"]["verdict"] == "missed more often"
+    assert {k: v["two_wheelers"] for k, v in R["main_comparison_by_distance"].items()} == {"touching": 40} and R["main_comparison_ridden_only"]["partners"] == 40 and R["ridden_share_percent"] == {"big": 100.0, "clear": 50.0}
+    g = R["giant_boxes"]
+    assert g["giant"] == {"UVH-26": 40, "COCO": 0} and g["precision"] == {"UVH-26": 0.75, "COCO": 1.0} and g["precision_without"]["UVH-26"] == 1.0
+    assert [b["two_wheelers"] for b in R["by_hidden_share"]] == [120, 40] and R["same_precision"]["score_at_least"]["UVH-26"] <= 0.25
+
+
+@test
+def the_documents_quote_the_saved_results():
+    folder = os.path.join(ROOT, "runs", "v2", "pictures")
+
+    def read(*p):
+        with open(os.path.join(*p), encoding="utf-8") as f:
+            return f.read()
+    R, E = json.loads(read(folder, "results.json")), json.loads(read(folder, "exploratory.json"))
+    page, doc, paper = read(ROOT, "README.md"), read(ROOT, "docs", "v2_pictures_result.md"), read(ROOT, "docs", "v2_paper_draft.md")
+    whole, tenth = (lambda x: f"{100 * x:.0f}%"), (lambda x: f"{100 * x:.1f}%")
+    points = lambda v: f"{100 * v:+.1f}".replace("-", "\u2212")
+    gap = lambda x: f"{points(x['gap'])} [{points(x['gap_interval'][0])}, {points(x['gap_interval'][1])}]"
+    said = lambda x: x["verdict"][0].upper() + x["verdict"][1:]
+    z, others = R["sizes"]["640"], R["other_detectors"]
+    main = z["compare"]["main"]
+    for x in (main["COCO"], main["UVH-26"], *(others[n][n] for n in others)):
+        assert f"| {whole(x['found'])} | {whole(x['partners_found'])} | {gap(x)} |" in page, x
+        assert f"| {whole(x['found'])} | {whole(x['partners_found'])} | {gap(x)} | {said(x)} |" in doc, x
+        assert f"| {tenth(x['found'])} | {tenth(x['partners_found'])} | {gap(x)} | {said(x)} |" in paper, x
+    for name, x in z["compare"].items():
+        assert f"| {x['two_wheelers']:,} | {gap(x['COCO'])} | {said(x['COCO'])} | {gap(x['UVH-26'])} | {said(x['UVH-26'])} |" in doc, name
+    near, right = z["found"]["beside a bus or truck"], z["precision"]
+    hidden, giant = E["partly_hidden_against_mostly_visible"], E["giant_boxes"]
+    for text, u in ((page, whole), (doc, whole), (paper, tenth)):
+        for x in (near["two_wheelers"], main["two_wheelers"]):
+            assert f"{x:,}" in text, x
+        for x in (near["COCO"], near["UVH-26"], *right.values(), *(hidden[n][k] for n in ("COCO", "UVH-26") for k in ("found", "partners_found"))):
+            assert u(x) in text, u(x)
+    assert not [k for k, x in E["main_comparison_by_distance"].items() for n in ("COCO", "UVH-26") if "more often" in x[n]["verdict"]]
+    for text in (doc, paper):
+        assert f"{giant['giant']['UVH-26']:,} of its {giant['two_wheeler_boxes']['UVH-26']:,}" in text and f"{hidden['two_wheelers']:,} partly hidden" in text
+    out = os.path.join(TMP, "saved"); os.makedirs(out)
+    shutil.copy(os.path.join(folder, "results.json"), out)
+    F.main(["--out", out])
+    assert read(out, "report_tables.md") == read(folder, "report_tables.md")
 
 
 if __name__ == "__main__":
