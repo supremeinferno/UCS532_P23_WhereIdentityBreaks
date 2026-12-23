@@ -60,20 +60,20 @@ Older papers that must still be cited are listed separately in Section G.
 
 ## D. Trackers
 
-**Baselines we plan to run.** All are 2023+; most are in BoxMOT.
+**Baselines we plan to run.** All are 2023+. Five are in BoxMOT 26.0.0 and are pinned in `docs/v2_boxmot_pin.md`: OC-SORT, Deep OC-SORT, StrongSORT, Hybrid-SORT and BoostTrack++. UCMCTrack and TrackTrack are not in BoxMOT, and FastTracker has its own code.
 
 | Tracker | Venue | Link | Check |
 |---|---|---|---|
 | OC-SORT (Cao et al.) | CVPR 2023 | [2203.14360](https://arxiv.org/abs/2203.14360) | ✓✓ |
 | Deep OC-SORT | ICIP 2023 | [doi](https://doi.org/10.1109/icip49359.2023.10222576) | ✓✓ |
 | StrongSORT (Du et al.) | IEEE TMM 2023 | [2202.13514](https://arxiv.org/abs/2202.13514) · [doi](https://doi.org/10.1109/tmm.2023.3240881) | ✓✓ |
-| Hybrid-SORT (Yang et al.) | AAAI 2024 | [2308.00783](https://arxiv.org/abs/2308.00783) | ✓✓ |
+| Hybrid-SORT (Yang et al.) | AAAI 2024 | [2308.00783](https://arxiv.org/abs/2308.00783) · [doi](https://doi.org/10.1609/aaai.v38i7.28471) | ✓✓ |
 | BoostTrack | Machine Vision and Applications 2024 | [doi](https://doi.org/10.1007/s00138-024-01531-5) | ✓✓ |
-| BoostTrack++ (Stanojević et al.) | Filomat 39(16), 2025 | [2408.13003](https://arxiv.org/abs/2408.13003) | ✓✓ |
+| BoostTrack++ (Stanojević et al.) | Filomat 39(16), 2025 | [2408.13003](https://arxiv.org/abs/2408.13003) · [doi](https://doi.org/10.2298/fil2516685s) | ✓✓ |
 | UCMCTrack (Yi et al.) | AAAI 2024 | [2312.08952](https://arxiv.org/abs/2312.08952) | ✓✓ |
 | TrackTrack (Shim et al.), "Focusing on Tracks for Online Multi-Object Tracking" | CVPR 2025 | [CVF](https://openaccess.thecvf.com/content/CVPR2025/papers/Shim_Focusing_on_Tracks_for_Online_Multi-Object_Tracking_CVPR_2025_paper.pdf) | ✓✓ |
 | FastTracker | arXiv 2025 | see A | ✓ |
-| BoxMOT (software library, AGPL-3.0) | — | github.com/mikel-brostrom/boxmot | pin the version |
+| BoxMOT (software library, AGPL-3.0) | — | github.com/mikel-brostrom/boxmot | 26.0.0, pinned in `docs/v2_boxmot_pin.md` |
 
 **Literature rows only.** These need per-dataset multi-GPU training, are too heavy for a T4, or are related designs.
 
