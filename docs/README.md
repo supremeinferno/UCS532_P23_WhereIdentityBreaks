@@ -11,13 +11,13 @@
 | [v2_ridealong_result.md](v2_ridealong_result.md) | The errors fixed from version 1, and the idea that failed its test |
 | [v2_related_work.md](v2_related_work.md) | The closest published work, and what we can and cannot claim as new |
 
-**The rules, written before the results**
+**The rules of each test**
 
 | Document | What it fixes |
 |---|---|
-| [v2_detection_preregistration.md](v2_detection_preregistration.md) | The detection study: questions, data, groups and decision rule |
+| [v2_detection_preregistration.md](v2_detection_preregistration.md) | The detection study: questions, data, groups and decision rule. This file is locked, so what it gets wrong about earlier detector runs is corrected in the deviations document |
 | [v2_detection_own_clips.md](v2_detection_own_clips.md) | The same test on our own clips |
-| [v2_detection_deviations.md](v2_detection_deviations.md) | Every departure from those rules, with its reason |
+| [v2_detection_deviations.md](v2_detection_deviations.md) | Every departure from those rules, with its reason, and what had been seen before they were fixed |
 | [v2_ridealong_preregistration.md](v2_ridealong_preregistration.md) | The test of the idea that failed |
 | [v2_protocol_fasttracker.md](v2_protocol_fasttracker.md) | How trackers are scored on the public videos |
 | [v2_protocol_own_clips.md](v2_protocol_own_clips.md) | How trackers will be scored on our clips |

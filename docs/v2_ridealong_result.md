@@ -176,6 +176,8 @@ So on this data the motion model while hidden is not the bottleneck. The bottlen
 
 **Pre-registration hashes:** `runs/v2/prereg_hashes.txt`, recorded before the run. The four code files it lists match commit 2d43f08 exactly, so that commit is the code the test ran on.
 
+**What the repository cannot show.** The hash file gives its own time, 21:33 on 22 Dec (Indian time), and the first output file was written at 21:35. But the code was first committed at 21:52, and the plan at 23:56, together with the result. So the history cannot prove that the plan came first. Only the times recorded on the computer that ran the test show it.
+
 Later commits changed those files. For example, a47c192 fixed the UVH-26 part of `data.py`, which the test does not use, and later clean-ups removed unused code from `core.py` and `data.py`. So in a newer checkout, `shasum -c` marks `core.py` and `data.py` as changed. This is expected. To check the run's code, compare against commit 2d43f08, for example `git show 2d43f08:p23/core.py | shasum -a 256`.
 
 The code for both parts was written with an AI assistant (Claude). That must go in the AI-use statement, as in v1.

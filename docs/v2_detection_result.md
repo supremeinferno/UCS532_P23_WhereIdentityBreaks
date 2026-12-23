@@ -38,7 +38,7 @@ We compared one detector, YOLO11-X, with two sets of weights: **COCO** (everyday
 
 | Time | What happened |
 |---|---|
-| 02:04 | Pre-registration stamped and merged (pull request #6), before any detector ran on a FastTracker frame |
+| 02:04 | Pre-registration stamped and merged (pull request #6), before either of the study's two detectors ran on a FastTracker frame. Version 1 had already run an older one, YOLOv8m, on these videos (see Limits) |
 | 02:26 | Frame checks and timing recorded (#9). The frame check failed because of a flaw in the check (deviation 1) |
 | 10:47 | The team's approval of deviation 1 recorded (#13) |
 | 10:48–11:23 | Detection at image size 640 (its last file was written at 11:22:59) |
@@ -194,6 +194,10 @@ The sentences above were fixed before the analysis ran. They leave out two facts
 - **Three videos.**
   - Only 3 videos reach 50 near boxes, and together they hold 10 two-wheelers.
   - The smallest possible sign-test p is 0.25, so no verdict here can be stronger than "no clear difference".
+- **Not a blind test.**
+  - Version 1 had already run YOLOv8m, also trained on COCO, on these videos. What it missed near buses and trucks led to this study's question, and most of those misses (31 of 37) are in the 3 videos of the main comparison.
+  - So a low COCO recall was to be expected here, and the comparison may lean towards UVH-26.
+  - The pre-registration says that no detector had run on these videos. That is wrong; the correction is in `docs/v2_detection_deviations.md`. Our own clips are not affected.
 - **Outside UVH-26's training data.** UVH-26 was trained on Bengaluru CCTV images, and FastTracker is filmed elsewhere. So on FastTracker the Indian detector is tested away from the kind of footage it learned from. Our clips are closer to it.
 - **Rider boxes.** FastTracker boxes a rider apart from the vehicle. The study joins them with a fixed rule (pre-registration, Section 6), and a wrong join can turn a hit into a miss.
 - **Two versions of each box.** The hidden share (Eq. 1) uses the bare FastTracker boxes, while near or far uses the joined boxes (pre-registration, Section 7).

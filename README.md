@@ -82,7 +82,8 @@ To run the detectors again as well, delete `runs/v2/detstudy/dets` and run the `
 
 ## How the results are protected
 
-- **Rules first.** The question, the data and the decision rule are written down and hash-stamped before a test runs. The detection study's code refuses to run if any of them has changed.
+- **Rules first.** The question, the data and the decision rule are written down and hash-stamped before a test runs. For the detection study, merge commits signed by GitHub show this order, and its code refuses to run if a rule has changed. For the bus idea (finding 2), the rules and the result were first committed together, so only our own time stamps show it.
+- **What we had seen before.** On the public videos the detection study was not blind. Version 1 had already run an older detector on them, and what it missed there led to the question. Our own clips will be the clean test: none has been filmed yet, so no detector has seen one ([details](docs/v2_detection_deviations.md)).
 - **Labels.** Every result is marked as pre-registered or exploratory.
 - **Controls.** A perfect tracker must score 100, and one swapped identity must show up as exactly two switches in each video.
 - **Newer trackers.** They run from one library. For the two trackers that we also run from official code, OC-SORT and ByteTrack, the library agrees with it within 0.2 points on seven videos with perfect boxes. The other four were not compared ([details](docs/v2_boxmot_pin.md)).
@@ -91,7 +92,7 @@ To run the detectors again as well, delete `runs/v2/detstudy/dets` and run the `
 
 | Version 1 | This version |
 |---|---|
-| Compared three known trackers on public videos | Asks one question, and fixes the test before seeing the data |
+| Compared three known trackers on public videos | Asks one question, and fixes the test before running it |
 | The planned Indian clip was not recorded | Indian junction clips are the core, with checked identities and a label for who hid whom |
 | Six code errors, found when Claude reviewed the code | Five are fixed, and scores moved by about 1 point. The sixth was in an experiment this version does not use |
 | One of the six: error bars treated every track as independent | Whole videos are resampled, which makes the bars 1.5 to 1.8 times wider |

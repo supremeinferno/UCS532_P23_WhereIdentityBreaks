@@ -1,6 +1,6 @@
 # Detection study: deviations from the pre-registration
 
-This records every departure from `docs/v2_detection_preregistration.md` (stamped and merged on 23 Dec 2026), each with its reason, in the order it happened. Nothing here changes the stamped files.
+This records every departure from `docs/v2_detection_preregistration.md` (stamped and merged on 23 Dec 2026), each with its reason, in the order it happened. Nothing here changes the stamped files. The last section corrects what the pre-registration says about earlier detector runs.
 
 ## 1. The frame-alignment check: approved by the team on 23 Dec 2026
 
@@ -81,11 +81,11 @@ All 7 study videos peak at shift 0, and none of their ranges goes beyond ±1 fra
   - It drops that stretch's boxes and detections, so the stretch also leaves the minimum-size counts. It then reruns the primary comparison and the three other groups with the stamped code, at both image sizes.
   - It first checks that, with the stretch kept, it reproduces the stamped `results.json`.
 
-**Status.** Approved by the team on 23 Dec 2026. It was recorded and merged before any detector ran on the study videos with two-wheeler classes switched on.
+**Status.** Approved by the team on 23 Dec 2026. It was recorded and merged before either of the study's two detectors ran on the study videos with two-wheeler classes switched on.
 
 ## Planned before the analysis ran: if the mostly-hidden check trips
 
-Written on 23 Dec 2026, before the stamped analysis first ran, so before any two-wheeler result existed.
+Written on 23 Dec 2026, before the stamped analysis first ran, so before this study had any two-wheeler result.
 
 **What is open.** The pre-registration (Section 7) says that if recall on mostly hidden boxes is above 0.3, "we look for an alignment or matching error before reporting anything else". It does not say how to look, or what follows if neither is found. This section fixes both before the number is known.
 
@@ -132,3 +132,22 @@ Written on 23 Dec 2026, before filming began and before any detector ran on a cl
    - The second run is reported as exploratory (pre-registration §10), next to the confirmatory result.
    - It is never pooled into the confirmatory test.
 4. **Ties.** The sign test drops clips where both detectors have exactly the same recall (`sign_test` in `p23/detstudy.py`). Counts of clips that must agree apply to untied clips.
+
+## Correction: what had been seen before the rules were fixed
+
+Written on 23 Dec 2026, after the analysis. It changes no rule, number or verdict.
+
+**What is wrong.** The pre-registration opens with "before any detector ran on any FastTracker frame". Its Section 2 says that only the ground truth and the two checkpoints' own records were known. The first lines of `p23/detstudy.py` and the comment on the timing video in `configs/default.yaml` make similar claims. All of these are stamped, so they stay as they were written.
+
+**What is true.**
+- **Neither of the study's two detectors had run on a FastTracker frame.** The UVH-26 weights were downloaded at 01:20 on 23 Dec and the COCO weights at 01:43, and the stamp was merged at 02:04. In between, the files were only opened to read their class lists and training settings. Version 1 never ran the UVH-26 detector, because it looked for the weights at a path that does not exist (commit bb03239).
+- **Another detector had.** In November, version 1 ran YOLOv8m, trained on COCO, on all 12 videos, with bicycles and motorcycles among its classes (`results/detections/traffic`).
+- **Its misses led to the question.** The ride-along test of 22 Dec used those boxes. In 37 of 64 cases, the small road user had never been tracked before it went behind a bus or truck, mostly because YOLOv8m had missed it or was unsure of it (`docs/v2_ridealong_result.md`). The pre-registration's Section 1 gives this as its reason, but Section 2 leaves it out.
+- **The misses were in the same videos.** 31 of the 37 are in the 3 videos of the primary test. They include all 22 two-wheelers and e-scooters among the 37.
+
+**What it means.**
+- On FastTracker the study was not blind to how a COCO-trained detector does near buses and trucks. One had already missed many two-wheelers there, so a low COCO recall was to be expected.
+- We chose the question because a COCO-trained detector did badly in these videos. That can tilt a comparison with another COCO-trained detector towards UVH-26.
+- Nothing was known about UVH-26 on these videos.
+- The verdict stays "no clear difference", and FastTracker stays a first look.
+- Our own clips are not affected. None has been filmed yet, so no detector has seen one.
