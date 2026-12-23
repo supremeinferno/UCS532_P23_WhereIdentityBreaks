@@ -65,7 +65,7 @@ This fixes the paper's story and its result sentences **before** the detection s
 - Fig. 2: the event definition on a timeline: visible, hidden run, visible, and the outcome window.
 - Table: the dataset.
 - Table: the detection study's primary comparison and secondary groups (generated).
-- Fig. 3: recall by hidden-share band, near against far, one dot per video, both detectors.
+- Fig. 3: recall by hidden-share band, near against far, one line per video from COCO to UVH-26 (made by `tools/detstudy_figure.py` from `results.json`).
 - Table: tracker baselines.
 
 ## 4. Result sentences, written before the results
