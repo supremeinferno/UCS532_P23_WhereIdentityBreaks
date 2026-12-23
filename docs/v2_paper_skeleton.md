@@ -53,7 +53,7 @@ This fixes the paper's story and its result sentences **before** the detection s
 | 4 | The benchmark | Filming (raised spots, 10 fps); the 12 labels plus `ignore_region`; riders inside the vehicle box; ID rules; the `scene_hidden` tick; the occluder sheet; quality checks and the second annotation; a dataset table (clips, minutes, boxes and tracks per label, events, target events, R) | `docs/v2_annotation_guide.md`; the dataset table from `tools/dataset_table.py` | method can be written now; numbers wait for annotation |
 | 5 | Evaluation protocol | Hidden share (Eq. 1); hidden frames and events; dropped events; target events; per-event outcome (kept, switched, lost, untracked) and survival; TrackEval settings; statistics (video bootstrap, exact McNemar) | protocol §3–§7 | can be written now |
 | 6 | Detection study | Q1 and Q2; the detectors table; rider joining; near and far; hidden-share bands; the primary test and its verdict rule; the secondary analyses; FastTracker as a first look; our clips as the confirmatory test; the deviation | pre-registration §1–§11; deviations doc; `report_tables.md` | method now; FastTracker numbers after `analyse`; confirmatory after our clips |
-| 7 | Tracker baselines | 2023+ trackers at a pinned BoxMOT version, on three inputs (oracle, COCO, UVH-26 with the same pedestrians), at published defaults with a 1 s lifetime, plus the full lifetime sweep; HOTA, IDF1 and MOTA, and survival on all events and on targets | `docs/v2_protocol_own_clips.md`; related work §D | rules and code ready (`tools/track_own.py`); BoxMOT 26.0.0 pinned (`docs/v2_boxmot_pin.md`), its runner still to write; numbers after the dataset |
+| 7 | Tracker baselines | 2023+ trackers at a pinned BoxMOT version, on three inputs (oracle, COCO, UVH-26 with the same pedestrians), at published defaults with a 1 s lifetime, plus the full lifetime sweep; HOTA, IDF1 and MOTA, and survival on all events and on targets | `docs/v2_protocol_own_clips.md`; related work §D | rules and code ready (`tools/track_own.py`); BoxMOT 26.0.0 pinned, with a runner checked against the official code (`docs/v2_boxmot_pin.md`); numbers after the dataset |
 | 8 | Negative result (if kept) | Ride-along: the idea, the pre-registered test and the NO-GO verdict, with the reason found by tracing single events | `docs/v2_ridealong_result.md` Part 2 | can be written now |
 | 9 | Limitations | protocol §10; Eq. 1 is computed on bare boxes while "near" uses joined boxes (pre-registration §7); the frame-check deviation; FastTracker has 3 eligible videos; our clips come from [N] junctions in [city] | protocol §10; pre-registration §7; deviations doc | can start now |
 | 10 | Ethics and data release | Approval or exemption; site notice; faces and plates blurred before release; licence of the released data; UVH-26 weights licence | `docs/ethics/`; related work §E (EgoBlur; Hukkelås et al.) | waits for approval |
@@ -155,10 +155,11 @@ DanceTrack is not used in v2, so it is not cited.
 - [ ] TrafficMOT and the Bengaluru police-CCTV dataset (related work §A) checked again: has either released data that overlaps C1?
 - [ ] The AI-use statement matches what happened.
 
-**Still to build (Claude):**
-- the program that runs the pinned BoxMOT trackers, and its bridge check (`docs/v2_boxmot_pin.md`, Section 7).
+**Still to build (Claude):** nothing for the experiments on our clips.
 
 Done on 23 Dec 2026:
+- the program that runs the pinned BoxMOT trackers (`tools/boxmot_run.py`), checked against the official OC-SORT and ByteTrack (`docs/v2_boxmot_pin.md`, Section 7);
+- the paired comparisons for our clips (`tools/track_own_pairs.py`), with their list fixed before any clip;
 - the link from CVAT exports to the tracking evaluation, `tools/track_own.py`, with its rules in `docs/v2_protocol_own_clips.md`;
 - the dataset table, `tools/dataset_table.py`: clips, minutes, boxes and tracks per label, occlusions, targets, R and near two-wheeler boxes. It counts events with `tools/own_events.py`, as the evaluation does.
 - the BoxMOT pin, `docs/v2_boxmot_pin.md`: BoxMOT 26.0.0, five 2023+ trackers, their settings and lifetimes, and the ReID weights' sha256.

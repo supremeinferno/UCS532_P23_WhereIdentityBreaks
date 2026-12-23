@@ -3,8 +3,11 @@ tools/track_own.py - score trackers on our clips (docs/v2_protocol_own_clips.md)
 
     python tools/track_own.py [--clips data/own] [--dets runs/v2/detstudy_own/dets] [--out runs/v2/track_own]
                               [--inputs oracle COCO UVH-26] [--lifetimes 0.5 1 2 3 5] [--code-only]
+                              [--boxmot PYTHON] [--jobs 2]
 
 Each clip folder holds <clip>_cvat.zip, clip.json and the filled-in occluder sheet <clip>_events.csv.
+--boxmot also runs the 2023+ trackers from BoxMOT, given the Python of its own environment (docs/v2_boxmot_pin.md).
+They need the clip's frames.zip and the ReID weights, and --jobs clips run at the same time.
 The detector inputs reuse the detection study's caches of our clips (<dets>/COCO_640, <dets>/UVH-26_640).
 For every clip, input, lifetime and tracker, the tracker runs on every frame. It is scored with TrackEval,
 and the outcome of every occlusion that counts is found. Written to --out:
@@ -19,6 +22,7 @@ and the outcome of every occlusion that counts is found. Written to --out:
 code out, and every output then says so.
 """
 import os, sys, re, json, shutil, argparse, tempfile
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
@@ -28,6 +32,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from p23 import core as C, detstudy as DS       # noqa: E402
 import occluder_sheet as OS                     # noqa: E402
 import own_events as OE                         # noqa: E402
+import boxmot_job as BJ                         # noqa: E402
 
 THR, WINDOW, MIN_SCORE, IMGSZ = 0.5, 5, 0.1, 640
 LIFETIMES = (0.5, 1.0, 2.0, 3.0, 5.0)           # seconds; 1 s is the main table (Section 6)
@@ -161,6 +166,47 @@ def run_name(inp, trk, life_s):
     return f"{inp}__{trk}__{life_s:g}s"
 
 
+def frames_of(life_s, fps):
+    return max(1, int(round(life_s * fps)))
+
+
+def boxmot_tracks(python, clips, dets, out, seqs, inputs, lifetimes, jobs=2):
+    """Run BoxMOT's trackers in their own environment -> ({(clip, run name): tracks}, {clip: what ran}).
+    The frames must be the ones the detectors saw, as the detection study's clip list recorded them."""
+    if not os.path.exists(BJ.REID["path"]):
+        sys.exit(f"no ReID weights at {BJ.REID['path']}: copy them from the team drive (docs/v2_boxmot_pin.md, Section 5)")
+    lst = os.path.join(os.path.dirname(os.path.abspath(dets)), "frames.json") if dets else ""
+    seen = json.load(open(lst)) if os.path.exists(lst) else {}
+    folders = {}
+    for name, seq in seqs.items():
+        try:
+            frames = BJ.zip_frames(os.path.join(clips, name, "frames.zip"), seq.n_frames)
+        except (OSError, BJ.HandoverError) as e:
+            sys.exit(f"{name}: {e}")
+        want = seen.get(name, {}).get("frames_unpacked_sha256")
+        if want != frames["sha256"] and (want or set(inputs[name]) != {"oracle"}):
+            sys.exit(f"{name}: frames.zip does not hold the frames the detectors saw ({lst or 'no frames.json'})")
+        runs = [dict(name=run_name(inp, t, s), input=inp, tracker=v["tracker"], life=frames_of(s, seq.fps), options=v["options"])
+                for inp in inputs[name] for s in lifetimes for t, v in BJ.rows_at(s).items()]
+        folders[name] = BJ.write_job(os.path.join(out, "boxmot"), name, inputs[name], runs, seq.n_frames, seq.width,
+                                     seq.height, frames, BJ.REID)
+    got, info = {}, {}
+    try:
+        with ThreadPoolExecutor(jobs) as pool:
+            list(pool.map(lambda f: BJ.run(python, f), folders.values()))
+        for name, f in folders.items():
+            t, i = BJ.read(f)
+            got.update({(name, k): v for k, v in t.items()})
+            info[name] = dict(job=os.path.basename(f), **{k: i[k] for k in ("seconds", "versions", "frames_sha256",
+                                                                          "reid_sha256", "zero_size_boxes_left_out")})
+            # the camera-motion step does not depend on the lifetime, so one lifetime tells it all
+            info[name]["camera_shift_px"] = {k: v["camera_shift_px"] for k, v in i["runs"].items()
+                                             if v["camera_shift_px"] and k.endswith(f"__{lifetimes[0]:g}s")}
+    except BJ.HandoverError as e:
+        sys.exit(str(e))
+    return got, info
+
+
 # ----------------------------------------------------------------------------
 # checks (Section 9)
 # ----------------------------------------------------------------------------
@@ -209,7 +255,7 @@ def survival_table(E):
     return pd.DataFrame(rows)
 
 
-def evaluate(clips, dets, out, wanted=INPUTS, lifetimes=LIFETIMES, code_only=False, ext=None):
+def evaluate(clips, dets, out, wanted=INPUTS, lifetimes=LIFETIMES, code_only=False, ext=None, boxmot=None, jobs=2):
     C.setup_public_code(ext or os.path.join(ROOT, "data/ext"))
     names = clip_names(clips)
     if not names:
@@ -217,19 +263,26 @@ def evaluate(clips, dets, out, wanted=INPUTS, lifetimes=LIFETIMES, code_only=Fal
     os.makedirs(out, exist_ok=True)
     root = tempfile.mkdtemp(prefix="p23_track_own_")
     seqs, runs, rows, info = [], [], [], {}
+    loaded = {name: load(clips, name, code_only) for name in names}
+    inputs = {name: inputs_for(loaded[name][0], name, dets, wanted) for name in names}
+    more, ran = boxmot_tracks(boxmot, clips, dets, out, {n: x[0] for n, x in loaded.items()}, inputs, lifetimes,
+                              jobs) if boxmot else ({}, None)
     try:
         for name in names:
-            seq, ev, counts = load(clips, name, code_only)
+            seq, ev, counts = loaded[name]
             info[name] = dict(checks(seq), sheet="code only" if code_only else "filled-in sheet",
                               sheet_counts=counts, occlusions=int(len(ev)), targets=int(ev.target.sum()),
                               added_by_people=int((~ev.from_code).sum()))
             C.write_gt_for_trackeval(seq, root)
             seqs.append(seq)
-            for inp, d in inputs_for(seq, name, dets, wanted).items():
+            for inp, d in inputs[name].items():
                 for life_s in lifetimes:
-                    L = max(1, int(round(life_s * seq.fps)))
-                    for tname, fn in trackers(seq.fps, L).items():
-                        trk = fn(d, 1, seq.n_frames)
+                    tracks = {t: fn(d, 1, seq.n_frames) for t, fn in trackers(seq.fps, frames_of(life_s, seq.fps)).items()}
+                    if boxmot:
+                        tracks |= {t: more[name, run_name(inp, t, life_s)] for t in BJ.rows_at(life_s)}
+                        if life_s == 1.0:
+                            tracks[BJ.AS_SHIPPED] = BJ.as_shipped(tracks["BoostTrack++"])
+                    for tname, trk in tracks.items():
                         rn = run_name(inp, tname, life_s)
                         C.write_tracks_for_trackeval(trk, seq, rn, root)
                         if rn not in runs:
@@ -255,7 +308,7 @@ def evaluate(clips, dets, out, wanted=INPUTS, lifetimes=LIFETIMES, code_only=Fal
     E.to_csv(os.path.join(out, "events.csv"), index=False)
     S.to_csv(os.path.join(out, "survival.csv"), index=False)
     json.dump(dict(events_from=note, inputs={k: INPUT_LABELS[k] for k in wanted}, lifetimes_s=list(lifetimes), window_frames=WINDOW,
-                   clips=info), open(os.path.join(out, "checks.json"), "w"), indent=1)
+                   clips=info, boxmot=ran), open(os.path.join(out, "checks.json"), "w"), indent=1)
     bad = [n for n, i in info.items() if not i["perfect_pass"] or i["swap_pass"] is False]
     print(f"{len(names)} clips, {len(runs)} runs; events from {note}.")
     print("checks: " + ("all pass" if not bad else f"FAILED on {bad}: do not report these numbers"))
@@ -270,8 +323,10 @@ def main(argv=None):
     ap.add_argument("--inputs", nargs="+", default=list(INPUTS), choices=INPUTS)
     ap.add_argument("--lifetimes", nargs="+", type=float, default=list(LIFETIMES), help="seconds")
     ap.add_argument("--code-only", action="store_true", help="no sheet: the code's events and Eq. 1 occluders")
+    ap.add_argument("--boxmot", metavar="PYTHON", help="also run BoxMOT's trackers, with the Python of its environment")
+    ap.add_argument("--jobs", type=int, default=2, help="clips that BoxMOT's trackers run on at the same time")
     a = ap.parse_args(argv)
-    return evaluate(a.clips, a.dets, a.out, a.inputs, a.lifetimes, a.code_only)
+    return evaluate(a.clips, a.dets, a.out, a.inputs, a.lifetimes, a.code_only, boxmot=a.boxmot, jobs=a.jobs)
 
 
 if __name__ == "__main__":
