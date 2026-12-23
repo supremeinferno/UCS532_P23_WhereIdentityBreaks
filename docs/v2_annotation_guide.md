@@ -193,7 +193,7 @@ Recording is at 30 fps; **annotation is at 10 frames per second.** The time budg
 |---|---|
 | Raw video | encrypted team drive only |
 | `<clip>_mot.zip`, `<clip>_cvat.zip`, `<clip>_events.csv`, clip info (`.json`) | private project folder, **not** the public GitHub repo, until release |
-| For the detection study: `<clip>_cvat.zip`, the kit's `frames.zip` the CVAT task was made from, and `clip.json` (the kit's `own_clip.json`, with `"prelabels"` added) | `data/own/<clip>/`, one folder per clip, holding every annotated clip and nothing else (`data/` is never committed). Make the CVAT task from the whole `frames.zip`, with no frame step and no start frame. See `docs/v2_detection_own_clips.md`. |
+| For the detection study and the tracking evaluation: `<clip>_cvat.zip`, the kit's `frames.zip` the CVAT task was made from, `clip.json` (the kit's `own_clip.json`, with `"prelabels"` added), and, for tracking, the filled-in occluder sheet `<clip>_events.csv` | `data/own/<clip>/`, one folder per clip, holding every annotated clip and nothing else (`data/` is never committed). Make the CVAT task from the whole `frames.zip`, with no frame step and no start frame. See `docs/v2_detection_own_clips.md` and `docs/v2_protocol_own_clips.md`. |
 | Time log | private project folder |
 
 ## To do before the pilot (Claude)
@@ -204,3 +204,4 @@ Recording is at 30 fps; **annotation is at 10 frames per second.** The time budg
 4. Done (23 Dec 2026): `tools/occluder_sheet.py` writes the event list and the picture strips. It has been tested on made-up exports (`tools/test_occluder_sheet.py`), and on Korean ground truth turned into a CVAT export.
 5. Done (23 Dec 2026): `tools/agreement.py` covers the second annotation (TrackEval scores, plus label and `scene_hidden` agreement) and the occluder sheet (verdict, occluder ID and label, and each person against Eq. 1). It has been tested on made-up exports (`tools/test_agreement.py`).
 6. Done (23 Dec 2026): `tools/pilot_rate.py` turns the pilot's export and occluder sheet into R, the video needed, near boxes per minute and person-hours per minute. It has been tested on made-up exports (`tools/test_pilot_rate.py`).
+7. Done (23 Dec 2026): `tools/track_own.py` scores trackers on our clips by the rules in `docs/v2_protocol_own_clips.md`. It refuses a sheet with rows still open, and counts events with `tools/own_events.py`, as the pilot tool does. It has been tested on made-up exports (`tools/test_track_own.py`).

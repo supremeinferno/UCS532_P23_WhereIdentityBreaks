@@ -144,6 +144,7 @@ The paper's text and its Table XI also disagree with each other (MOTA 63.8 again
 - **No tuning on the test set.** FastTracker-MOT is test data only, so tracker settings come from each tracker's published defaults.
   - An exploratory check on these same 12 videos found a 3-second lifetime much better: 59 instead of 27 of the 64 target events kept, with oracle boxes.
   - That setting therefore **cannot** be picked here and then reported as a result here. Fix it on other data first, for example our own pilot clip, or report the full sweep of lifetimes.
+  - On our own clips the choice is made in `docs/v2_protocol_own_clips.md` §6: nothing is tuned, the full sweep is reported, and the pilot clip is kept.
 
 ## 7. Statistics
 

@@ -5,7 +5,7 @@ Step 2, and the detection study's pre-registration, Section 11).
 From the pilot's "CVAT for video 1.1" export, and its filled-in occluder sheet if there is one:
 
   R       small road users (pedestrian, cycle, two-wheeler) hidden behind a large vehicle (bus, truck,
-          mini-bus), per minute of video, with a 95% Poisson interval. With a filled-in sheet, it counts the
+          mini-bus), per minute of video, with a 95% Poisson interval, counted by tools/own_events.py. With a filled-in sheet, it counts the
           occlusions people confirmed, with the occluder they named. Without one, it counts the code's own
           events and Eq. 1 occluders, as a rough first look. Video needed for about 150 such events: 150 / R.
   near    two-wheeler and cycle boxes near a bus, truck or mini-bus and visible or partly hidden, per minute,
@@ -29,45 +29,14 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from p23 import detstudy as DS                  # noqa: E402
 from p23.util import load_config                # noqa: E402
 import occluder_sheet as OS                     # noqa: E402
-from agreement import norm, code_occluders      # noqa: E402
+import own_events as OE                         # noqa: E402
 
-SMALL, LARGE = ("pedestrian", "cycle", "two-wheeler"), ("bus", "truck", "mini-bus")
 EVENTS_NEEDED, NEAR_PER_CLIP, CLIPS_MIN, CLIPS_PLANNED = 150, 50, 6, 10
 
 
 def poisson_ci(n, alpha=0.05):
     """Exact 95% interval of a Poisson count n."""
     return (chi2.ppf(alpha / 2, 2 * n) / 2 if n > 0 else 0.0), chi2.ppf(1 - alpha / 2, 2 * n + 2) / 2
-
-
-def occlusions(seq, sheet=None):
-    """One row per occlusion: track, first, last, hidden label, occluder (an ID, 'scene' or 'unknown'),
-    occluder label, and whether it is a target (a small road user behind a large vehicle)."""
-    label = {}
-    for i, c in zip(seq.gt_all.id, seq.gt_all.cls):
-        label.setdefault(int(i), seq.class_names.get(int(c), str(c)))
-    rows, pending, unread = [], 0, 0
-    if sheet is None:
-        code = code_occluders(seq)
-        for e in OS.find_events(seq):
-            occ = code.get((str(e["track"]), str(e["first_frame"]), str(e["last_frame"])), "scene")
-            rows.append(dict(track=int(e["track"]), first=int(e["first_frame"]), last=int(e["last_frame"]), occluder=occ))
-    else:
-        for r in OS.read_sheet(sheet):
-            v = norm(r.get("verdict"))
-            pending += v == ""
-            if v != "occlusion":
-                continue
-            t, f0, f1 = (norm(r.get(k)) for k in ("track", "first_frame", "last_frame"))
-            if not (t.isdigit() and f0.isdigit() and f1.isdigit()):
-                unread += 1
-                continue
-            rows.append(dict(track=int(t), first=int(f0), last=int(f1), occluder=norm(r.get("occluder_id")) or "unknown"))
-    df = pd.DataFrame(rows, columns=["track", "first", "last", "occluder"])
-    df["hidden"] = df.track.map(lambda t: label.get(int(t), "not an ID in the export"))
-    df["occluder_label"] = df.occluder.map(lambda o: label.get(int(o), "not an ID in the export") if o.isdigit() else o)
-    df["target"] = df.hidden.isin(SMALL) & df.occluder_label.isin(LARGE)
-    return df, pending, unread
 
 
 def near_boxes(seq, S):
@@ -81,7 +50,7 @@ def report(cvat, clip, fps=10.0, sheet=None, hours=None):
     S = load_config(os.path.join(ROOT, "configs", "default.yaml"))["detection_study"]
     seq, _ = OS.load_clip(cvat, clip, fps)
     minutes = seq.n_frames / fps / 60
-    ev, pending, unread = occlusions(seq, sheet)
+    ev, counts = OE.occlusions(seq, sheet)
     n = int(ev.target.sum())
     lo, hi = poisson_ci(n)
     R = n / minutes
@@ -90,7 +59,8 @@ def report(cvat, clip, fps=10.0, sheet=None, hours=None):
     per_min = near / minutes
     out = dict(clip=clip, minutes=round(minutes, 3), frames=int(seq.n_frames), fps=fps,
                source="occluder sheet (people's answers)" if sheet else "code only (Eq. 1 events and occluders)",
-               sheet_rows_without_verdict=pending, sheet_rows_unreadable=unread,
+               sheet_rows_without_verdict=counts["no_verdict"], sheet_rows_unreadable=counts["unreadable"],
+               sheet_problems=OE.problems(counts),
                occlusions=int(len(ev)), target_occlusions=n,
                targets_by_occluder={k: int(v) for k, v in ev[ev.target].occluder_label.value_counts().items()},
                R_per_minute=round(R, 2), R_95=[round(lo / minutes, 2), round(hi / minutes, 2)],
@@ -115,10 +85,8 @@ def show(r):
              f"  near two-wheeler and cycle boxes (detection study): {r['near_boxes']}, {r['near_boxes_per_minute']} a minute; "
              + (f"a clip needs about {r['minutes_per_clip_for_50_near']} min to reach 50; the test needs at least "
                 f"{CLIPS_MIN} such clips ({CLIPS_PLANNED} planned)" if r["minutes_per_clip_for_50_near"] else "none in this clip")]
-    if r["sheet_rows_without_verdict"]:
-        lines.append(f"  note: {r['sheet_rows_without_verdict']} sheet rows have no verdict yet and are not counted")
-    if r["sheet_rows_unreadable"]:
-        lines.append(f"  note: {r['sheet_rows_unreadable']} 'occlusion' rows lack a track or frame number and are not counted")
+    for p in r["sheet_problems"]:
+        lines.append(f"  note, not counted: {p}")
     if "person_hours" in r:
         lines.append(f"  annotation: {r['person_hours_per_minute']} person-hours per minute of video"
                      + (f"; about {r['person_hours_for_150']:.0f} person-hours for the video R asks for"

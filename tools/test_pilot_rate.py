@@ -76,6 +76,14 @@ def the_sheet_overrides_the_code():
                                                  dict(track="1", first_frame="1", last_frame="2", verdict="occlusion", occluder_id="6")]))
     assert r["sheet_rows_without_verdict"] == 1 and r["sheet_rows_unreadable"] == 1, r
     assert r["target_occlusions"] == 2 and r["targets_by_occluder"] == {"bus": 1, "truck": 1}, r   # ID 6 is the truck
+    # a duplicated row counts once, and the report says so
+    p = sheet([("not hidden", ""), ("occlusion", "2")])
+    with open(p, newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(f))
+    with open(p, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=OS.COLUMNS); w.writeheader(); w.writerows(rows + [rows[1]])
+    r = PR.report(EXPORT, "T", sheet=p)
+    assert r["target_occlusions"] == 1 and any("duplicated" in x for x in r["sheet_problems"]), r
 
 
 @test

@@ -53,7 +53,7 @@ This fixes the paper's story and its result sentences **before** the detection s
 | 4 | The benchmark | Filming (raised spots, 10 fps); the 12 labels plus `ignore_region`; riders inside the vehicle box; ID rules; the `scene_hidden` tick; the occluder sheet; quality checks and the second annotation; a dataset table (clips, minutes, boxes and tracks per label, events, target events, R) | `docs/v2_annotation_guide.md`; the dataset table from a script still to write (Section 9) | method can be written now; numbers wait for annotation |
 | 5 | Evaluation protocol | Hidden share (Eq. 1); hidden frames and events; dropped events; target events; per-event outcome (kept, switched, lost, untracked) and survival; TrackEval settings; statistics (video bootstrap, exact McNemar) | protocol §3–§7 | can be written now |
 | 6 | Detection study | Q1 and Q2; the detectors table; rider joining; near and far; hidden-share bands; the primary test and its verdict rule; the secondary analyses; FastTracker as a first look; our clips as the confirmatory test; the deviation | pre-registration §1–§11; deviations doc; `report_tables.md` | method now; FastTracker numbers after `analyse`; confirmatory after our clips |
-| 7 | Tracker baselines | 2023+ trackers at a pinned BoxMOT version, with the UVH-26 detector, at published defaults; HOTA, IDF1 and MOTA, plus survival on target events | related work §D; protocol §6 | later, after the dataset |
+| 7 | Tracker baselines | 2023+ trackers at a pinned BoxMOT version, on three inputs (oracle, COCO, UVH-26 with the same pedestrians), at published defaults with a 1 s lifetime, plus the full lifetime sweep; HOTA, IDF1 and MOTA, and survival on all events and on targets | `docs/v2_protocol_own_clips.md`; related work §D | rules and code ready (`tools/track_own.py`); BoxMOT trackers still to pin; numbers after the dataset |
 | 8 | Negative result (if kept) | Ride-along: the idea, the pre-registered test and the NO-GO verdict, with the reason found by tracing single events | `docs/v2_ridealong_result.md` Part 2 | can be written now |
 | 9 | Limitations | protocol §10; Eq. 1 is computed on bare boxes while "near" uses joined boxes (pre-registration §7); the frame-check deviation; FastTracker has 3 eligible videos; our clips come from [N] junctions in [city] | protocol §10; pre-registration §7; deviations doc | can start now |
 | 10 | Ethics and data release | Approval or exemption; site notice; faces and plates blurred before release; licence of the released data; UVH-26 weights licence | `docs/ethics/`; related work §E (EgoBlur; Hukkelås et al.) | waits for approval |
@@ -156,6 +156,7 @@ DanceTrack is not used in v2, so it is not cited.
 - [ ] The AI-use statement matches what happened.
 
 **Still to build (Claude):**
-- a script for the dataset table (clips, minutes, boxes and tracks per label, events, target events, R), reading every export the way the evaluation does;
-- the tracker baselines at a pinned BoxMOT version;
-- the link from CVAT exports to the tracking evaluation.
+- a script for the dataset table (clips, minutes, boxes and tracks per label, events, target events, R), counting events with `tools/own_events.py` as the evaluation does;
+- the tracker baselines at a pinned BoxMOT version.
+
+Done on 23 Dec 2026: the link from CVAT exports to the tracking evaluation, `tools/track_own.py`, with its rules in `docs/v2_protocol_own_clips.md`.
