@@ -128,11 +128,11 @@ Fill in the brackets with what really happened, and delete any that did not happ
 | Quo Vadis (Dendorfer et al., NeurIPS) | 2022 | prior art for per-occlusion scoring | yes |
 | TrackEval (software) | 2020 | the scoring tool; cite the repository | software |
 | CLEAR MOT (Bernardin & Stiefelhagen) | 2008 | only if we report MOTA | yes |
-| IDF1 (Ristani et al.) | 2016 | only if we report IDF1 | **not yet** (related work §G) |
+| IDF1 (Ristani et al., ECCV 2016 Workshops) | 2016 | only if we report IDF1 | yes, Crossref (23 Dec 2026) |
 | Huang & Essa, CVPR | 2005 | only if the ride-along section stays | yes |
-| SORT (Bewley et al.) | 2016 | only if the ride-along section stays: it was one of the two trackers tested | **not yet**; missing from related work §G |
-| ByteTrack (Zhang et al.) | 2022 | only if we name its 1-second default lifetime (protocol §6) | **not yet**; missing from §G |
-| COCO (Lin et al.) | 2014 | the COCO-trained detector is half of the detection study | **not yet**; missing from §G |
+| SORT (Bewley et al., ICIP) | 2016 | only if the ride-along section stays: it was one of the two trackers tested | yes, Crossref (23 Dec 2026) |
+| ByteTrack (Zhang et al., ECCV) | 2022 | only if we name its 1-second default lifetime (protocol §6) | yes, Crossref (23 Dec 2026) |
+| COCO (Lin et al., ECCV) | 2014 | the COCO-trained detector is half of the detection study | yes, Crossref (23 Dec 2026) |
 
 DanceTrack is not used in v2, so it is not cited.
 
@@ -151,7 +151,7 @@ DanceTrack is not used in v2, so it is not cited.
 - [ ] Faces and number plates blurred in every released frame and figure.
 - [ ] The UVH-26 weights licence: the repository says Apache-2.0, but the file carries Ultralytics' AGPL-3.0 stamp. Settle which applies to our use and release.
 - [ ] Every number in the paper regenerated from the result files at the submission commit, and both stamp checks passing (`tools/detstudy_run.py`, `tools/detstudy_own.py`).
-- [ ] The four "not yet" references in Section 7 checked against a database.
+- [x] The four older references that were unchecked (IDF1, SORT, ByteTrack, COCO) checked against Crossref by DOI on 23 Dec 2026, and added to related work §G.
 - [ ] TrafficMOT and the Bengaluru police-CCTV dataset (related work §A) checked again: has either released data that overlaps C1?
 - [ ] The AI-use statement matches what happened.
 
