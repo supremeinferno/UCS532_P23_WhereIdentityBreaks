@@ -111,8 +111,8 @@ You need Python 3.12 and git. Tested on macOS.
 **1. Install**
 
 ```bash
-git clone https://github.com/supremeinferno/UCS532_P23_WhereIdentityBreaks.git
-cd UCS532_P23_WhereIdentityBreaks
+git clone https://github.com/supremeinferno/hidden-behind-the-bus.git
+cd hidden-behind-the-bus
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -172,7 +172,7 @@ To run the detectors on the videos again as well, delete `runs/v2/detstudy/dets`
 | One of the six: error bars treated every track as independent | Whole videos are resampled, which makes the bars 1.5 to 1.8 times wider |
 | SORT (2016), ByteTrack (2022) and OC-SORT (2023) | Six trackers published from 2023 to 2025, at pinned versions |
 
-Version 1, with its report, slides, authors and credits, is kept under the tag [`v1`](https://github.com/supremeinferno/UCS532_P23_WhereIdentityBreaks/tree/v1). Its numbers are from before the fixes.
+Version 1, with its report, slides, authors and credits, is kept under the tag [`v1`](https://github.com/supremeinferno/hidden-behind-the-bus/tree/v1). Its numbers are from before the fixes.
 
 ## What is left
 

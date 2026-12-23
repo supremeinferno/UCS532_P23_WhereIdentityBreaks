@@ -92,7 +92,7 @@ The tables for 1280, all shares and all differences are in [`report_tables.md`](
 
 ## What ran
 
-- **Order.** The rules were merged at 18:58 (Indian time) on 23 December 2026, as [pull request 6](https://github.com/supremeinferno/UCS532_P23_WhereIdentityBreaks/pull/6). The detectors ran from 19:46 to 20:28, and the analysis followed at 20:29.
+- **Order.** The rules were merged at 18:58 (Indian time) on 23 December 2026, as [pull request 6](https://github.com/supremeinferno/hidden-behind-the-bus/pull/6). The detectors ran from 19:46 to 20:28, and the analysis followed at 20:29.
 - **Pictures.** All 1,948 matched the sha256 in the list.
 - **Label check.** COCO found 90.5% of 3,934 tall, uncovered cars, buses and trucks. The rules ask for half.
 - **Software.** Ultralytics 8.4.254 and PyTorch 2.16.0, on the graphics chip of an Apple M4.
