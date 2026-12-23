@@ -1,0 +1,1053 @@
+{
+  "pictures": 1948,
+  "groups": 1923,
+  "labels_fit": {
+    "boxes": 3934,
+    "found": 0.9051855617691916
+  },
+  "score_at_least": 0.25,
+  "sizes": {
+    "640": {
+      "compare": {
+        "main": {
+          "two_wheelers": 1374,
+          "pictures": 805,
+          "partners": 2033,
+          "UVH-26": {
+            "found": 0.9032023289665211,
+            "partners_found": 0.8439774381368268,
+            "gap": -0.05922489082969432,
+            "gap_interval": [
+              -0.08912663602370653,
+              -0.030462960898503914
+            ],
+            "share": 1.0701735474830225,
+            "share_interval": [
+              1.03495064792651,
+              1.1086593577977035
+            ],
+            "level": 97.5,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.48253275109170307,
+            "partners_found": 0.4579997573993207,
+            "gap": -0.0245329936923822,
+            "gap_interval": [
+              -0.06270457418321661,
+              0.012355751786312416
+            ],
+            "share": 1.0535655167847444,
+            "share_interval": [
+              0.9739322362231583,
+              1.144972203031354
+            ],
+            "level": 97.5,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.03469189713731212,
+            "gap_interval": [
+              -0.07169698659457034,
+              0.002116153940622111
+            ],
+            "share": 0.016608030698278098,
+            "share_interval": [
+              -0.06036091982507375,
+              0.08822219317452173
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "in front of the bus or truck": {
+          "two_wheelers": 975,
+          "pictures": 588,
+          "partners": 1484,
+          "UVH-26": {
+            "found": 0.9323076923076923,
+            "partners_found": 0.8708461538461539,
+            "gap": -0.06146153846153853,
+            "gap_interval": [
+              -0.08957011995869847,
+              -0.0347114199266905
+            ],
+            "share": 1.0705768041692432,
+            "share_interval": [
+              1.0389114348113286,
+              1.1057764460653325
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.5312820512820513,
+            "partners_found": 0.5037008547008547,
+            "gap": -0.027581196581196798,
+            "gap_interval": [
+              -0.06872105657836339,
+              0.01273129733115868
+            ],
+            "share": 1.0547570970424045,
+            "share_interval": [
+              0.9758570777203883,
+              1.1432937792562206
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.03388034188034173,
+            "gap_interval": [
+              -0.0760109282245008,
+              0.009943742924782355
+            ],
+            "share": 0.015819707126838667,
+            "share_interval": [
+              -0.07021066095023422,
+              0.09376990549099008
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "not in front of it": {
+          "two_wheelers": 399,
+          "pictures": 316,
+          "partners": 549,
+          "UVH-26": {
+            "found": 0.8320802005012531,
+            "partners_found": 0.7783208020050124,
+            "gap": -0.05375939849624043,
+            "gap_interval": [
+              -0.1069517675441886,
+              -0.00027918028458337636
+            ],
+            "share": 1.0690710030590884,
+            "share_interval": [
+              1.0003409605882725,
+              1.1440010421029136
+            ],
+            "level": 95.0,
+            "verdict": "not clear"
+          },
+          "COCO": {
+            "found": 0.3634085213032581,
+            "partners_found": 0.34632414369256476,
+            "gap": -0.017084377610693462,
+            "gap_interval": [
+              -0.06583807690917629,
+              0.03291946437478414
+            ],
+            "share": 1.0493305994451818,
+            "share_interval": [
+              0.9112177047218692,
+              1.2020446474765145
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.03667502088554697,
+            "gap_interval": [
+              -0.10399414554434773,
+              0.031412389115917344
+            ],
+            "share": 0.01974040361390661,
+            "share_interval": [
+              -0.14242506998883178,
+              0.1670849541409183
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "partners beside another vehicle": {
+          "two_wheelers": 1027,
+          "pictures": 605,
+          "partners": 1443,
+          "UVH-26": {
+            "found": 0.9026290165530672,
+            "partners_found": 0.8681921454073351,
+            "gap": -0.034436871145732025,
+            "gap_interval": [
+              -0.06382460328176924,
+              -0.005432726581266237
+            ],
+            "share": 1.0396650342068863,
+            "share_interval": [
+              1.0061072253687942,
+              1.0755873034840246
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "COCO": {
+            "found": 0.48296007789678674,
+            "partners_found": 0.46733203505355403,
+            "gap": -0.015628042843232673,
+            "gap_interval": [
+              -0.05486798609933888,
+              0.023308379293198803
+            ],
+            "share": 1.0334409834357745,
+            "share_interval": [
+              0.9525687639194519,
+              1.1235671255623063
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.01880882830249935,
+            "gap_interval": [
+              -0.06178120448155129,
+              0.02445892810741198
+            ],
+            "share": 0.0062240507711117665,
+            "share_interval": [
+              -0.08236998421336376,
+              0.08834062443417856
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "beside another vehicle, partners clear": {
+          "two_wheelers": 466,
+          "pictures": 290,
+          "partners": 572,
+          "UVH-26": {
+            "found": 0.8819742489270386,
+            "partners_found": 0.7715665236051502,
+            "gap": -0.11040772532188851,
+            "gap_interval": [
+              -0.16081903336020573,
+              -0.0630125064682069
+            ],
+            "share": 1.1430955360867754,
+            "share_interval": [
+              1.0778279273736007,
+              1.2194898721508582
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.43991416309012876,
+            "partners_found": 0.4353719599427754,
+            "gap": -0.004542203147353317,
+            "gap_interval": [
+              -0.0686907943147051,
+              0.059639558480396974
+            ],
+            "share": 1.0104329253265423,
+            "share_interval": [
+              0.8726883141737094,
+              1.172012445531208
+            ],
+            "level": 95.0,
+            "verdict": "not clear"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.1058655221745352,
+            "gap_interval": [
+              -0.17887384420682886,
+              -0.032268925377736776
+            ],
+            "share": 0.1326626107602331,
+            "share_interval": [
+              -0.029261844729753246,
+              0.27895455004155983
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "hidden less than 5%": {
+          "two_wheelers": 958,
+          "pictures": 633,
+          "partners": 1276,
+          "UVH-26": {
+            "found": 0.9133611691022965,
+            "partners_found": 0.857080723729993,
+            "gap": -0.05628044537230337,
+            "gap_interval": [
+              -0.08488184720045253,
+              -0.027836878024803436
+            ],
+            "share": 1.065665279610271,
+            "share_interval": [
+              1.0318268455687565,
+              1.101878049870023
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.4968684759916493,
+            "partners_found": 0.48860473208072375,
+            "gap": -0.008263743910925736,
+            "gap_interval": [
+              -0.0467853115578482,
+              0.02974445720629768
+            ],
+            "share": 1.0169129428520567,
+            "share_interval": [
+              0.9412916664424004,
+              1.0999819811495104
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.04801670146137763,
+            "gap_interval": [
+              -0.0906643279190426,
+              -0.00518530913597142
+            ],
+            "share": 0.04875233675821433,
+            "share_interval": [
+              -0.033762021184571916,
+              0.12648427125499595
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "size within a factor 1.25": {
+          "two_wheelers": 983,
+          "pictures": 629,
+          "partners": 1332,
+          "UVH-26": {
+            "found": 0.9064089521871821,
+            "partners_found": 0.8448287555103425,
+            "gap": -0.06158019667683969,
+            "gap_interval": [
+              -0.08997626969834967,
+              -0.03331574777558864
+            ],
+            "share": 1.0728907441599103,
+            "share_interval": [
+              1.0386777767797906,
+              1.1093550805339152
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.47812817904374366,
+            "partners_found": 0.4678365547643269,
+            "gap": -0.010291624279416874,
+            "gap_interval": [
+              -0.04905460328626892,
+              0.02842067214855815
+            ],
+            "share": 1.0219983329105211,
+            "share_interval": [
+              0.9416331755811965,
+              1.1095364434245598
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.051288572397422814,
+            "gap_interval": [
+              -0.09344505125486038,
+              -0.01002352000257868
+            ],
+            "share": 0.05089241124938915,
+            "share_interval": [
+              -0.03350506724103551,
+              0.1305976238497629
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "size within a factor 1.5": {
+          "two_wheelers": 1812,
+          "pictures": 984,
+          "partners": 3044,
+          "UVH-26": {
+            "found": 0.8896247240618101,
+            "partners_found": 0.8393137461018256,
+            "gap": -0.05031097795998465,
+            "gap_interval": [
+              -0.07323436142658812,
+              -0.027924531884377237
+            ],
+            "share": 1.0599429929435242,
+            "share_interval": [
+              1.0325711254010104,
+              1.0891546547184037
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.47902869757174393,
+            "partners_found": 0.45374443743649046,
+            "gap": -0.02528426013525343,
+            "gap_interval": [
+              -0.05490701204528628,
+              0.0034533696624134743
+            ],
+            "share": 1.055723570470861,
+            "share_interval": [
+              0.9927286919377659,
+              1.126759032141627
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.02502671782473122,
+            "gap_interval": [
+              -0.05728966320339611,
+              0.007537015157653334
+            ],
+            "share": 0.00421942247266327,
+            "share_interval": [
+              -0.06362904252006645,
+              0.06641771962739035
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "lenient matching": {
+          "two_wheelers": 1374,
+          "pictures": 805,
+          "partners": 2033,
+          "UVH-26": {
+            "found": 0.9032023289665211,
+            "partners_found": 0.8454330422125182,
+            "gap": -0.05776928675400291,
+            "gap_interval": [
+              -0.08339497996540027,
+              -0.0326074894991575
+            ],
+            "share": 1.068331001829334,
+            "share_interval": [
+              1.0378109517917395,
+              1.1009977620346107
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.5516739446870451,
+            "partners_found": 0.5330543425521592,
+            "gap": -0.01861960213488559,
+            "gap_interval": [
+              -0.04849599235019355,
+              0.010884033907700553
+            ],
+            "share": 1.0349300261690741,
+            "share_interval": [
+              0.9801757545288475,
+              1.0944503392868574
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.03914968461911732,
+            "gap_interval": [
+              -0.07376611283320417,
+              -0.005046550264881987
+            ],
+            "share": 0.03340097566025979,
+            "share_interval": [
+              -0.027237864216602726,
+              0.09076739758609997
+            ],
+            "verdict": "not clear"
+          }
+        }
+      },
+      "found": {
+        "beside a bus or truck": {
+          "two_wheelers": 4167,
+          "pictures": 1809,
+          "UVH-26": 0.878809695224382,
+          "COCO": 0.4929205663546916,
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "value": 0.3858891288696904,
+            "interval": [
+              0.3686554730707963,
+              0.40372098638176557
+            ],
+            "verdict": "more"
+          }
+        },
+        "elsewhere": {
+          "two_wheelers": 5403,
+          "pictures": 1561,
+          "UVH-26": 0.8415694984268,
+          "COCO": 0.46751804553026094,
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "value": 0.37405145289653896,
+            "interval": [
+              0.35820259004188987,
+              0.39017276938328543
+            ],
+            "verdict": "more"
+          }
+        }
+      },
+      "precision": {
+        "UVH-26": 0.6593120111909455,
+        "COCO": 0.7675575774808076
+      }
+    },
+    "1280": {
+      "compare": {
+        "main": {
+          "two_wheelers": 1374,
+          "pictures": 805,
+          "partners": 2033,
+          "UVH-26": {
+            "found": 0.9243085880640466,
+            "partners_found": 0.8761644832605531,
+            "gap": -0.048144104803493515,
+            "gap_interval": [
+              -0.07419174760146166,
+              -0.022672119637595706
+            ],
+            "share": 1.0549487062341654,
+            "share_interval": [
+              1.0253819160809738,
+              1.0864501695720366
+            ],
+            "level": 97.5,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.6259097525473072,
+            "partners_found": 0.6082432245096001,
+            "gap": -0.017666528037706825,
+            "gap_interval": [
+              -0.056821847622580156,
+              0.02199810687858108
+            ],
+            "share": 1.029045170296719,
+            "share_interval": [
+              0.9649536255586489,
+              1.096924033396479
+            ],
+            "level": 97.5,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.03047757676578669,
+            "gap_interval": [
+              -0.06736547242919279,
+              0.006307286788517414
+            ],
+            "share": 0.02590353593744643,
+            "share_interval": [
+              -0.03350532403749973,
+              0.08272023591448163
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "in front of the bus or truck": {
+          "two_wheelers": 975,
+          "pictures": 588,
+          "partners": 1484,
+          "UVH-26": {
+            "found": 0.9220512820512821,
+            "partners_found": 0.8760854700854701,
+            "gap": -0.04596581196581202,
+            "gap_interval": [
+              -0.0702569515089861,
+              -0.022002293704747662
+            ],
+            "share": 1.052467268931338,
+            "share_interval": [
+              1.024652505307994,
+              1.08195604977045
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.6779487179487179,
+            "partners_found": 0.641924297924298,
+            "gap": -0.03602442002441981,
+            "gap_interval": [
+              -0.07696961300972692,
+              0.004450800797164582
+            ],
+            "share": 1.0561194211543432,
+            "share_interval": [
+              0.9933147471491027,
+              1.1253644790346375
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.009941391941392212,
+            "gap_interval": [
+              -0.05238817373796365,
+              0.0326451886552228
+            ],
+            "share": -0.0036521522230053005,
+            "share_interval": [
+              -0.0721453706683147,
+              0.059791737210917816
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "not in front of it": {
+          "two_wheelers": 399,
+          "pictures": 316,
+          "partners": 549,
+          "UVH-26": {
+            "found": 0.9298245614035088,
+            "partners_found": 0.8763575605680868,
+            "gap": -0.05346700083542184,
+            "gap_interval": [
+              -0.098393952695203,
+              -0.011249406303972377
+            ],
+            "share": 1.0610104861773118,
+            "share_interval": [
+              1.0124123836370789,
+              1.1168831168831168
+            ],
+            "level": 95.0,
+            "verdict": "not clear"
+          },
+          "COCO": {
+            "found": 0.49874686716791977,
+            "partners_found": 0.5259398496240602,
+            "gap": 0.027192982456140408,
+            "gap_interval": [
+              -0.03328984491437404,
+              0.08498819612590798
+            ],
+            "share": 0.9482964021920418,
+            "share_interval": [
+              0.8459921103222492,
+              1.0675676609193354
+            ],
+            "level": 95.0,
+            "verdict": "not clear"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.08065998329156225,
+            "gap_interval": [
+              -0.14395882368532656,
+              -0.015808339783281583
+            ],
+            "share": 0.11271408398526994,
+            "share_interval": [
+              -0.0033051227944321682,
+              0.21512463085922834
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "partners beside another vehicle": {
+          "two_wheelers": 1027,
+          "pictures": 605,
+          "partners": 1443,
+          "UVH-26": {
+            "found": 0.9221032132424537,
+            "partners_found": 0.9033592989289192,
+            "gap": -0.018743914313534567,
+            "gap_interval": [
+              -0.04310386594493451,
+              0.005148129495955508
+            ],
+            "share": 1.0207491242252762,
+            "share_interval": [
+              0.9943722312639075,
+              1.0486307502521823
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "COCO": {
+            "found": 0.631937682570594,
+            "partners_found": 0.611904761904762,
+            "gap": -0.020032920665832118,
+            "gap_interval": [
+              -0.05948795820805399,
+              0.0181788595315542
+            ],
+            "share": 1.032738625212644,
+            "share_interval": [
+              0.9712748802217493,
+              1.1013008286803325
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": 0.0012890063522975528,
+            "gap_interval": [
+              -0.0395711026972249,
+              0.043855204217415546
+            ],
+            "share": -0.01198950098736784,
+            "share_interval": [
+              -0.08150359853723356,
+              0.04981478074624832
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "beside another vehicle, partners clear": {
+          "two_wheelers": 466,
+          "pictures": 290,
+          "partners": 572,
+          "UVH-26": {
+            "found": 0.9334763948497854,
+            "partners_found": 0.8794706723891272,
+            "gap": -0.05400572246065788,
+            "gap_interval": [
+              -0.09663917805928342,
+              -0.012791634585011473
+            ],
+            "share": 1.0614070760471734,
+            "share_interval": [
+              1.0141142978887276,
+              1.114655459770115
+            ],
+            "level": 95.0,
+            "verdict": "not clear"
+          },
+          "COCO": {
+            "found": 0.5965665236051502,
+            "partners_found": 0.5669885550786837,
+            "gap": -0.02957796852646656,
+            "gap_interval": [
+              -0.09689327805115124,
+              0.039064787825379574
+            ],
+            "share": 1.0521667823124965,
+            "share_interval": [
+              0.9355216881594374,
+              1.182128571807397
+            ],
+            "level": 95.0,
+            "verdict": "not clear"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.02442775393419132,
+            "gap_interval": [
+              -0.10025380835079716,
+              0.048130754085127694
+            ],
+            "share": 0.009240293734676941,
+            "share_interval": [
+              -0.12260220036246845,
+              0.13145495409537378
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "hidden less than 5%": {
+          "two_wheelers": 958,
+          "pictures": 633,
+          "partners": 1276,
+          "UVH-26": {
+            "found": 0.930062630480167,
+            "partners_found": 0.8728253305497564,
+            "gap": -0.0572372999304105,
+            "gap_interval": [
+              -0.08396466723640633,
+              -0.030445808124077076
+            ],
+            "share": 1.06557703807056,
+            "share_interval": [
+              1.034034823766942,
+              1.0988020587980811
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.6440501043841336,
+            "partners_found": 0.6264787752261656,
+            "gap": -0.017571329157968146,
+            "gap_interval": [
+              -0.057400012127617105,
+              0.021770943734273407
+            ],
+            "share": 1.0280477645098587,
+            "share_interval": [
+              0.9663661219912975,
+              1.0950520050400467
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.03966597077244235,
+            "gap_interval": [
+              -0.08192063628170448,
+              0.0026441826019616677
+            ],
+            "share": 0.03752927356070135,
+            "share_interval": [
+              -0.02935520492165663,
+              0.10109449042565545
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "size within a factor 1.25": {
+          "two_wheelers": 983,
+          "pictures": 629,
+          "partners": 1332,
+          "UVH-26": {
+            "found": 0.9216683621566633,
+            "partners_found": 0.8885215327229569,
+            "gap": -0.03314682943370626,
+            "gap_interval": [
+              -0.05910077253312413,
+              -0.007891969430959007
+            ],
+            "share": 1.0373056006106287,
+            "share_interval": [
+              1.0087295730234307,
+              1.0677667029075653
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "COCO": {
+            "found": 0.6174974567650051,
+            "partners_found": 0.6223465581553068,
+            "gap": 0.004849101390302013,
+            "gap_interval": [
+              -0.033750716640513115,
+              0.044462802436873665
+            ],
+            "share": 0.9922083583065435,
+            "share_interval": [
+              0.9306922694745964,
+              1.0561557170103781
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.037995930824008275,
+            "gap_interval": [
+              -0.08010036849218034,
+              0.003254510853064623
+            ],
+            "share": 0.04509724230408518,
+            "share_interval": [
+              -0.017343397063246686,
+              0.10744524892982182
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "size within a factor 1.5": {
+          "two_wheelers": 1812,
+          "pictures": 984,
+          "partners": 3044,
+          "UVH-26": {
+            "found": 0.9166666666666666,
+            "partners_found": 0.8805954132940889,
+            "gap": -0.03607125337257799,
+            "gap_interval": [
+              -0.05532826094039647,
+              -0.016613137458733496
+            ],
+            "share": 1.0409623452814096,
+            "share_interval": [
+              1.0186128132791752,
+              1.0637544934634204
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.6169977924944813,
+            "partners_found": 0.598319405024703,
+            "gap": -0.01867838746977869,
+            "gap_interval": [
+              -0.048287673283392,
+              0.011424556782579346
+            ],
+            "share": 1.0312180873842918,
+            "share_interval": [
+              0.981221248699408,
+              1.0833118068359382
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.017392865902799298,
+            "gap_interval": [
+              -0.05075674741130134,
+              0.015326134490106287
+            ],
+            "share": 0.009744257897117858,
+            "share_interval": [
+              -0.042997440883274826,
+              0.06074987808848313
+            ],
+            "verdict": "not clear"
+          }
+        },
+        "lenient matching": {
+          "two_wheelers": 1374,
+          "pictures": 805,
+          "partners": 2033,
+          "UVH-26": {
+            "found": 0.9337700145560408,
+            "partners_found": 0.8856865599223678,
+            "gap": -0.04808345463367293,
+            "gap_interval": [
+              -0.07075447264728019,
+              -0.025251186858186603
+            ],
+            "share": 1.0542894708009203,
+            "share_interval": [
+              1.0280458463129485,
+              1.0815254885950791
+            ],
+            "level": 95.0,
+            "verdict": "missed less often"
+          },
+          "COCO": {
+            "found": 0.7190684133915575,
+            "partners_found": 0.7066931794551883,
+            "gap": -0.012375233936369353,
+            "gap_interval": [
+              -0.044012017498931896,
+              0.018587212095407996
+            ],
+            "share": 1.0175114664979643,
+            "share_interval": [
+              0.9744195252289364,
+              1.0638685169707518
+            ],
+            "level": 95.0,
+            "verdict": "no large difference"
+          },
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "gap": -0.035708220697303575,
+            "gap_interval": [
+              -0.06749559055033981,
+              -0.0034626419150592656
+            ],
+            "share": 0.03677800430295597,
+            "share_interval": [
+              -0.0075008329554560015,
+              0.0794835896197364
+            ],
+            "verdict": "not clear"
+          }
+        }
+      },
+      "found": {
+        "beside a bus or truck": {
+          "two_wheelers": 4167,
+          "pictures": 1809,
+          "UVH-26": 0.8816894648428125,
+          "COCO": 0.6186705063594913,
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "value": 0.26301895848332135,
+            "interval": [
+              0.24460914673633052,
+              0.2820455334592456
+            ],
+            "verdict": "more"
+          }
+        },
+        "elsewhere": {
+          "two_wheelers": 5403,
+          "pictures": 1561,
+          "UVH-26": 0.8674810290579308,
+          "COCO": 0.5944845456228022,
+          "difference": {
+            "of": "UVH-26 minus COCO",
+            "value": 0.2729964834351286,
+            "interval": [
+              0.2560239418206508,
+              0.2905560280721324
+            ],
+            "verdict": "more"
+          }
+        }
+      },
+      "precision": {
+        "UVH-26": 0.6180938833570413,
+        "COCO": 0.7069960514326212
+      }
+    }
+  },
+  "other_detectors": {
+    "YOLO26-X": {
+      "two_wheelers": 1374,
+      "pictures": 805,
+      "partners": 2033,
+      "YOLO26-X": {
+        "found": 0.5604075691411936,
+        "partners_found": 0.5429949053857351,
+        "gap": -0.017412663755458482,
+        "gap_interval": [
+          -0.05069603466386558,
+          0.015917646530366064
+        ],
+        "share": 1.032067821599705,
+        "share_interval": [
+          0.9717434761899415,
+          1.0970390714382352
+        ],
+        "level": 95.0,
+        "verdict": "no large difference"
+      }
+    },
+    "RT-DETR-X": {
+      "two_wheelers": 1374,
+      "pictures": 805,
+      "partners": 2033,
+      "RT-DETR-X": {
+        "found": 0.7037845705967977,
+        "partners_found": 0.6900065848755805,
+        "gap": -0.013777985721216983,
+        "gap_interval": [
+          -0.050365998342951995,
+          0.02117455684179459
+        ],
+        "share": 1.0199679046884769,
+        "share_interval": [
+          0.9703099916760056,
+          1.0754725429189465
+        ],
+        "level": 95.0,
+        "verdict": "no large difference"
+      }
+    }
+  }
+}

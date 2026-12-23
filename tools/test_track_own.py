@@ -210,6 +210,28 @@ def a_lifetime_means_the_same_up_to_its_last_frame():
         assert before != after, (L, "ByteTrack no longer breaks after its extra frame: update the note")
 
 
+@test
+def setting_up_again_locks_and_rewrites_nothing():
+    """Tests run side by side and share data/ext, so a second set-up must not need git's lock or touch a file."""
+    repo = os.path.join(TMP, "repo"); os.makedirs(repo)
+    for c in ("one", "two"):
+        C._sh(f"git -C {repo} init -q && git -C {repo} -c core.hooksPath=/dev/null -c commit.gpgsign=false -c user.name=t -c user.email=t commit -q --allow-empty -m {c}")
+    now, before = (C._sh(f"git -C {repo} rev-parse {r}").strip() for r in ("HEAD", "HEAD~1"))
+    lock = os.path.join(repo, ".git", "index.lock")
+    open(lock, "w").close()                     # as if another program were in the middle of a checkout
+    C._clone("not used", now, repo)
+    os.remove(lock)
+    C._clone("not used", before, repo)
+    assert C._sh(f"git -C {repo} rev-parse HEAD").strip() == before
+    path = os.path.join(TMP, "put.py")
+    C._put(path, "x = 1\n"); os.utime(path, (1, 1))
+    C._put(path, b"x = 1\n")
+    assert os.stat(path).st_mtime == 1
+    C._put(path, "x = 2\n")
+    with open(path) as f:
+        assert f.read() == "x = 2\n"
+
+
 if __name__ == "__main__":
     w = max(len(n) for n, _ in results)
     for n, r in results:

@@ -1,0 +1,7 @@
+{
+  "device": "mps",
+  "torch": "2.16.0",
+  "ultralytics": "8.4.254",
+  "python": "3.12.15",
+  "machine": "macOS-27.4-arm64-arm-64bit"
+}

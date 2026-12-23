@@ -7,7 +7,7 @@ p23/core.py - occlusions, trackers and scores (UCS532, topic P23).
   * OURS: the hidden share (Eq. 1), occlusion events, their outcome (kept, switched, lost, untracked), the perfect
     detector ("oracle"), the controls and the intervals that resample whole videos.
 """
-import os, re, sys, io, glob, shutil, subprocess, contextlib, importlib
+import os, re, sys, io, glob, subprocess, contextlib, importlib
 from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
@@ -35,7 +35,15 @@ def _sh(cmd):
 def _clone(url, commit, dst):
     if not os.path.isdir(dst):
         _sh(f"git clone -q {url} {dst}")
-    _sh(f"git -C {dst} checkout -q {commit}")
+    if _sh(f"git -C {dst} rev-parse HEAD").strip() != commit:      # a checkout locks the folder, and the tests run side by side
+        _sh(f"git -C {dst} checkout -q {commit}")
+
+
+def _put(path, data=b""):
+    """Write a file unless it holds these bytes already: another program may be reading it."""
+    data = data.encode() if isinstance(data, str) else data
+    if not os.path.exists(path) or open(path, "rb").read() != data:
+        open(path, "wb").write(data)
 
 
 def _patch(text, old, new, what):
@@ -59,26 +67,26 @@ def setup_public_code(root="ext"):
 
     pub = f"{root}/pubcode"
     os.makedirs(f"{pub}/byte", exist_ok=True)
-    open(f"{pub}/__init__.py", "w").close()
-    open(f"{pub}/byte/__init__.py", "w").close()
+    _put(f"{pub}/__init__.py")
+    _put(f"{pub}/byte/__init__.py")
 
     # --- OC-SORT: its three tracker files are used exactly as published
     os.makedirs(f"{pub}/ocsort", exist_ok=True)
-    open(f"{pub}/ocsort/__init__.py", "w").close()
+    _put(f"{pub}/ocsort/__init__.py")
     for f in ["ocsort.py", "association.py", "kalmanfilter.py"]:
-        shutil.copy(f"{root}/OC_SORT/trackers/ocsort_tracker/{f}", f"{pub}/ocsort/{f}")
+        _put(f"{pub}/ocsort/{f}", open(f"{root}/OC_SORT/trackers/ocsort_tracker/{f}", "rb").read())
 
     # --- SORT (2016): drop the GUI backend and the image reader (only its demo uses them)
     _clone("https://github.com/abewley/sort.git", SORT_COMMIT, f"{root}/sort")
     s = open(f"{root}/sort/sort.py").read()
     s = _patch(s, "matplotlib.use('TkAgg')\n", "", "sort: no TkAgg")
     s = _patch(s, "from skimage import io\n", "", "sort: no skimage")
-    open(f"{pub}/sort_official.py", "w").write(s)
+    _put(f"{pub}/sort_official.py", s)
 
     # --- ByteTrack: copy the four tracker files out of the heavy yolox package
     src = f"{root}/ByteTrack/yolox/tracker"
     for f in ["kalman_filter.py", "basetrack.py"]:
-        shutil.copy(f"{src}/{f}", f"{pub}/byte/{f}")
+        _put(f"{pub}/byte/{f}", open(f"{src}/{f}", "rb").read())
 
     m = open(f"{src}/matching.py").read()
     m = m.replace("np.float)", "float)")                       # numpy >= 1.24
@@ -86,10 +94,10 @@ def setup_public_code(root="ext"):
                "from .iou_shim import bbox_ious\n", "matching: numpy IoU")
     m = _patch(m, "from yolox.tracker import kalman_filter\n",
                "from . import kalman_filter\n", "matching: local import")
-    open(f"{pub}/byte/matching.py", "w").write(m)
+    _put(f"{pub}/byte/matching.py", m)
 
     # Plain-numpy replacement for the compiled cython_bbox IoU (same maths).
-    open(f"{pub}/byte/iou_shim.py", "w").write(
+    _put(f"{pub}/byte/iou_shim.py",
         "import numpy as np\n"
         "def bbox_ious(a, b):\n"
         "    a = np.asarray(a, float); b = np.asarray(b, float)\n"
@@ -113,7 +121,7 @@ def setup_public_code(root="ext"):
                "        if getattr(self.args, 'no_second', False):\n"
                "            dets_second = dets_second[:0]; scores_second = scores_second[:0]\n",
                "byte: no_second switch")
-    open(f"{pub}/byte/byte_tracker.py", "w").write(b)
+    _put(f"{pub}/byte/byte_tracker.py", b)
 
     for p in [root, f"{root}/TrackEval"]:
         ap = os.path.abspath(p)

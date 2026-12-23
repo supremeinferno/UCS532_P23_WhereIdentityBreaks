@@ -39,7 +39,7 @@ Older papers that must still be cited are listed separately in Section G.
 | Work | Venue | Link | What it is | Relation to v2 | Check |
 |---|---|---|---|---|---|
 | UVH-26 (Sharma et al.) | arXiv 2025 | [2511.02563](https://arxiv.org/abs/2511.02563) | 26,646 Bengaluru CCTV images, 14 classes, released detector weights (YOLO11, RT-DETRv2). Images only, no IDs. | The Indian detector for the detection study. Its class map is now fixed in our code. Data CC BY 4.0; weights Apache-2.0 by the repository, though the file carries Ultralytics' AGPL-3.0 stamp; trained at image size 640. Both pinned to a commit with a checked sha256. The paper leaves two-wheelers and cycles out of its comparison with COCO, because COCO boxes them without the rider. Our rider rule makes that comparison possible | ✓ |
-| BMD-45 (Sharma et al.) | CVPR 2026 Findings | [2604.24419](https://arxiv.org/abs/2604.24419) | 45,986 CCTV images with the same 14 classes; detection only | The pictures of our picture test (`docs/v2_pictures_preregistration.md`). Also shows the cost of domain shift for detectors trained elsewhere. Its labels were pre-drawn by a detector and corrected by volunteers | ✓✓ |
+| BMD-45 (Sharma et al.) | CVPR 2026 Findings | [2604.24419](https://arxiv.org/abs/2604.24419) | 45,986 CCTV images with the same 14 classes; detection only | The pictures of our picture test (`docs/v2_pictures_result.md`). Also shows the cost of domain shift for detectors trained elsewhere. Its labels were pre-drawn by a detector and corrected by volunteers | ✓✓ |
 | IDD-X (Parikh et al.) | ICRA 2024 | [2404.08561](https://arxiv.org/abs/2404.08561) · [doi](https://doi.org/10.1109/ICRA57147.2024.10609989) | Car-camera clips; tracks for important objects only | Different viewpoint (from a car) | ✓✓ |
 | IDD-PeD (Bokkasam et al.) | ICRA 2025 | [2506.22111](https://arxiv.org/abs/2506.22111) · [doi](https://doi.org/10.1109/ICRA55743.2025.11128395) | Pedestrian tracks with an occlusion label on every box (car view) | The only Indian occlusion labels we found, and for pedestrians only | ✓✓ |
 | IDD-3D (Dokania et al.) | WACV 2023 | [2210.12878](https://arxiv.org/abs/2210.12878) | LiDAR plus cameras on a car; 3D tracking | Different sensor and view | ✓✓ |
@@ -97,6 +97,8 @@ Older papers that must still be cited are listed separately in Section G.
 | Work | Venue | Link | Use in v2 | Check |
 |---|---|---|---|---|
 | YOLO11 (Ultralytics, software, AGPL-3.0) | 2024 | docs.ultralytics.com/models/yolo11 | The detector, with COCO weights and with UVH-26 weights | software |
+| YOLO26 (Jocher et al., Ultralytics, AGPL-3.0) | arXiv 2026 | [2606.03748](https://arxiv.org/abs/2606.03748) | A second network in the picture test, with COCO weights | ✓ |
+| RT-DETR (Zhao et al.) | **CVPR 2024** | [2304.08069](https://arxiv.org/abs/2304.08069) · [doi](https://doi.org/10.1109/CVPR52733.2024.01605) | A third network in the picture test, with COCO weights | ✓✓ |
 | SAM 2 (Ravi et al.) | arXiv 2024 | [2408.00714](https://arxiv.org/abs/2408.00714) | Possible pre-labelling | ✓ |
 | SAM 3 (Carion et al.) | arXiv 2025 | [2511.16719](https://arxiv.org/abs/2511.16719) | Possible pre-labelling | ✓ |
 | SPAM (Cetintas et al.) | **ECCV 2024** | [2404.11426](https://arxiv.org/abs/2404.11426) | Cheaper track annotation | ✓✓ |

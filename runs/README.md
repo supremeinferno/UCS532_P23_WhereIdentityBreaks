@@ -2,6 +2,17 @@
 
 These files let you check every number without running a detector.
 
+**`v2/pictures/`: the picture test**
+
+| File | What it holds |
+|---|---|
+| `results.json` | Every number of the pre-registered analysis |
+| `report_tables.md`, `fig_gaps.png` | The same numbers as tables and as a figure |
+| `exploratory.json` | What we looked at after the result. None of it was planned |
+| `two_wheelers_640.csv.gz`, `two_wheelers_1280.csv.gz` | One row per two-wheeler: where it is, how much of it is hidden, and the score at which each detector found it |
+| `dets/` | Every box of the four detectors. `dets_sha256.txt` holds their fingerprints, taken before the analysis |
+| `prereg_hashes.txt`, `environment.json` | The stamp on the rules, and the software versions |
+
 **`v2/detstudy/`: the detection study on the public videos**
 
 | File | What it holds |
@@ -22,5 +33,4 @@ These files let you check every number without running a detector.
 | `v2/ridealong/` | Results of the idea that failed: every occlusion's outcome, survival, scores and the paired comparisons |
 | `v2/fix_check/` | Occlusions counted before and after the error fixes |
 | `v2/boxmot_bridge/` | The newer trackers against the official code |
-| `v2/pictures/` | The stamp for the picture test. Its results will come here |
 | `v2/detstudy_own/` | The stamp for the test on our own clips. Its results will come here |
