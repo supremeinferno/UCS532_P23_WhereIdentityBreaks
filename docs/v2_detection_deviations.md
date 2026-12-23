@@ -117,3 +117,17 @@ Written on 23 Dec 2026, before the stamped analysis first ran, so before any two
 If the check does not trip, nothing is drawn, and the result doc says so.
 
 The software the analysis ran with is listed in `runs/v2/detstudy/env_lock.txt`, so the run on our own clips can use the same versions.
+
+## Planned before any clip of ours existed: when the list of clips closes
+
+Written on 23 Dec 2026, before filming began and before any detector ran on a clip of ours.
+
+`docs/v2_detection_own_clips.md` §2 says every annotated clip counts, the pilot included. It does not say when the list of clips closes. Without a rule, clips could be added until the sign test passed. That is optional stopping, and it would make the p-value meaningless. The rule:
+
+1. **The list closes when the `timing` stage runs on our clips.** `timing` records the list, and `detect` refuses any other (`tools/detstudy_own.py`). The confirmatory result is the run on that list, in `runs/v2/detstudy_own/`.
+2. **The team decides when to run `timing` before seeing any detection on our clips.** Base the decision on the pilot's numbers (`tools/pilot_rate.py`): near boxes per minute tell how many clips should reach 50 near boxes. How many of those must favour the same detector is in `docs/v2_paper_skeleton.md` §5.
+3. **Clips annotated after that run go into a second run with the same code, in its own output folder.**
+   - Copy `runs/v2/detstudy_own/prereg_hashes.txt` into that folder unchanged, so every stage checks the same stamp.
+   - The second run is reported as exploratory (pre-registration §10), next to the confirmatory result.
+   - It is never pooled into the confirmatory test.
+4. **Ties.** The sign test drops clips where both detectors have exactly the same recall (`sign_test` in `p23/detstudy.py`). Counts of clips that must agree apply to untied clips.
