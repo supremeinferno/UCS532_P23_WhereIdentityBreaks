@@ -8,9 +8,12 @@ Writes
   annotate_kit/preannotations_mot.zip  boxes + track ids to upload into that task ("MOT 1.1")
   data_annotations/own_clip.json       how the frames were cut (+ the video's sha256)
 
-The boxes come from RT-DETR-L (COCO) + ByteTrack, i.e. NOT from YOLOv8, the detector
-under evaluation: if YOLOv8 seeded the ground truth, objects YOLOv8 misses would tend
-to be missing from the ground truth too, and YOLOv8 would look better than it is.
+The boxes come from RT-DETR-L (COCO) + ByteTrack, i.e. NOT from a detector under evaluation
+(v2 compares YOLO11-X with COCO weights and with UVH-26 weights): if one of them seeded the
+ground truth, objects it misses would tend to be missing from the ground truth too, and it
+would look better than it is. RT-DETR-L shares COCO's training data with one of them, so
+data/own/<clip>/clip.json records whether these pre-labels were used ("prelabels"), and the
+detection study reports clips with and without them apart (docs/v2_detection_own_clips.md).
 These boxes are only a starting point: every track must be checked by a person
 (see docs/v2_annotation_guide.md). Auto-assigned classes are a guess; auto-rickshaws,
 e-rickshaws, LCVs, mini-buses and animals are never auto-labelled (COCO has no such classes).
