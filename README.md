@@ -73,7 +73,7 @@ python tools/detstudy_figure.py
 **4. Repeat the analysis on the public videos** (15 GB to download; no GPU needed, because the detectors' boxes are saved here)
 
 ```bash
-python tools/get_data.py                  # the videos and both detectors, every file checked
+python tools/get_data.py                  # download and check everything
 python tools/detstudy_run.py prepare      # unpack the videos
 python tools/detstudy_run.py analyse      # about 8 minutes
 ```
