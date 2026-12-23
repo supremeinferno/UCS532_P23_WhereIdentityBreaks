@@ -6,7 +6,8 @@ Written on 23 Dec 2026, before any clip of ours existed. The FastTracker protoco
 - `tools/track_own.py` runs the evaluation;
 - `tools/own_events.py` holds the event and target rules, shared with the pilot tool (`tools/pilot_rate.py`) and the dataset table, so their counts cannot drift apart;
 - `tools/test_track_own.py` tests them on the shared made-up clip;
-- `tools/boxmot_job.py` and `tools/boxmot_run.py` run the 2023+ trackers from BoxMOT in their own environment (Section 6), and `tools/test_boxmot.py` tests them.
+- `tools/boxmot_job.py` and `tools/boxmot_run.py` run the 2023+ trackers from BoxMOT in their own environment (Section 6), and `tools/test_boxmot.py` tests them;
+- `tools/track_own_pairs.py` makes the paired comparisons (Section 8), and `tools/test_track_own_pairs.py` tests it.
 
 ## 1. Clips and frames
 
@@ -97,7 +98,14 @@ Image size 1280 is not used for tracking, because both detectors were trained at
 - **Intervals:**
   - for each survival figure, a clip-level cluster bootstrap: 10,000 resamples, seed 0 (`survival.csv`);
   - per-clip results shown next to pooled ones.
-- **Paired comparisons** come later, in the analysis script, with no change to these rules:
+- **Paired comparisons** (`tools/track_own_pairs.py`, `pairs.csv`). The list was fixed on 23 Dec 2026, before any clip of ours existed. All are at the 1 s lifetime, once over all events and once over target events:
+  - each tracker against SORT, on the same input;
+  - OC-SORT against ByteTrack, on the same input;
+  - UVH-26 vehicles against COCO vehicles, for each tracker;
+  - with ReID against without, for the trackers that run both ways;
+  - every comparison with ByteTrack a second time with "ByteTrack (exact)" (Section 6).
+- **How each pair is computed:**
+  - an event counts only if both runs track the object when it starts. The events that either run does not track are reported next to it;
   - a paired clip bootstrap that resamples the same clips for both runs (`core.fast_cluster_boot` with `kept_b`);
   - an exact binomial test on the discordant pairs (`scipy.stats.binomtest`). `core.mcnemar` is not used, because it switches to a chi-squared test at 25 or more discordant pairs;
   - both shown as descriptive, because events in one clip are not independent.
