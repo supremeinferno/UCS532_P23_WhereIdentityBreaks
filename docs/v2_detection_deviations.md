@@ -82,3 +82,38 @@ All 7 study videos peak at shift 0, and none of their ranges goes beyond ±1 fra
   - It first checks that, with the stretch kept, it reproduces the stamped `results.json`.
 
 **Status.** Approved by the team on 23 Dec 2026. It was recorded and merged before any detector ran on the study videos with two-wheeler classes switched on.
+
+## Planned before the analysis ran: if the mostly-hidden check trips
+
+Written on 23 Dec 2026, before the stamped analysis first ran, so before any two-wheeler result existed.
+
+**What is open.** The pre-registration (Section 7) says that if recall on mostly hidden boxes is above 0.3, "we look for an alignment or matching error before reporting anything else". It does not say how to look, or what follows if neither is found. This section fixes both before the number is known.
+
+**Why the check could trip with no error at all.**
+- Eq. 1 calls a box hidden when boxes with a lower bottom edge cover it. Where a bus is seen from an angle, its bottom edge can be lower in the image while a two-wheeler is in front of it or beside it.
+- FastTracker keeps boxes on hidden objects.
+- Either way, a detector can find a two-wheeler that Eq. 1 calls mostly hidden.
+
+**The procedure.**
+1. **Trigger.** The higher of the two detectors' recalls on mostly hidden boxes is above 0.3, at image size 640 and score 0.25 (`check_mostly_hidden` in `results.json`).
+2. **Sample.** From the mostly hidden boxes in evaluated frames that either detector matched at 0.25: 30 drawn at random with seed 0, or all of them if there are fewer.
+3. **Pictures.** `tools/detstudy_mostly_hidden.py` draws each box with its Eq. 1 occluder, the other ground-truth boxes, and both detectors' two-wheeler detections (and COCO's person detections) scoring 0.25 or more.
+4. **Categories.** Each box goes in exactly one:
+   - *depth-order error:* the two-wheeler is in front of or beside its Eq. 1 occluder, so it is not really hidden;
+   - *alignment error:* the ground-truth boxes are off the objects in that frame;
+   - *matching or code error:* the matched detection is not on this two-wheeler;
+   - *other:* for example, it really is mostly hidden and a detector found the visible part.
+
+   Claude sorts them first. A team member checks the sorting before the result is final.
+5. **What follows.**
+   - Only a matching or code error, or an alignment error, changes any number:
+     - a code error is fixed;
+     - a video with an alignment error is left out, as the pre-registration's Section 4 says for a video that fails its frame check.
+
+     Either one is reported as a deviation, with the numbers before and after.
+   - Depth-order errors go into Limits, with their share in the sample.
+   - Everything else is reported unchanged, together with the outcome of this check.
+
+If the check does not trip, nothing is drawn, and the result doc says so.
+
+The software the analysis ran with is listed in `runs/v2/detstudy/env_lock.txt`, so the run on our own clips can use the same versions.
