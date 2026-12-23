@@ -8,6 +8,7 @@ road user (person, bicycle, motorbike, small electric vehicle) hidden by a bus, 
 Main measure: the last ID in the 3 seconds before hiding equals the first ID in the 3 seconds after.
 Strict measure (the one used in our earlier tests): the same with 5 frames on each side.
 
+OC-SORT runs with two score limits, three memory lengths, and without and with its option for low-score boxes ("low").
 Fairness: the rule used on a video is learned from the other 11 videos only, and never from a target event.
 All boxes are the same for every tracker (YOLOv8m, results/detections/traffic). The memory length of ours
 (30 or 90 frames) and the best setting of OC-SORT are chosen on the events that are NOT target events.
@@ -172,11 +173,13 @@ def trackers(s, dets, boxes, lives, rules, lk):
     size, frames = (s.height, s.width), lambda L: int(round(L * s.fps / 30))
     plain = {f: d[:, :5] for f, d in dets.items()}
     arms = {n: (lambda t=t, L=L: C.run_ocsort(plain, 1, s.n_frames, frames(L), t, size=size)) for n, (t, L) in OFFICIAL.items()}
+    for n, (t, L) in OFFICIAL.items():                                   # the same code with its option for low-score boxes
+        arms[f"{n} low"] = lambda t=t, L=L: W.run(dets, 1, s.n_frames, s.fps, size, life=frames(L), det_thresh=t, at_once=False)[0]
     path = f"{ROOT}/runs/v2/waiting/public/{s.name}.csv.gz"              # from tools/waiting_public.py
     if boxes == "yolov8" and os.path.exists(path):
         for k, d in pd.read_csv(path).groupby("tracker"):
             arms[k] = lambda d=d[["frame", "id", "x", "y", "w", "h", "score"]].values: d
-    ours = lambda L, **kw: W.run(dets, 1, s.n_frames, s.fps, size, life=frames(L), **kw)[0]
+    ours = lambda L, **kw: W.run(dets, 1, s.n_frames, s.fps, size, life=frames(L), **kw)
     for L in lives:
         arms[f"ours L{L}, no re-match"] = lambda L=L: ours(L)
         arms[f"ours L{L}, place only"] = lambda L=L: ours(L, rule=rules[L, "place"])
@@ -194,17 +197,32 @@ def track(a):
     arms = trackers(s, dets, boxes, lives, rules, lk)
     if top is not None:
         rule = rules[max(lives), "all"]
-        arms = {f"{n} + waiting list": (lambda f=arms[n]: W.on_top(f(), dets, s.fps, rule=rule, looks=lk)[0]) for n in top}
-    rows = []
+        arms = {f"{n} + waiting list": (lambda f=arms[n]: W.on_top(f(), dets, s.fps, rule=rule, looks=lk)) for n in top}
+    rows, given = [], []
     for arm, fn in arms.items():
         trk = fn()
+        trk, w = trk if isinstance(trk, tuple) else (trk, None)
         C.write_tracks_for_trackeval(trk, s, arm.replace(" ", "_"), te)
         m = C.match_frames(s.gt, trk)
         for r in ev.itertuples():
             rows.append((name, arm, r.gt_id, r.cls, r.start, r.end, r.target,
                          before_after(m, r.gt_id, r.start, r.end, int(3 * s.fps)), C.outcome(m, r.gt_id, r.start, r.end)))
+        given += [(name, arm, *x) for x in judge(w.links, m)] if w else []
     keep(lk, s, cache)
-    return pd.DataFrame(rows, columns="seq arm gt_id cls start end target kept_3s strict".split()), (name, s.n_frames)
+    return (pd.DataFrame(rows, columns="seq arm gt_id cls start end target kept_3s strict".split()), (name, s.n_frames),
+            pd.DataFrame(given, columns="seq arm frame id last first truth_old truth_new".split()))
+
+
+def judge(links, match):
+    """For every identity that the list gave back: the true road user it was on before, and the one it is on after
+    (-1: nobody in the ground truth)."""
+    on = {}
+    for f, m in sorted(match.items()):
+        for g, i in m.items():
+            on.setdefault(i, []).append((f, g))
+    most = lambda v: max(set(v), key=v.count) if v else -1
+    return [(f, i, last, first, most([g for t, g in on.get(i, []) if t <= last][-10:]), most([g for t, g in on.get(i, []) if t >= f][:10]))
+            for f, i, last, first in links]
 
 
 def family(arm):
@@ -257,7 +275,10 @@ def main():
         res = pool.map(track, jobs(None), chunksize=1)
         E = pd.concat([r[0] for r in res], ignore_index=True)
         chosen = best_settings(E)
-        E = pd.concat([E] + [r[0] for r in pool.map(track, jobs(list(chosen.values())), chunksize=1)], ignore_index=True)
+        more = pool.map(track, jobs(list(chosen.values())), chunksize=1)
+        E = pd.concat([E] + [r[0] for r in more], ignore_index=True)
+        G = pd.concat([r[2] for r in res + more], ignore_index=True)
+        G.to_csv(f"{a.out}/given_back.csv.gz", index=False)
         E.to_csv(f"{a.out}/events.csv.gz", index=False)
         arms = list(E.arm.unique())
         seqs = [r[1] for r in res]
@@ -277,6 +298,9 @@ def main():
                        target_strict=int((t.strict == "kept").sum()), other=len(o), other_kept=int((o.kept_3s == "kept").sum()),
                        other_strict=int((o.strict == "kept").sum()),
                        **{k: round(float(al.loc[x, k]), 2) for k in ("HOTA", "IDF1", "MOTA")}, IDSW=int(al.loc[x, "IDSW"]))
+    G = G[(G.truth_old >= 0) & (G.truth_new >= 0)].assign(right=lambda d: d.truth_old == d.truth_new)
+    for x, d in G.groupby("arm"):
+        rows[x].update(given_back_right=int(d.right.sum()), given_back_wrong=int((~d.right).sum()))
     chosen["ours"] = max((f"ours L{L}" for L in a.lives), key=lambda x: rows[x]["other_kept"])
     with open(f"{a.out}/results.json", "w") as f:
         json.dump(dict(boxes=a.boxes, videos=len(names), chosen=chosen, arms=rows, rule=final), f, indent=1)

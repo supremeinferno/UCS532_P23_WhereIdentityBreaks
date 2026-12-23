@@ -6,7 +6,7 @@
   "Deep OC-SORT": "Deep OC-SORT 3s",
   "FastTracker": "FastTracker t0.3 L90",
   "Hybrid-SORT": "Hybrid-SORT 3s",
-  "OC-SORT": "OC-SORT t0.3 L90",
+  "OC-SORT": "OC-SORT t0.5 L90 low",
   "StrongSORT": "StrongSORT 3s",
   "ours": "ours L90"
  },
@@ -100,6 +100,96 @@
    "IDF1": 59.8,
    "MOTA": 47.41,
    "IDSW": 1381
+  },
+  "OC-SORT t0.5 L30 low": {
+   "target": 64,
+   "target_kept": 11,
+   "target_switched": 33,
+   "target_lost": 3,
+   "target_untracked": 17,
+   "target_strict": 8,
+   "other": 929,
+   "other_kept": 457,
+   "other_strict": 402,
+   "HOTA": 53.05,
+   "IDF1": 62.38,
+   "MOTA": 49.66,
+   "IDSW": 891
+  },
+  "OC-SORT t0.5 L90 low": {
+   "target": 64,
+   "target_kept": 29,
+   "target_switched": 17,
+   "target_lost": 2,
+   "target_untracked": 16,
+   "target_strict": 19,
+   "other": 929,
+   "other_kept": 473,
+   "other_strict": 410,
+   "HOTA": 53.23,
+   "IDF1": 62.94,
+   "MOTA": 49.85,
+   "IDSW": 958
+  },
+  "OC-SORT t0.5 L300 low": {
+   "target": 64,
+   "target_kept": 29,
+   "target_switched": 17,
+   "target_lost": 3,
+   "target_untracked": 15,
+   "target_strict": 19,
+   "other": 929,
+   "other_kept": 471,
+   "other_strict": 409,
+   "HOTA": 53.12,
+   "IDF1": 62.83,
+   "MOTA": 49.65,
+   "IDSW": 1040
+  },
+  "OC-SORT t0.3 L30 low": {
+   "target": 64,
+   "target_kept": 11,
+   "target_switched": 36,
+   "target_lost": 2,
+   "target_untracked": 15,
+   "target_strict": 7,
+   "other": 929,
+   "other_kept": 457,
+   "other_strict": 402,
+   "HOTA": 53.81,
+   "IDF1": 63.14,
+   "MOTA": 51.83,
+   "IDSW": 1886
+  },
+  "OC-SORT t0.3 L90 low": {
+   "target": 64,
+   "target_kept": 29,
+   "target_switched": 19,
+   "target_lost": 1,
+   "target_untracked": 15,
+   "target_strict": 19,
+   "other": 929,
+   "other_kept": 468,
+   "other_strict": 409,
+   "HOTA": 54.03,
+   "IDF1": 63.93,
+   "MOTA": 51.61,
+   "IDSW": 1948
+  },
+  "OC-SORT t0.3 L300 low": {
+   "target": 64,
+   "target_kept": 29,
+   "target_switched": 19,
+   "target_lost": 2,
+   "target_untracked": 14,
+   "target_strict": 19,
+   "other": 929,
+   "other_kept": 469,
+   "other_strict": 409,
+   "HOTA": 53.98,
+   "IDF1": 63.81,
+   "MOTA": 51.39,
+   "IDSW": 2004
   },
   "BoostTrack++ 1s": {
    "target": 64,
@@ -339,7 +429,9 @@
    "HOTA": 53.63,
    "IDF1": 63.2,
    "MOTA": 49.8,
-   "IDSW": 1039
+   "IDSW": 1039,
+   "given_back_right": 48,
+   "given_back_wrong": 25
   },
   "ours L30": {
    "target": 64,
@@ -354,7 +446,9 @@
    "HOTA": 54.11,
    "IDF1": 63.96,
    "MOTA": 49.79,
-   "IDSW": 996
+   "IDSW": 996,
+   "given_back_right": 92,
+   "given_back_wrong": 21
   },
   "ours L90, no re-match": {
    "target": 64,
@@ -384,7 +478,9 @@
    "HOTA": 53.57,
    "IDF1": 63.37,
    "MOTA": 49.97,
-   "IDSW": 1214
+   "IDSW": 1214,
+   "given_back_right": 18,
+   "given_back_wrong": 20
   },
   "ours L90": {
    "target": 64,
@@ -399,7 +495,9 @@
    "HOTA": 53.99,
    "IDF1": 63.75,
    "MOTA": 49.85,
-   "IDSW": 1180
+   "IDSW": 1180,
+   "given_back_right": 51,
+   "given_back_wrong": 16
   },
   "BoostTrack++ 3s + waiting list": {
    "target": 64,
@@ -414,7 +512,9 @@
    "HOTA": 49.16,
    "IDF1": 57.76,
    "MOTA": 42.0,
-   "IDSW": 310
+   "IDSW": 310,
+   "given_back_right": 155,
+   "given_back_wrong": 47
   },
   "Deep OC-SORT 3s + waiting list": {
    "target": 64,
@@ -429,7 +529,9 @@
    "HOTA": 46.95,
    "IDF1": 54.18,
    "MOTA": 39.18,
-   "IDSW": 392
+   "IDSW": 392,
+   "given_back_right": 157,
+   "given_back_wrong": 46
   },
   "FastTracker t0.3 L90 + waiting list": {
    "target": 64,
@@ -444,7 +546,9 @@
    "HOTA": 52.75,
    "IDF1": 62.53,
    "MOTA": 49.28,
-   "IDSW": 1084
+   "IDSW": 1084,
+   "given_back_right": 197,
+   "given_back_wrong": 97
   },
   "Hybrid-SORT 3s + waiting list": {
    "target": 64,
@@ -459,22 +563,26 @@
    "HOTA": 50.22,
    "IDF1": 57.66,
    "MOTA": 45.27,
-   "IDSW": 1326
+   "IDSW": 1326,
+   "given_back_right": 15,
+   "given_back_wrong": 3
   },
-  "OC-SORT t0.3 L90 + waiting list": {
+  "OC-SORT t0.5 L90 low + waiting list": {
    "target": 64,
-   "target_kept": 35,
-   "target_switched": 10,
-   "target_lost": 4,
-   "target_untracked": 15,
+   "target_kept": 34,
+   "target_switched": 12,
+   "target_lost": 2,
+   "target_untracked": 16,
    "target_strict": 22,
    "other": 929,
-   "other_kept": 473,
-   "other_strict": 371,
-   "HOTA": 51.4,
-   "IDF1": 60.83,
-   "MOTA": 47.45,
-   "IDSW": 1155
+   "other_kept": 497,
+   "other_strict": 430,
+   "HOTA": 53.89,
+   "IDF1": 63.87,
+   "MOTA": 49.86,
+   "IDSW": 876,
+   "given_back_right": 84,
+   "given_back_wrong": 23
   },
   "StrongSORT 3s + waiting list": {
    "target": 64,
@@ -489,7 +597,9 @@
    "HOTA": 43.25,
    "IDF1": 48.28,
    "MOTA": 34.81,
-   "IDSW": 1064
+   "IDSW": 1064,
+   "given_back_right": 219,
+   "given_back_wrong": 49
   }
  },
  "rule": {

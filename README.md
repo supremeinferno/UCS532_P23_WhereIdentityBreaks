@@ -32,22 +32,25 @@ The waiting list and the re-match are ours. The detector and the tracker are pub
 | + our waiting list | 30 | 391 | 54.2 | 47.0 | 392 |
 | FastTracker (arXiv 2025) | 29 | 388 | 61.2 | 52.2 | 1,259 |
 | + our waiting list | 34 | 425 | 62.5 | 52.8 | 1,084 |
-| OC-SORT (CVPR 2023) | 29 | 442 | 59.5 | 50.6 | 1,407 |
-| + our waiting list | 35 | 473 | 60.8 | 51.4 | 1,155 |
+| OC-SORT (CVPR 2023) | 29 | 473 | 62.9 | 53.2 | 958 |
+| + our waiting list | 34 | 497 | 63.9 | 53.9 | 876 |
 | Hybrid-SORT (AAAI 2024) | 30 | 493 | 57.5 | 50.2 | 1,338 |
 | + our waiting list | 30 | 493 | 57.7 | 50.2 | 1,326 |
 | **Ours** | 35 | 506 | 63.8 | 54.0 | 1,180 |
 
-On top of the six trackers, the list saved 40 identities behind a bus or truck and lost none that the tracker alone had kept. With OC-SORT and two small changes it makes our own tracker, which has the best HOTA and IDF1 of all. ([result, and what it does not show](docs/v2_tracker_result.md), [code](p23/waiting.py))
+*Kept* means that the last identity in the 3 seconds before hiding is the first one in the 3 seconds after. By our older and stricter measure, 5 frames on each side, ours kept 23 and OC-SORT 19.
+
+On top of the six trackers, the list saved 39 identities behind a bus or truck and lost none that the tracker alone had kept. These are the same 64 cases seen through six trackers, 0 to 12 for each. Our own tracker is OC-SORT with the list, and it shows a known road user again at once. ([result, and what it does not show](docs/v2_tracker_result.md), [code](p23/waiting.py))
 
 ![Identities kept by six trackers, alone and with the waiting list](runs/v2/waiting/fig_kept.png)
 
 *Each row is one tracker. Grey: alone. Blue: with our waiting list. The numbers are identities kept.*
 
-Three limits matter most:
+Four limits matter most:
 
-- **64 cases are few.** Against OC-SORT and FastTracker alone, ours kept 9 that they lost and lost 3 that they kept, which could still be chance. In the 929 other occlusions the lead is clear.
-- **39 of the 64 hardly moved,** because they were waiting or parked. Those are easier.
+- **64 cases are few.** Ours kept 6 more than OC-SORT and lost none. Against FastTracker it kept 9 more and lost 3, which could still be chance.
+- **39 of the 64 hardly moved,** because they were waiting or parked. Among them are 23 of the 26 two-wheelers, so the test says little about two-wheelers that ride.
+- **The scores for tracking as a whole move little:** the list adds 0 to 2 points of HOTA. Ours also has more identity switches than OC-SORT alone (1,180 against 958), because it shows a road user again at once.
 - **Hybrid-SORT keeps almost as many identities.** Ours is ahead of it in HOTA and IDF1.
 
 ## Second result: beside a bus is not the problem
@@ -78,7 +81,7 @@ So the question moves from *beside* the bus to *behind* it. That is where the ad
 
 Three earlier findings come from the same 12 public videos, FastTracker-MOT (2025).
 
-1. **Most of these road users are lost before they are hidden.** A pedestrian, cycle or two-wheeler passed behind a bus or truck 64 times. In 37 of those, the tracker had no track of it beforehand, and in 31 of the 37 that was because the detector had missed it or was unsure of it. This finding is exploratory. ([details](docs/v2_ridealong_result.md))
+1. **Most of these road users are lost before they are hidden.** A pedestrian, cycle or two-wheeler passed behind a bus or truck 64 times. In 37 of those, the tracker had no track of it in the 5 frames before, and in 31 of the 37 that was because the detector had missed it or was unsure of it. This finding is exploratory. ([details](docs/v2_ridealong_result.md))
 2. **Carrying a hidden track along with the bus does not help.** The basic idea goes back to Huang and Essa (CVPR 2005); we built our own version of it. In a test whose rules were fixed in advance, it kept 9 of 27 identities and the plain tracker kept 16. We dropped it and report it as a negative result. ([details](docs/v2_ridealong_result.md))
 3. **Does a detector trained on Indian traffic find more two-wheelers near buses and trucks?** <!-- one-line result -->In a first look at the 3 videos that have enough of them (10 two-wheelers), the detector trained on Indian traffic (UVH-26) found 31.6% of the boxes near a bus or truck, and the same detector trained on everyday photos (COCO) found 11.1%. UVH-26 was higher in 3 of the 3 videos, and COCO in 0. Precision was 23.5% for UVH-26 and 35.0% for COCO. So few videos cannot settle the question.<!-- end --> By the rule fixed in advance, this counts as "no clear difference". The Indian detector's lower precision alone would have ruled out a win, even with more videos. ([details](docs/v2_detection_result.md))
 
@@ -145,14 +148,14 @@ diff runs/my_check/results.json runs/v2/pictures/results.json # prints nothing: 
 python tools/get_data.py                  # download and check everything
 python tools/detstudy_run.py prepare      # unpack the videos
 python tools/detstudy_run.py analyse      # about 8 minutes
-python tools/waiting_test.py              # the tracker test, about 15 minutes
+python tools/waiting_test.py --out runs/my_check_tracker      # the tracker test, about 10 minutes
 ```
 
 To run the detectors on the videos again as well, delete `runs/v2/detstudy/dets` and run the `timing` and `detect` stages first (about 3 hours on an Apple M4). Every tool states its commands at the top of its file.
 
 ## How the results are protected
 
-- **Rules first.** The question, the data and the decision rule are written down and hash-stamped before a test runs. For the picture test and the detection study, merge commits signed by GitHub show this order, and the code refuses to run if a rule has changed. For the bus idea (finding 2), the rules and the result were first committed together, so only our own time stamps show it.
+- **Rules first, except for the tracker.** The tracker test had no rules fixed beforehand, so it is exploratory. For the other tests, the question, the data and the decision rule were written down and hash-stamped before the test ran. For the picture test and the detection study, merge commits signed by GitHub show this order, and the code refuses to run if a rule has changed. For the bus idea (finding 2), the rules and the result were first committed together, so only our own time stamps show it.
 - **What we had seen before.** On the public videos the detection study was not blind. Version 1 had already run an older detector on them, and what it missed there led to the question. Our own clips will be the clean test: none has been filmed yet, so no detector has seen one ([details](docs/v2_detection_deviations.md)). For the picture test, Section 2 of its [rules](docs/v2_pictures_preregistration.md) lists what we had seen.
 - **Labels.** Every result is marked as pre-registered or exploratory (looked at afterwards).
 - **Controls.** A perfect tracker must score 100, and one swapped identity must show up as exactly two switches in each video.

@@ -41,6 +41,18 @@ def table(J):
     return "\n".join(out)
 
 
+def parts(J):
+    """What each part of our tracker adds, starting from the public OC-SORT with the same score limit and memory."""
+    A, ours = J["arms"], J["chosen"]["ours"]
+    base = f"OC-SORT t0.5 {ours.split()[1]}"
+    line = lambda name, v: f"| {name} | {v['target_kept']} | {v['other_kept']} | {v['IDF1']:.1f} | {v['HOTA']:.1f} |"
+    return "\n".join(["| Step | Kept behind a bus or truck | Kept in other occlusions | IDF1 | HOTA |", "|---|---|---|---|---|",
+                      line("OC-SORT", A[base]), line("+ its own option for low-score boxes", A[f"{base} low"]),
+                      line("+ known road users shown again at once", A[f"{ours}, no re-match"]),
+                      line("+ waiting list, by place, size and time", A[f"{ours}, place only"]),
+                      line("+ look = **ours**", A[ours])])
+
+
 def main():
     with open(os.path.join(OUT, "results.json")) as f:
         J = json.load(f)
@@ -76,7 +88,7 @@ def main():
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     for e in ("png", "pdf"):
         fig.savefig(os.path.join(OUT, f"fig_kept.{e}"), dpi=200, metadata={"CreationDate": None} if e == "pdf" else None)
-    print(table(J))
+    print(table(J), parts(J), sep="\n\n")
 
 
 if __name__ == "__main__":

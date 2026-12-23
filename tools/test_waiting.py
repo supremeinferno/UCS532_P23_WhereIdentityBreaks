@@ -55,9 +55,16 @@ def ids(trk, d, f, row=1):
 
 @test
 def without_our_parts_it_is_the_public_tracker():
-    for low, thr in ((False, 0.5), (False, 0.3)):
+    from pubcode.ocsort import ocsort as O
+    for low, thr in ((False, 0.5), (False, 0.3), (True, 0.5)):
         d = scene(others=6)
         a = C.run_ocsort({f: x[:, :5] for f, x in d.items()}, 1, 200, 90, thr, size=SIZE)
+        if low:                                           # the official code with its option for low-score boxes
+            t = O.OCSort(det_thresh=thr, max_age=90, min_hits=3, iou_threshold=0.3, delta_t=3, inertia=0.2, use_byte=True)
+            b = [np.c_[np.full(len(x), f), x[:, 4], x[:, :2], x[:, 2:4] - x[:, :2], np.ones(len(x))]
+                 for f in d for x in [t.update(d[f][:, :5].copy(), SIZE, SIZE)] if len(x)]
+            assert len(np.concatenate(b)) > len(a)
+            a = np.concatenate(b)
         b, _ = W.run(d, 1, 200, FPS, SIZE, life=90, det_thresh=thr, low_boxes=low, at_once=False)
         key = lambda t: t[np.lexsort((t[:, 2], t[:, 0]))]
         a, b = key(a), key(b)
@@ -165,6 +172,12 @@ def the_measure_counts_right():
 
 
 @test
+def identities_given_back_are_judged():
+    m = {f: {7: 1, 8: 2} for f in range(1, 50)} | {f: {7: 1, 9: 2} for f in range(80, 100)}
+    assert T.judge([(80, 1, 49, 78), (80, 2, 49, 78), (80, 3, 49, 78)], m) == [(80, 1, 49, 78, 7, 7), (80, 2, 49, 78, 8, 9), (80, 3, 49, 78, -1, -1)]
+
+
+@test
 def boxes_of_several_detectors_are_joined():
     b = np.array([[0, 0, 10, 20, .5, 0], [0, 0, 10, 19, .9, 0], [0, 0, 10, 20, .4, 1], [50, 0, 90, 40, .6, 2], [50, 0, 90, 41, .7, 7]], float)
     j = T.join(b)
@@ -197,6 +210,9 @@ def the_documents_quote_the_saved_results():
     pairs = [(b, a) for _, a, b in F.rows(J) if a]
     gain = {t: np.sum([count(b, a, t) for b, a in pairs], axis=0) for t in (True, False)}
     page, doc = read("README.md"), read("docs/v2_tracker_result.md")
+    best = J["arms"][J["chosen"]["OC-SORT"]]
+    assert f"Ours kept {J['arms'][J['chosen']['ours']]['target_kept'] - best['target_kept']} more than OC-SORT and lost none" in page
+    assert count(J["chosen"]["ours"], J["chosen"]["OC-SORT"], True)[1] == 0
     for text in (page, doc):
         assert F.table(J) in text
         assert f"saved {gain[True][0]} identities behind a bus or truck and lost {gain[True][1] or 'none'}" in text
@@ -206,6 +222,9 @@ def the_documents_quote_the_saved_results():
         x, y = count(ours, a, True)
         assert f"| {name} | {x} | {y} | {J['arms'][a]['target_strict']} |" in doc, (name, x, y)
     A = J["arms"][ours]
+    assert F.parts(J) in doc
+    assert f"{A['given_back_right']} to the right road user and {A['given_back_wrong']} to a wrong one" in doc
+    assert f"ours kept {A['target_strict']} and OC-SORT {J['arms'][J['chosen']['OC-SORT']]['target_strict']}" in page
     assert f"{A['target_untracked']} had no identity" in doc and f"{A['target_switched']} came out with another one" in doc
 
 
