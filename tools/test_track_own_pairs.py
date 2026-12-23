@@ -81,7 +81,8 @@ def other_lifetimes_and_empty_groups_are_left_out():
     E = pd.concat([table({("oracle", "SORT"): {"a": "l"}, ("oracle", "OC-SORT"): {"a": "k"}}),
                    table({("oracle", "SORT"): {"a": "k"}, ("oracle", "OC-SORT"): {"a": "l"}}, life=3.0)])
     T = P.pairs(E)                                                      # one occlusion, not a target
-    assert len(T) == 1 and T.iloc[0].only_a_keeps == 1, T
+    r = T.iloc[0]
+    assert len(T) == 1 and (r.occlusions, r.only_a_keeps, r.only_b_keeps) == (1, 1, 0), T
     none = P.pairs(table({("oracle", "SORT"): {"a": "u"}, ("oracle", "OC-SORT"): {"a": "k"}}))
     assert none.iloc[0].pairs == 0 and "diff" not in none
 

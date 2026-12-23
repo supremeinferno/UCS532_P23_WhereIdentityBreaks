@@ -15,6 +15,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import track_own as T                           # noqa: E402
+import track_own_pairs as PAIRS                 # noqa: E402
 import occluder_sheet as OS                     # noqa: E402
 from p23 import core as C                       # noqa: E402
 from cvat_fixtures import scenario, write_xml   # noqa: E402
@@ -118,6 +119,11 @@ def the_whole_run_on_the_oracle():
     for f in ("trackeval.csv", "events.csv", "survival.csv", "checks.json"):
         assert os.path.exists(os.path.join(out, f)), f
     assert json.load(open(os.path.join(out, "checks.json")))["events_from"].startswith("people")
+    p = PAIRS.main(["--run", out])                              # the paired comparisons read this very file
+    assert len(p) == 5 * 2 and set(p.kind) == {"tracker"} and (p.occlusions == p.events.map({"all": 2, "target": 1})).all(), p
+    kept = {t: (g.outcome == "kept").to_numpy() for t, g in E.groupby("tracker")}
+    for r in p[(p.events == "all") & (p.untracked_a + p.untracked_b == 0)].itertuples():
+        assert np.isclose(r.diff, kept[r.a].mean() - kept[r.b].mean()), r
 
 
 @test
