@@ -1,0 +1,89 @@
+"""
+tools/own_events.py - the occlusions of one of our clips that count, and which of them are targets
+(docs/v2_protocol_own_clips.md, Sections 3-4).
+
+One function, shared by the pilot tool (R), the dataset table and the tracking evaluation, so that the
+three can never count differently. The events are the occluder sheet's (tools/occluder_sheet.py), and
+people's answers on the filled-in sheet decide which count and what hid them.
+"""
+import os, sys
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from p23 import core as C                       # noqa: E402
+import occluder_sheet as OS                     # noqa: E402
+from agreement import norm, code_occluders      # noqa: E402
+
+SMALL, LARGE = ("pedestrian", "cycle", "two-wheeler"), ("bus", "truck", "mini-bus")
+NOT_AN_ID = "not an ID in the export"
+COLUMNS = ["track", "first", "last", "occluder", "from_code", "hidden", "occluder_label", "target"]
+
+
+def labels(seq):
+    """Our track ID -> its label."""
+    out = {}
+    for i, c in zip(seq.gt_all.id, seq.gt_all.cls):
+        out.setdefault(int(i), seq.class_names.get(int(c), str(c)))
+    return out
+
+
+def occlusions(seq, sheet=None):
+    """The occlusions that count: one row each, with track, first and last frame (our numbering), the
+    occluder (an ID, 'scene' or 'unknown'), whether the code's list has it (from_code), the hidden and
+    occluder labels, and whether it is a target (a small road user hidden by a large vehicle).
+
+    seq    from occluder_sheet.load_clip (scene_hidden counts as hidden, Eq. 1 added)
+    sheet  the filled-in <clip>_events.csv, or None for the code's own events and Eq. 1 occluders
+
+    Also returns counts of the sheet rows that do not count, and why: no_verdict, box_error,
+    not_hidden, other_verdict (a word the guide does not use), unreadable (an 'occlusion' row without
+    a track or frame number), unknown_id (a track or occluder ID that is not in the export) and
+    in_ignore_region (a row people added whose object enters an ignore region during it: dropped, as the
+    code drops its own such events).
+    """
+    lab = labels(seq)
+    code = {(int(e["track"]), int(e["first_frame"]), int(e["last_frame"])) for e in OS.find_events(seq)}
+    n = dict(no_verdict=0, box_error=0, not_hidden=0, other_verdict=0, unreadable=0, unknown_id=0, in_ignore_region=0)
+    rows = []
+    if sheet is None:
+        guess = code_occluders(seq)
+        for t, f0, f1 in sorted(code, key=lambda k: (k[1], k[0])):
+            rows.append(dict(track=t, first=f0, last=f1, occluder=guess.get((str(t), str(f0), str(f1)), "scene")))
+    else:
+        for r in OS.read_sheet(sheet):
+            v = norm(r.get("verdict"))
+            if v != "occlusion":
+                key = {"": "no_verdict", "box error": "box_error", "not hidden": "not_hidden"}.get(v, "other_verdict")
+                n[key] += 1
+                continue
+            t, f0, f1 = (norm(r.get(k)) for k in ("track", "first_frame", "last_frame"))
+            if not (t.isdigit() and f0.isdigit() and f1.isdigit()):
+                n["unreadable"] += 1
+                continue
+            rows.append(dict(track=int(t), first=int(f0), last=int(f1), occluder=norm(r.get("occluder_id")) or "unknown"))
+    df = pd.DataFrame(rows, columns=["track", "first", "last", "occluder"])
+    df["from_code"] = [(int(a), int(b), int(c)) in code for a, b, c in zip(df.track, df["first"], df["last"])]
+    ign = [not fc and _touches_ignore(seq, t, a, b) for t, a, b, fc in zip(df.track, df["first"], df["last"], df.from_code)]
+    n["in_ignore_region"] = int(sum(ign))
+    df = df[~pd.Series(ign, index=df.index, dtype=bool)].reset_index(drop=True)
+    df["hidden"] = df.track.map(lambda t: lab.get(int(t), NOT_AN_ID))
+    df["occluder_label"] = df.occluder.map(lambda o: lab.get(int(o), NOT_AN_ID) if o.isdigit() else o)
+    n["unknown_id"] = int(((df.hidden == NOT_AN_ID) | (df.occluder_label == NOT_AN_ID)).sum())
+    df["target"] = df.hidden.isin(SMALL) & df.occluder_label.isin(LARGE)
+    return df[COLUMNS], n
+
+
+def _touches_ignore(seq, track, first, last):
+    tr = seq.gt[(seq.gt.id == int(track)) & (seq.gt.frame >= int(first)) & (seq.gt.frame <= int(last))]
+    return bool(len(tr)) and bool(C.in_ignore(tr.frame.values, tr[["x", "y", "w", "h"]].values, seq.ignore).any())
+
+
+def problems(counts):
+    """What stops the tracking evaluation (docs/v2_protocol_own_clips.md, Section 3): every sheet row
+    must have a verdict the guide uses, no box error may remain, and every number must be readable."""
+    words = dict(no_verdict="rows without a verdict", box_error="rows marked 'box error'",
+                 other_verdict="rows with a verdict the guide does not use",
+                 unreadable="'occlusion' rows without a track or frame number",
+                 unknown_id="rows naming an ID that is not in the export")
+    return [f"{counts[k]} {w}" for k, w in words.items() if counts.get(k)]
