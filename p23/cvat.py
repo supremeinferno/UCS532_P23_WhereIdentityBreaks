@@ -8,6 +8,7 @@ CVAT numbers frames from 0; our sequences number them from 1.
 """
 import io, re, zipfile
 import xml.etree.ElementTree as ET
+import numpy as np
 import pandas as pd
 from p23.core import Sequence, GT_COLS, load_mot_txt
 
@@ -114,4 +115,18 @@ def to_sequence(boxes, meta, name, fps, labels=LABELS, n_frames=None, img_dir=No
     seq = Sequence(name, g, g.copy(), n, float(fps), int(meta.get("width") or 1920), int(meta.get("height") or 1080),
                    img_dir, "{:06d}.jpg", {i + 1: x for i, x in enumerate(labels) if x != "ignore_region"}, False, 0,
                    ign[["frame", "x", "y", "w", "h"]].reset_index(drop=True))
+    return seq
+
+
+def scene_hidden_as_hidden(seq):
+    """Count the scene_hidden tick as hidden when occlusion events are made from our clips.
+
+    Sets vis to 0 where scene_hidden is ticked and to 1 elsewhere, in seq.gt and seq.gt_all, so that
+    p23.core.extract_events(seq, use_visibility=True) treats ticked frames as hidden at any threshold.
+    vis is then a flag, not a visibility estimate: the tick only says "at least half hidden by something
+    without a box". The occluder sheet (tools/occluder_sheet.py) and the scoring of our own clips must both
+    call this, so that the sheet labels exactly the events that are scored.
+    """
+    for g in (seq.gt, seq.gt_all):
+        g["vis"] = np.where(g["scene_hidden"].to_numpy(bool), 0.0, 1.0)
     return seq
