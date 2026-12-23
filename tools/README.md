@@ -1,0 +1,41 @@
+# Tools
+
+Run every command from the project's main folder. Each file says at its top what it reads and writes. All tests together: `python run_tests.py`.
+
+**Detection study: does training on Indian traffic help near buses and trucks?**
+
+| Tool | What it does |
+|---|---|
+| `detstudy_run.py` | Runs the two detectors on the public videos, then the pre-registered analysis |
+| `detstudy_report.py` | Makes the result tables from the saved results |
+| `detstudy_figure.py` | Draws the figure from the saved results |
+| `detstudy_result_doc.py` | Fills the result document. Its sentences were fixed before the analysis ran |
+| `detstudy_explore.py` | Repeats the result without the one stretch of video that could not be checked |
+| `detstudy_mostly_hidden.py` | The planned check if too many mostly hidden boxes are found |
+| `detstudy_own.py` | The same test on our own clips |
+| `detstudy_align_diag.py`, `detstudy_align_by_object.py`, `detstudy_eye_check.py` | Check that video frames and ground truth line up in time |
+
+**Making our own dataset**
+
+| Tool | What it does |
+|---|---|
+| `check_cvat_export.py` | Checks that the labelling program exports what we need |
+| `pre_annotate.py` | Cuts a clip into frames and draws first boxes for a person to correct |
+| `occluder_sheet.py` | Lists every occlusion with pictures, for a person to confirm and to name what hid the object |
+| `agreement.py` | Compares two people's labels |
+| `pilot_rate.py` | Works out from the pilot clip how much video is needed |
+| `dataset_table.py` | Counts clips, boxes, tracks and occlusions for the paper |
+
+**Trackers**
+
+| Tool | What it does |
+|---|---|
+| `track_own.py` | Runs and scores the trackers on our clips |
+| `track_own_pairs.py` | Compares pairs of trackers on the same occlusions |
+| `own_events.py` | The one place that decides which occlusions count |
+| `boxmot_job.py`, `boxmot_run.py` | Run the newer trackers in their own environment |
+| `boxmot_bridge.py` | Checks that they agree with the official code |
+| `ridealong_test.py` | The test of the idea that failed |
+| `byte_extra_frame.py` | A side check on how long ByteTrack keeps a lost track |
+
+Files named `test_*.py` are the tests. `cvat_fixtures.py` is the made-up clip they share.
