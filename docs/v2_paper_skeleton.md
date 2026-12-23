@@ -1,6 +1,6 @@
-# Paper skeleton (v2), written 23 Dec 2026 before any detection result existed
+# Paper skeleton (v2), written 23 Dec 2026 before the detection analysis ran
 
-This fixes the paper's story and its result sentences **before** the detection study's numbers exist, so the numbers cannot shape the story. Each section says what goes in it, which file supplies it, and whether that file exists yet.
+This fixes the paper's story and its result sentences **before** the detection study's numbers exist, so the numbers cannot shape the story. When it was written, the analysis stage had not run: `runs/v2/detstudy/results.json` did not exist, and no one had read the detection caches. The detectors' runs on FastTracker were still going. Each section says what goes in it, which file supplies it, and whether that file exists yet.
 
 **Working title:** *Hidden Behind the Bus: an occlusion-labelled tracking benchmark for Indian junctions, and a pre-registered study of detection near large vehicles.*
 **Authors:** [Author 1], [Author 2], [Author 3], [Author 4]. **Affiliation:** [Institute].
@@ -15,7 +15,7 @@ This fixes the paper's story and its result sentences **before** the detection s
 ## 1. The story in five sentences
 
 1. In dense mixed traffic, trackers lose small road users (pedestrians, cycles, two-wheelers) when they pass behind buses and trucks.
-2. Our pre-registered test of a method that carries hidden tracks along with the vehicle hiding them failed (`docs/v2_ridealong_result.md`, Part 2). In that test, most small road users were never tracked *before* they went behind the vehicle (exploratory, same doc, "What actually limits identity here"). Detection, not the motion model while hidden, was the bottleneck.
+2. Our pre-registered test of a method that carries hidden tracks along with the vehicle hiding them failed (`docs/v2_ridealong_result.md`, Part 2). The exploratory follow-up in the same doc ("What actually limits identity here") pointed to two other causes: most small road users were never tracked *before* they went behind the vehicle, and lost tracks were dropped too early. The motion model while hidden was not the bottleneck. Keeping tracks longer is already known (related work §A), so we study detection.
 3. So we ask, pre-registered: does a detector trained on Indian traffic (UVH-26) find more two-wheelers near buses and trucks than the same architecture trained on COCO? (Q2.) Are two-wheelers near large vehicles missed more often than those far from them, even when mostly visible? (Q1.)
 4. Public data cannot settle this: on FastTracker-MOT only 3 videos have enough near two-wheelers (pre-registration §2). So we built an Indian junction benchmark with long clips, human-checked IDs and per-occlusion labels, including who hid whom.
 5. The confirmatory test runs on our clips, with code and rules hash-stamped before any clip existed.
@@ -92,14 +92,14 @@ Show the per-video table next to it. Don't call it a null result.
   > Too few clips met the minimum, so the result is descriptive only.
 
 **Q1 (secondary, both datasets):**
-> Far recall minus near recall was {secondary.near_far_gap_visible+partly.COCO.gap} for COCO and {secondary.near_far_gap_visible+partly.UVH-26.gap} for UVH-26. COCO's gap minus UVH-26's was {secondary.near_far_gap_visible+partly.gap_difference.value}.
+> Far recall minus near recall was {own.secondary.near_far_gap_visible+partly.COCO.gap} for COCO and {own.secondary.near_far_gap_visible+partly.UVH-26.gap} for UVH-26. COCO's gap minus UVH-26's was {own.secondary.near_far_gap_visible+partly.gap_difference.value}.
 
-The same goes for the `visible` and `partly` bands. These numbers come from the generated Q1 table, and they carry no verdict.
+For FastTracker, use the same keys with `ft.`. The `visible` and `partly` bands work the same way. These numbers come from the generated Q1 table, and they carry no verdict.
 
 ## 5. Planning numbers for the confirmatory test
 
 - **Clips needed.** A clip counts if it has at least 50 near two-wheeler boxes, visible or partly hidden. Every annotated clip counts, the pilot included (`docs/v2_detection_own_clips.md` §2). `tools/pilot_rate.py` gives near boxes per minute from the pilot.
-- **How many clips must agree** (exact two-sided sign test, p < 0.05; checked with `scipy.stats.binomtest`):
+- **How many clips must agree** (exact two-sided sign test, p < 0.05; checked with `scipy.stats.binomtest`). A clip where both detectors have exactly the same recall is dropped from the test (`p23/detstudy.py`, `sign_test`), so "eligible clips" below means clips whose recalls differ:
 
   | Eligible clips | Must favour the same detector |
   |---|---|
@@ -112,13 +112,13 @@ The same goes for the `visible` and `partly` bands. These numbers come from the 
   | 15 | 12 |
 
   With 10 clips, one clip can disagree; with 12, two can. If the effect may differ from junction to junction, aim for 12 or more. A larger number of clips does not change the stamped test.
-- **Fix the clip list before the detectors run on any of our clips.** The `timing` stage records the list, and `detect` refuses a different one. Adding clips after seeing a result would be optional stopping. If more clips arrive later, report them as a second, separate run, with both results.
+- **Fix the clip list before the detectors run on any of our clips.** The `timing` stage records the list, and `detect` refuses a different one. Adding clips after seeing a result would be optional stopping. Proposed: clips that arrive after the run are reported as a second, separate run, labelled exploratory (pre-registration §10), with both results shown. The stamped own-clip doc (§2) says only that every annotated clip counts, so this proposal is recorded in `docs/v2_detection_deviations.md` before any clip of ours exists. If the two ever disagree, the stamped doc wins.
 
 ## 6. AI-use statement (draft)
 
-> The code for this project was written by Claude (Anthropic), an AI assistant, under the authors' direction. The authors chose the questions, the pre-registered rules and the analysis plan, and checked the results. AI research agents searched the literature. Every arXiv ID was then checked against arXiv's record, and venues against Crossref or the proceedings page where one exists; [list any reference not checked]. The frame-alignment check on FastTracker-MOT was first judged by Claude from pictures, and then by [teammate] (see the supplement). All annotation was done or corrected by people. [If pre-labels were used: boxes proposed by the detectors were corrected by hand.]
+> The code for this project was written by Claude (Anthropic), an AI assistant. Claude also wrote the pre-registrations, the evaluation protocol, the annotation guide and [which parts of this paper's text]. It ran the literature search with AI research agents. Every arXiv ID was then checked against arXiv's record, and venues against Crossref or the proceedings page where one exists; [list any reference not checked]. Claude made the first judgement of the frame-alignment check on FastTracker-MOT, from pictures; [teammate] then checked the same pictures [only if done]. The authors [chose the project's direction on 23 Dec 2026; approved the frame-check deviation; reviewed …; keep only what is true]. All annotation was done or corrected by people. [If pre-labels were used: boxes proposed by the detectors were corrected by hand.]
 
-Change it to match what really happened before submission. The eye check by a teammate has not happened yet.
+Fill in the brackets with what really happened, and delete any that did not happen. On 23 Dec 2026 no teammate had checked the eye-check pictures or any result yet.
 
 ## 7. Older references we cannot avoid (mark them as such)
 
