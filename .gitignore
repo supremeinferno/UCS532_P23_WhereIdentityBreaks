@@ -1,4 +1,4 @@
-# videos, frames, downloaded code and model weights are never committed
+# videos, frames, labelling files of our clips, downloaded code and model weights are never committed
 data/
 annotate_kit/
 *.pt
@@ -6,6 +6,11 @@ annotate_kit/
 *.mp4
 *.avi
 *.mov
+*.m4v
+*.heic
+*.zip
+*_strips/
+*_events*.csv
 # results are added one by one, with "git add -f"
 runs/
 .venv/

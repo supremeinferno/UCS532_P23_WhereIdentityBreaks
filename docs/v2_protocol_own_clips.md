@@ -33,7 +33,9 @@ Written on 23 Dec 2026, before any clip of ours existed. The FastTracker protoco
   - `occlusion`: scored;
   - `not hidden`: not scored;
   - rows people added for occlusions the list missed: scored, if they give the track, first frame and last frame;
-  - `box error`, a row without a verdict, an unreadable row, or an ID that is not in the export: **the evaluation refuses to run**. Fix the problem, re-export, and regenerate the sheet.
+  - `box error`, a row without a verdict, an unreadable row, an `occlusion` row that names no occluder, or an ID that is not in the export: **the evaluation refuses to run**. Fix the problem, re-export, and regenerate the sheet.
+- **The sheet must belong to the export.** CVAT numbers its tracks afresh in every export, so after a deleted, merged or split track the same ID can mean another object. Each row says which export its IDs come from, and the evaluation refuses rows from any other. Rows people added have no such mark. The sheet tool translates them together with the rest when it is run on a new export.
+- **The export must be readable.** The evaluation refuses an export with a turned box, or with a frame deleted in CVAT, because our reader would misread both without a word (`export_problems` in `p23/cvat.py`).
 - **The sheet must be complete, and only once per event.** The evaluation also refuses:
   - an event on the code's current list with no row;
   - a second row for the same event;

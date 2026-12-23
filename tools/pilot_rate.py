@@ -48,9 +48,11 @@ def near_boxes(seq, S):
 
 def report(cvat, clip, fps=10.0, sheet=None, hours=None):
     S = load_config(os.path.join(ROOT, "configs", "default.yaml"))["detection_study"]
-    seq, _ = OS.load_clip(cvat, clip, fps)
+    seq, meta = OS.load_clip(cvat, clip, fps)
     minutes = seq.n_frames / fps / 60
-    ev, counts = OE.occlusions(seq, sheet)
+    ev, counts = OE.occlusions(seq, sheet, meta["export"])
+    if counts["other_export"]:                          # leaving them out would make R too small
+        sys.exit(f"{clip}: {OE.problems(dict(other_export=counts['other_export']))[0]}. Nothing was counted.")
     n = int(ev.target.sum())
     lo, hi = poisson_ci(n)
     R = n / minutes

@@ -33,13 +33,13 @@ def test(fn):
 
 def sheet(answers, extra=()):
     """A filled-in sheet: the code's events with the given (verdict, occluder_id) per event, plus extra rows."""
-    seq, _ = OS.load_clip(EXPORT, "T")
+    seq, meta = OS.load_clip(EXPORT, "T")
     rows = []
     for k, e in enumerate(OS.find_events(seq)):
         v, o = answers[k]
         rows.append({c: "" for c in OS.COLUMNS} | dict(event=f"E{k + 1:03d}", track=e["track"], label=e["label"],
                                                        first_frame=e["first_frame"], last_frame=e["last_frame"],
-                                                       verdict=v, occluder_id=o))
+                                                       verdict=v, occluder_id=o, export=meta["export"]))
     rows += [{c: "" for c in OS.COLUMNS} | r for r in extra]
     p = os.path.join(TMP, f"sheet_{len(os.listdir(TMP))}.csv")
     with open(p, "w", newline="", encoding="utf-8-sig") as f:
@@ -84,6 +84,19 @@ def the_sheet_overrides_the_code():
         w = csv.DictWriter(f, fieldnames=OS.COLUMNS); w.writeheader(); w.writerows(rows + [rows[1]])
     r = PR.report(EXPORT, "T", sheet=p)
     assert r["target_occlusions"] == 1 and any("duplicated" in x for x in r["sheet_problems"]), r
+
+
+@test
+def an_empty_occluder_is_reported_and_another_exports_sheet_stops_it():
+    p = sheet([("not hidden", ""), ("occlusion", "")])
+    r = PR.report(EXPORT, "T", sheet=p)
+    assert r["occlusions"] == 0 and any("name no occluder" in x for x in r["sheet_problems"]), r     # not as 'unknown'
+    try:
+        PR.report(write_xml(scenario(bus_x1=590), os.path.join(TMP, "moved_cvat.zip")), "T", sheet=p)
+    except SystemExit as e:
+        assert "2 rows not made from this export" in str(e), e
+    else:
+        raise AssertionError("did not stop")
 
 
 @test

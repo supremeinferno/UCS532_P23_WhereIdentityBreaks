@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import track_own as T                           # noqa: E402
 import track_own_pairs as PAIRS                 # noqa: E402
 import occluder_sheet as OS                     # noqa: E402
+import own_events as OE                         # noqa: E402
 from p23 import core as C                       # noqa: E402
 from cvat_fixtures import scenario, write_xml   # noqa: E402
 
@@ -32,14 +33,15 @@ def test(fn):
     return fn
 
 
-def clip_dir(tag, answers=None, extra=(), sheet=True, change=None):
+def clip_dir(tag, answers=None, extra=(), sheet=True, change=None, tracks=None):
     """data/own-style folder with clip T: export, clip.json and (unless sheet=False) a filled-in sheet.
-    answers: (verdict, occluder_id) per code event, in the sheet's order (E001 car 3, E002 two-wheeler 1)."""
+    answers: (verdict, occluder_id) per code event, in the sheet's order (E001 car 3, E002 two-wheeler 1).
+    As in the real sheet, every row with an event number carries the export's code."""
     clips = os.path.join(TMP, tag); cdir = os.path.join(clips, "T"); os.makedirs(cdir)
-    exp = write_xml(scenario(), os.path.join(cdir, "T_cvat.zip"))
+    exp = write_xml(tracks or scenario(), os.path.join(cdir, "T_cvat.zip"))
     json.dump({"fps": 10.0}, open(os.path.join(cdir, "clip.json"), "w"))
     if sheet:
-        seq, _ = OS.load_clip(exp, "T")
+        seq, meta = OS.load_clip(exp, "T")
         rows = []
         for k, e in enumerate(OS.find_events(seq)):
             v, o = (answers or [("occlusion", "scene"), ("occlusion", "2")])[k]
@@ -47,6 +49,7 @@ def clip_dir(tag, answers=None, extra=(), sheet=True, change=None):
                                                            first_frame=e["first_frame"], last_frame=e["last_frame"],
                                                            verdict=v, occluder_id=o))
         rows += [{c: "" for c in OS.COLUMNS} | r for r in extra]
+        rows = [r | dict(export=meta["export"] if r["event"] else "") for r in rows]
         rows = change(rows) if change else rows
         with open(os.path.join(cdir, "T_events.csv"), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.DictWriter(f, fieldnames=OS.COLUMNS); w.writeheader(); w.writerows(rows)
@@ -130,6 +133,7 @@ def the_whole_run_on_the_oracle():
 def it_refuses_an_unfinished_sheet():
     assert "without a verdict" in refuses(lambda: T.load(clip_dir("pending", [("", ""), ("occlusion", "2")]), "T"))
     assert "box error" in refuses(lambda: T.load(clip_dir("boxerr", [("occlusion", "scene"), ("box error", "")]), "T"))
+    assert "name no occluder" in refuses(lambda: T.load(clip_dir("noocc", [("occlusion", "scene"), ("occlusion", "")]), "T"))
     assert "not in the export" in refuses(lambda: T.load(clip_dir("badid", [("occlusion", "scene"), ("occlusion", "99")]), "T"))
     assert "no filled-in occluder sheet" in refuses(lambda: T.load(clip_dir("nosheet", sheet=False), "T"))
     seq, ev, _ = T.load(clip_dir("codeonly", sheet=False), "T", code_only=True)
@@ -144,6 +148,23 @@ def it_refuses_an_incomplete_or_stale_sheet():
     assert "earlier export" in refuses(lambda: T.load(clip_dir("stale", extra=[tw | dict(event="E009", first_frame="2",
                                                                                         last_frame="3")]), "T"))
     assert "overlap" in refuses(lambda: T.load(clip_dir("overlap", extra=[tw | dict(first_frame="15", last_frame="22")]), "T"))
+
+
+@test
+def it_refuses_a_sheet_from_another_export():
+    """The silent case: a car between the two-wheeler (1) and the bus was deleted in CVAT. The event keeps its number,
+    but its occluder 3 was the bus and is a car now."""
+    tw, bus, car, *rest = scenario().values()
+    car = (car[0], [b[:6] + (False,) for b in car[1]])                  # not ticked: the two-wheeler's event is the only one
+    gone = ("car", [(f, 1000, 100, 1100, 160, False, False) for f in range(30)])
+    clips = clip_dir("other", [("occlusion", "3")], tracks=dict(enumerate([tw, gone, bus, car, *rest])))
+    assert list(T.load(clips, "T")[1].occluder_label) == ["bus"]
+    exp = write_xml(dict(enumerate([tw, bus, car, *rest])), os.path.join(clips, "T", "T_cvat.zip"))
+    assert "not made from this export" in refuses(lambda: T.load(clips, "T"))
+    ev, n = OE.occlusions(OS.load_clip(exp, "T")[0], os.path.join(clips, "T", "T_events.csv"))
+    assert not OE.problems(n) and list(ev.occluder_label) == ["car"], (ev, n)   # without the code nothing looks wrong
+    lost = clip_dir("lost", change=lambda rows: [r | dict(export="") for r in rows])
+    assert "not made from this export" in refuses(lambda: T.load(lost, "T"))    # a row that no longer says it
 
 
 @test

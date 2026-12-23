@@ -132,3 +132,78 @@ def scene_hidden_as_hidden(seq):
     for g in (seq.gt, seq.gt_all):
         g["vis"] = np.where(g["scene_hidden"].to_numpy(bool), 0.0, 1.0)
     return seq
+
+
+def fill_size(meta, size=None):
+    """meta with the picture size filled in from size = (width, height) of the frames.
+
+    CVAT writes a picture size only for tasks made from a video file. Ours are made from pictures (frames.zip), so
+    their exports have none and read_cvat_video returns 0 x 0 (seen in the source of CVAT v2.87.0, meta_for_task).
+    An export that does give a size must agree with the frames."""
+    have = (int(meta.get("width") or 0), int(meta.get("height") or 0))
+    if size and all(have) and tuple(size) != have:
+        raise ValueError(f"the export says the pictures are {have[0]}x{have[1]}, but the frames are {size[0]}x{size[1]}")
+    return dict(meta, width=int(size[0]), height=int(size[1])) if size and not all(have) else meta
+
+
+def export_problems(path):
+    """What has to be put right in CVAT before a 'CVAT for video 1.1' export may be used: a list, empty if all is well.
+
+    read_cvat_video would misread both of these without a word (seen in the source of CVAT v2.87.0):
+      - a box turned with its round handle: the export gives the corners from before the turn, plus an angle;
+      - a frame deleted in CVAT: its boxes are left out, and nothing says so. But a track that is not Outside has a box
+        on every frame to the end of the clip, so a missing one gives the frame away.
+    Frames are numbered as in CVAT, from 0."""
+    meta = read_cvat_video(path)[1]
+    step = frame_step(meta)
+    last = meta["start_frame"] + (meta["size"] - 1) * step if meta["size"] else meta["stop_frame"]
+    out, gone = [], set()
+    for tr in ET.fromstring(_read_member(path, r"(^|/)annotations\.xml$")).iter("track"):
+        box = sorted((int(b.get("frame")), b) for b in tr.iter("box"))
+        turned = [(f, b) for f, b in box if float(b.get("rotation") or 0) % 360 and b.get("outside") != "1"]
+        if turned:
+            f, b = turned[0]
+            x, y = ((float(b.get(p)) + float(b.get(q))) / 2 for p, q in (("xtl", "xbr"), ("ytl", "ybr")))
+            out.append(f"the {tr.get('label')} at x {x:.0f}, y {y:.0f} on frame {f} has a turned box "
+                       f"({len(turned)} frames). Set its angle back to 0")
+        for (f, b), nxt in zip(box, [k for k, _ in box[1:]] + [last + step]):
+            if b.get("outside") != "1":
+                gone |= set(range(f + step, nxt, step))
+    if gone:
+        out.append(f"tracks have no box on frames {', '.join(map(str, sorted(gone)[:10]))}{' ...' if len(gone) > 10 else ''}, "
+                   "though they are not Outside there. Restore the frames if they were deleted in CVAT. If a box was "
+                   "drawn as a Shape, draw it again as a Track")
+    return out
+
+
+# ----------------------------------------------------------------------------
+# The other way: what the kit (tools/pre_annotate.py) gives to CVAT
+# ----------------------------------------------------------------------------
+def label_list():
+    """The label list to paste into CVAT's Raw tab: the guide's labels, each object with the scene_hidden tick box."""
+    tick = dict(name=ATTRIBUTE, input_type="checkbox", mutable=True, values=["false"], default_value="false")
+    return [dict(name=n, type="rectangle", attributes=[] if n == "ignore_region" else [dict(tick)]) for n in LABELS]
+
+
+def write_cvat_video(path, tracks, n_frames):
+    """Write tracks as a zip to upload into a CVAT task (Upload annotations, format "CVAT 1.1").
+
+    tracks: a list of (label, {frame: (x, y, w, h)}), frames from 1, keyframes only. CVAT fills the frames between two
+    keyframes along a straight line, so correcting one keyframe also corrects its neighbours. (An uploaded "MOT 1.1"
+    file makes every frame a keyframe and marks every gap in a track as Outside.)
+    A track that ends before the clip gets an Outside box on the next frame. Without it, CVAT would keep its last box
+    until the end of the clip."""
+    root = ET.Element("annotations")
+    ET.SubElement(root, "version").text = "1.1"
+    for i, (label, boxes) in enumerate(tracks):
+        if label not in LABELS:
+            raise ValueError(f"{label!r} is not one of the guide's labels")
+        tr = ET.SubElement(root, "track", id=str(i), label=label, source="file")
+        frames = sorted(boxes)
+        for f, out in [(f, 0) for f in frames] + ([(frames[-1] + 1, 1)] if frames[-1] < n_frames else []):
+            x, y, w, h = boxes[min(f, frames[-1])]
+            ET.SubElement(tr, "box", frame=str(f - 1), keyframe="1", outside=str(out), occluded="0", xtl=f"{x:.2f}",
+                          ytl=f"{y:.2f}", xbr=f"{x + w:.2f}", ybr=f"{y + h:.2f}", z_order="0")
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("annotations.xml", ET.tostring(root, encoding="utf-8", xml_declaration=True))
+    return path

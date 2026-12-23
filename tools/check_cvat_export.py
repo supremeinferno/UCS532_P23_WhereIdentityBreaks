@@ -10,9 +10,12 @@ Checks:
   2. tracks      both exports describe the same tracks (matched by their boxes, not their numbers)
   3. hidden      every box that is not Outside, including hidden ones, has a row in the MOT export
   4. outside     no MOT row after a track goes Outside, or the rows are flagged (flag or visibility 0)
-  5. ticks       the frames with scene_hidden ticked, to compare with the frames you ticked
+  5. ticks       the frames with scene_hidden ticked, to compare with the frames on which you saw it ticked
   6. frames      how each export numbers its frames
-Real annotation starts only when 1-4 pass and the frames in 5 are the ones you ticked.
+  7. size        whether the export names the size of the pictures. CVAT leaves it out for tasks made from pictures,
+                 like ours. The other tools then take the size from clip.json or from the frames themselves
+  8. boxes       no turned box and no frame deleted in CVAT: our reader would misread both without a word
+Real annotation starts only when 1-4 and 8 pass and the frames in 5 are the ones you saw ticked.
 """
 import os, sys
 import numpy as np
@@ -93,10 +96,16 @@ def check(mot_path, xml_path, say=print):
     ticks = boxes[boxes.scene_hidden == True]          # noqa: E712 (None means no attribute)
     R["ticks"] = {int(t): sorted(int(f) for f in x.frame) for t, x in ticks.groupby("track")}
     say(f"5. ticks    {CV.ATTRIBUTE} is ticked on (CVAT track: CVAT frames) {R['ticks'] or 'no frame'}. "
-        "Compare with the frames you ticked.")
+        "Compare with the frames on which you saw it ticked.")
+    R["size"] = (meta["width"], meta["height"]) if meta["width"] and meta["height"] else None
+    say("7. size     " + (f"the export says {meta['width']}x{meta['height']}" if R["size"] else
+                          "no picture size in the export, which is normal for a task made from pictures"))
+    bad = CV.export_problems(xml_path)
+    R["boxes"] = not bad
+    say(f"8. boxes    {'FAIL: ' + '; '.join(bad) if bad else 'PASS: no turned box, no deleted frame'}")
     R["frame_shift"] = best
-    R["pass"] = bool(R["labels"] and R["tracks"] and R["hidden"] and R["outside"])
-    say("Step 0: " + ("PASS for 1-4. Confirm 5 by eye, then start annotating." if R["pass"]
+    R["pass"] = bool(R["labels"] and R["tracks"] and R["hidden"] and R["outside"] and R["boxes"])
+    say("Step 0: " + ("PASS for 1-4 and 8. Confirm 5 by eye, then start annotating." if R["pass"]
                       else "FAIL. Solve this before annotating."))
     return R
 

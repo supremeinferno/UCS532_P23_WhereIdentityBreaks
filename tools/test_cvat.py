@@ -4,7 +4,7 @@ CVAT's documented formats ("CVAT for video 1.1" XML, "MOT 1.1"). The real Step 0
 
     python tools/test_cvat.py
 """
-import os, sys, zipfile, tempfile
+import os, re, sys, zipfile, tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
@@ -38,7 +38,7 @@ def scenario():
     return T
 
 
-def write_xml(T, path, labels=CV.LABELS, attr=True, size=20, filt=""):
+def write_xml(T, path, labels=CV.LABELS, attr=True, size=20, filt="", picture_size=True):
     labs = "".join(
         f"<label><name>{l}</name><type>rectangle</type><attributes>"
         + ("<attribute><name>scene_hidden</name><mutable>True</mutable><input_type>checkbox</input_type>"
@@ -46,7 +46,8 @@ def write_xml(T, path, labels=CV.LABELS, attr=True, size=20, filt=""):
         + "</attributes></label>" for l in labels)
     meta = (f"<meta><task><id>1</id><name>step0</name><size>{size}</size><mode>interpolation</mode><overlap>0</overlap>"
             f"<start_frame>0</start_frame><stop_frame>{size - 1}</stop_frame><frame_filter>{filt}</frame_filter>"
-            f"<labels>{labs}</labels><original_size><width>1920</width><height>1080</height></original_size></task></meta>")
+            f"<labels>{labs}</labels>"
+            + ("<original_size><width>1920</width><height>1080</height></original_size>" if picture_size else "") + "</task></meta>")
     trs = ""
     for tid, (lab, bs) in T.items():
         trs += f'<track id="{tid}" label="{lab}" source="manual">'
@@ -132,6 +133,55 @@ def checker_passes_good_exports():
     T = scenario()
     R = CK.check(write_mot(T, f"{TMP}/ok_mot.zip"), write_xml(T, f"{TMP}/ok_cvat.zip"), say=quiet)
     assert R["pass"] and R["frame_shift"] == 1 and R["ticks"] == {0: [14, 15]}, R
+
+
+@test
+def an_export_of_a_picture_task_has_no_size():
+    """CVAT names the picture size only for tasks made from a video. The size then comes from the frames."""
+    T = scenario()
+    xml = write_xml(T, f"{TMP}/p_cvat.zip", picture_size=False)
+    R = CK.check(write_mot(T, f"{TMP}/p_mot.zip"), xml, say=quiet)
+    assert R["pass"] and R["size"] is None, R
+    assert CK.check(f"{TMP}/p_mot.zip", write_xml(T, f"{TMP}/p2_cvat.zip"), say=quiet)["size"] == (1920, 1080)
+    b, m = CV.read_cvat_video(xml)
+    assert (m["width"], m["height"]) == (0, 0), m
+    q = CV.to_sequence(b, CV.fill_size(m, (1440, 1080)), "clip", 10.0)
+    assert (q.width, q.height) == (1440, 1080), (q.width, q.height)
+    _, m = CV.read_cvat_video(f"{TMP}/p2_cvat.zip")
+    assert CV.fill_size(m, (1920, 1080)) == m == CV.fill_size(m)
+    try:
+        CV.fill_size(m, (1440, 1080))
+    except ValueError:
+        return
+    raise AssertionError("an export and frames of different sizes were accepted")
+
+
+@test
+def turned_boxes_and_deleted_frames_are_found():
+    """Both are read without a word by read_cvat_video, so the tools ask export_problems first."""
+    T = scenario()
+    T[2][1].append((15, 1500, 700, 1560, 760, False, False, True, False))           # the car comes back after Outside ...
+    T[2][1].extend((f, 1500, 700, 1560, 760, False, False, False, False) for f in range(16, 20))  # ... and stays
+    good = write_xml(T, f"{TMP}/e_cvat.zip")
+    assert CV.export_problems(good) == [], CV.export_problems(good)
+    xml = zipfile.ZipFile(good).read("annotations.xml").decode()
+
+    def changed(name, new):
+        with zipfile.ZipFile(f"{TMP}/{name}.zip", "w") as z:
+            z.writestr("annotations.xml", new)
+        return CV.export_problems(f"{TMP}/{name}.zip")
+
+    first = '<box frame="0" keyframe="1" outside="0" occluded="0" xtl="100.00"'
+    assert xml.count(first) == 1
+    p = changed("turned", xml.replace(first, first.replace("<box", '<box rotation="20.00"')))
+    assert len(p) == 1 and "two-wheeler" in p[0] and "x 120, y 530" in p[0] and "(1 frames)" in p[0], p
+    assert changed("whole_turn", xml.replace(first, first.replace("<box", '<box rotation="360.00"'))) == []
+    for frames in ((12,), (18, 19), (9, 10)):                    # in the middle, at the end, and where the car goes Outside
+        x = xml
+        for f in frames:
+            x = re.sub(rf'<box frame="{f}" .*?</box>', "", x)
+        p = changed("deleted", x)
+        assert len(p) == 1 and f"on frames {', '.join(map(str, frames))}," in p[0], (frames, p)
 
 
 @test

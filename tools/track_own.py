@@ -59,11 +59,11 @@ def load(clips, name, code_only=False):
     """The clip's sequence (scene_hidden counts as hidden, Eq. 1 added), its occlusions and the sheet's counts."""
     cdir = os.path.join(clips, name)
     fps = float(json.load(open(os.path.join(cdir, "clip.json")))["fps"])
-    seq, _ = OS.load_clip(os.path.join(cdir, f"{name}_cvat.zip"), name, fps)
+    seq, meta = OS.load_clip(os.path.join(cdir, f"{name}_cvat.zip"), name, fps)      # picture size: clip.json
     sheet = None if code_only else os.path.join(cdir, f"{name}_events.csv")
     if sheet is not None and not os.path.exists(sheet):
         sys.exit(f"{name}: no filled-in occluder sheet ({sheet}). Fill it in, or use --code-only to try the code out.")
-    ev, counts = OE.occlusions(seq, sheet)
+    ev, counts = OE.occlusions(seq, sheet, meta["export"])
     bad = OE.problems(counts)
     if bad:
         sys.exit(f"{name}: the occluder sheet is not final: {'; '.join(bad)}")

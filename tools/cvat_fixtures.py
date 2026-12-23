@@ -29,13 +29,14 @@ def scenario(bus_x1=600):
         T[4][1].append((f, 50, 100, 90, 200, False, False))
         if 10 <= f <= 15:
             T[5][1].append((f, 0, 50, 300, 260, False, False))
-        elif f == 16:
+        elif 16 <= f <= 18:                      # three frames, so that a task with every third frame ends the track too
             T[5][1].append((f, 0, 50, 300, 260, True, False))
         T[6][1].append((f, 0, 0, 400, 300, False, None))
     return T
 
 
-def write_xml(T, path, frames=range(N), filt="", size=N):
+def write_xml(T, path, frames=range(N), filt="", size=N, picture_size=True):
+    """picture_size=False writes the export as CVAT does for a task made from pictures, like ours: without a picture size."""
     labs = "".join(
         f"<label><name>{l}</name><type>rectangle</type><attributes>"
         + ("<attribute><name>scene_hidden</name><mutable>True</mutable><input_type>checkbox</input_type>"
@@ -43,7 +44,9 @@ def write_xml(T, path, frames=range(N), filt="", size=N):
         + "</attributes></label>" for l in CV.LABELS)
     meta = (f"<meta><task><id>1</id><name>test</name><size>{size}</size><mode>interpolation</mode>"
             f"<start_frame>0</start_frame><stop_frame>{N - 1}</stop_frame><frame_filter>{filt}</frame_filter>"
-            f"<labels>{labs}</labels><original_size><width>1920</width><height>1080</height></original_size></task></meta>")
+            f"<labels>{labs}</labels>"
+            + ("<original_size><width>1920</width><height>1080</height></original_size>" if picture_size else "")
+            + "</task></meta>")
     keep = set(frames)
     trs = ""
     for tid, (lab, bs) in T.items():

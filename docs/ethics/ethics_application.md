@@ -2,7 +2,7 @@
 
 Draft, 23 Dec 2026.
 
-**For the team, before sending:**
+**Before sending:**
 - Fill in everything in [square brackets].
 - If the institute has its own form, copy these sections into it.
 - Attach the permission letter (`site_permission_letter.md`) and the site notice (`site_notice.md`).
@@ -10,23 +10,27 @@ Draft, 23 Dec 2026.
 
 ## 1. Summary
 
+This is a student project by one investigator, with one helper. In this form, "we" means these two people (Section 2).
+
 We want to film road traffic at 2–3 busy junctions in [city], from fixed, raised spots, for a research dataset about road safety. The study asks how often two-wheelers, cyclists and pedestrians are missed by computer-vision systems when a bus or truck hides them, and how to measure that.
 
 - **What we record:** vehicles and road users from above. Nobody is approached or recruited.
 - **Main privacy risk:** faces and number plates could appear in the raw video.
 - **How we reduce it:**
   - The camera is high up.
-  - Raw footage stays on an encrypted drive.
-  - Faces and plates are blurred before anything leaves the team.
+  - The raw video stays private. Only the two of us can see it.
+  - Before anything is shown or released, faces and number plates are blurred in every frame, and every blurred clip is looked through from start to end.
   - Nothing is used to identify anyone.
 
-## 2. Investigators
+## 2. Investigator and helper
 
 | Role | Name | Department | Contact |
 |---|---|---|---|
-| Student investigator | [name] | [department] | [email] |
-| Student investigator | [name] | [department] | [email] |
+| Student investigator: films, labels and analyses the video | [name] | [department] | [email] |
+| Helper: comes along on filming days, and labels about 10% of the video a second time as a check | [name] | [department] | [email] |
 | Faculty contact, if the institute requires one | [name] | [department] | [email] |
+
+Only the investigator and the helper have access to the raw video.
 
 ## 3. What we will record
 
@@ -55,10 +59,10 @@ People using the road: drivers, riders, cyclists and pedestrians who happen to p
 
 | Risk | What we do |
 |---|---|
-| Privacy: faces and number plates | <ul><li>A high viewpoint.</li><li>Raw footage on an encrypted drive that only the listed team members can open.</li><li>Raw footage is never uploaded to public or third-party sites.</li><li>Annotation is done on team computers, or on a labelling server the team runs itself. If a hosted service is ever needed, the frames are blurred first.</li><li>Faces and plates are blurred with EgoBlur (Raina et al., 2023) before anything leaves the team. A team member checks a sample of the blurred frames by hand.</li></ul> |
-| Identification | <ul><li>We never try to identify anyone.</li><li>We do not link the video to any other data.</li><li>We do not read or record number plates.</li><li>The released data is licensed for research only, and its terms forbid re-identification.</li></ul> |
+| Privacy: faces and number plates | <ul><li>A high viewpoint.</li><li>The raw video stays private: only the investigator and the helper can see it. It is never uploaded to a website, a cloud service or an online AI tool.</li><li>The clips are labelled privately, unblurred, on the investigator's own computer. The labelling program runs only on that computer. The helper works there too, so no copy of the video is given away.</li><li>Before anything is shown or released, faces and number plates are blurred in every frame, with EgoBlur (Raina et al., 2023), and the investigator looks through every blurred clip from start to end. Anything that was missed is blurred too.</li></ul> |
+| Identification | <ul><li>We never try to identify anyone.</li><li>We do not link the video to any other data.</li><li>We do not read or record number plates.</li><li>Released clips come with terms of use: research only, and no attempt to identify anyone.</li></ul> |
 | Someone does not want to be filmed | <ul><li>Notices at each site (attached) say what is happening and whom to contact.</li><li>If anyone objects, we stop.</li><li>On request we delete the segment in which that person appears.</li></ul> |
-| Safety of the team | <ul><li>Two people per session.</li><li>We stay behind railings.</li><li>Nothing is placed on the road or the footpath.</li><li>We do not block anyone's way.</li></ul> |
+| Our own safety | <ul><li>Two people per session: the investigator and the helper.</li><li>We stay behind railings.</li><li>Nothing is placed on the road or the footpath.</li><li>We do not block anyone's way.</li></ul> |
 | Concern from the public or the police | <ul><li>We tell the local traffic police before filming.</li><li>We carry the institute's letter and the owner's permission.</li><li>We leave if asked.</li></ul> |
 
 ## 6. Consent
@@ -67,27 +71,33 @@ We ask the committee to **waive individual consent**, for these reasons:
 - the recordings are made in public places;
 - the risk is minimal, and nobody is approached;
 - asking every passer-by is not practical, and approaching them would itself be more intrusive;
-- identities are removed before anything is shared;
+- faces and number plates are blurred before anything is shown or released;
 - notices at each site give people a way to object, and we honour every objection.
 
 ## 7. Data management
 
 - **Storage:**
-  - Raw footage lives on [one encrypted external drive and one encrypted backup] kept by [name].
-  - Access is limited to the investigators in Section 2.
+  - The raw recordings are kept on [one encrypted external drive and one encrypted backup] held by [name].
+  - Working copies of the clips are kept on the investigator's own computer. Its disk is encrypted, and the project folder is not synced to any cloud service.
+  - If the camera is a phone, its automatic photo backup is switched off before filming. Each recording is deleted from the phone or camera once it has been copied.
+  - Access is limited to the investigator and the helper named in Section 2.
   - Nothing raw goes to cloud storage.
-- **Processing:**
-  - Faces and plates are blurred first.
-  - Then boxes and track identities are labelled for vehicles and road users.
-  - Labels never include names, plates or any other identity.
+- **Processing, in this order:**
+  1. Clips of 30–60 seconds are cut from the raw recordings.
+  2. The clips are labelled privately, unblurred, on the investigator's own computer. Each vehicle and road user gets a box, a type (such as "bus" or "two-wheeler") and a track number. The number only links the same object from frame to frame within one clip. It does not say who anyone is.
+  3. The helper labels about 10% of the video a second time, on the same computer.
+  4. The clips are analysed on the same computer, also unblurred, so that the blur cannot change the results.
+  5. Before anything is shown or released, faces and number plates are blurred in every frame, and the investigator looks through every blurred clip from start to end.
+
+  Labels never include names, plates or any other identity.
 - **What may be released:**
-  - blurred clips or frames;
-  - the box and identity labels;
+  - blurred clips or frames, to people who accept our terms of use: research only, no attempt to identify anyone, and a clip is deleted if we ask for it;
+  - the boxes, types and track numbers, which show nobody;
   - code.
 
-  These are released under a research-only licence [for example CC BY-NC 4.0, plus terms that forbid re-identification]. The exact site is given only as "a junction in [city]".
+  The exact site is given only as "a junction in [city]".
 - **What is never released:** raw or unblurred footage, and the filming log.
-- **Retention:** raw footage is deleted [one year after the dataset is released, or as institute policy requires], whichever is earlier.
+- **Retention:** the raw recordings, their backup and the working copies on the computer are deleted together, [one year after the dataset is released, and by [date] at the latest, unless institute policy sets another time].
 
 ## 8. Law and policy
 
@@ -99,10 +109,10 @@ We ask the committee to confirm how the institute applies these provisions, and 
 
 ## 9. Benefits
 
-- Two-wheelers and pedestrians hidden behind buses and trucks are at high risk on Indian roads.
-- Traffic-analysis systems often lose them.
+- Two-wheeler riders and pedestrians make up a large share of the people killed on Indian roads [add the road ministry's latest figure and its year].
+- Traffic-analysis systems often lose them behind buses and trucks.
 - The dataset and the study will measure how often this happens and help build systems that miss fewer people.
-- Results will be published in a research paper, and the blurred dataset will be shared for research.
+- The results are meant for a research paper, and the blurred dataset will be shared for research.
 
 ## 10. Timeline
 
@@ -110,7 +120,7 @@ We ask the committee to confirm how the institute applies these provisions, and 
 2. Written permission from the owners of the filming spots, and a note to the traffic police.
 3. One pilot session, to check how many hours labelling takes and how many events a minute of video contains.
 4. The main filming, on [dates].
-5. Blurring, labelling, analysis and the paper, by [month, year].
+5. Labelling, analysis, blurring and the paper, by [month, year].
 
 ## Attachments
 

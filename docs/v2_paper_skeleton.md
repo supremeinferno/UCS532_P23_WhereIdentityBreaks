@@ -143,7 +143,7 @@ DanceTrack is not used in v2, so it is not cited.
 1. **Report MOTA and IDF1?** Recommendation: yes. Every tracking benchmark reports them, so cite CLEAR MOT and IDF1 as older work.
 2. **Keep the ride-along section (C4)?** Recommendation: yes, short. The detection study's question comes from that test (pre-registration §1), so the paper reads better with it. A pre-registered negative result also shows the method was not tuned until it worked. It needs Huang & Essa and SORT as older citations.
 3. **Venue.** The 22 Dec research check chose ICVGIP 2027 as the main target, WACV 2028 as a stretch and IEEE Access as the backup. The page limit, format and deadline: **to be taken from the official call for papers**, not guessed.
-4. **Licence for the released clips and labels.**
+4. **Terms for the released clips, and a licence for the labels.** The ethics form promises research use only and no attempt to identify anyone. No Creative Commons licence says that, and one with extra terms may no longer be called a Creative Commons licence ([their FAQ](https://creativecommons.org/faq/)). Recommendation: a short terms-of-use page that people accept before they download the clips, and CC BY 4.0 for the boxes, types and track numbers, which show nobody.
 5. **Author.** Decided on 23 Dec 2026: Pranav Garg.
 
 ## 9. Before submission: these block it
@@ -157,7 +157,9 @@ DanceTrack is not used in v2, so it is not cited.
 - [ ] TrafficMOT and the Bengaluru police-CCTV dataset (related work §A) checked again: has either released data that overlaps C1?
 - [ ] The AI-use statement matches what happened.
 
-**Still to build (Claude):** nothing for the experiments on our clips.
+**Still to build (Claude):**
+- the fix of the detection study's loader, prepared but not applied (`docs/v2_detection_deviations.md`, "Known fault");
+- the tool that blurs faces and number plates, before any frame of ours is shown. It needs the EgoBlur model files, which Meta gives out after a sign-up.
 
 Done on 23 Dec 2026:
 - the program that runs the pinned BoxMOT trackers (`tools/boxmot_run.py`), checked against the official OC-SORT and ByteTrack (`docs/v2_boxmot_pin.md`, Section 7);

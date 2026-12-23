@@ -28,17 +28,21 @@ def labels(seq):
     return out
 
 
-def occlusions(seq, sheet=None):
+def occlusions(seq, sheet=None, export=None):
     """The occlusions that count: one row each, with track, first and last frame (our numbering), the
     occluder (an ID, 'scene' or 'unknown'), whether the code's list has it (from_code), the hidden and
     occluder labels, and whether it is a target (a small road user hidden by a large vehicle).
 
     seq    from occluder_sheet.load_clip (scene_hidden counts as hidden, Eq. 1 added)
     sheet  the filled-in <clip>_events.csv, or None for the code's own events and Eq. 1 occluders
+    export the code of the export seq came from (load_clip's meta["export"]): rows whose numbers belong to another
+           export do not count, because the same number can mean another object there
 
     Also returns counts of the sheet rows that do not count, and why:
+      other_export   a row not made from this export, or without its export's code (rows people added need none);
       no_verdict, box_error, not_hidden, other_verdict (a word the guide does not use);
       unreadable     an 'occlusion' row without a track or frame number;
+      no_occluder    an 'occlusion' row that names no occluder ('unknown' is an answer, an empty cell is not);
       unknown_id     a track or occluder ID that is not in the export;
       missing        events on the code's current list with no row on the sheet;
       duplicate      a second row for the same event (the first one counts);
@@ -51,8 +55,8 @@ def occlusions(seq, sheet=None):
     """
     lab = labels(seq)
     code = {(int(e["track"]), int(e["first_frame"]), int(e["last_frame"])) for e in OS.find_events(seq)}
-    n = dict(no_verdict=0, box_error=0, not_hidden=0, other_verdict=0, unreadable=0, unknown_id=0, missing=0,
-             duplicate=0, stale=0, overlap=0, in_ignore_region=0)
+    n = dict(other_export=0, no_verdict=0, box_error=0, not_hidden=0, other_verdict=0, unreadable=0, no_occluder=0,
+             unknown_id=0, missing=0, duplicate=0, stale=0, overlap=0, in_ignore_region=0)
     rows = []
     if sheet is None:
         guess = code_occluders(seq)
@@ -62,6 +66,9 @@ def occlusions(seq, sheet=None):
     else:
         seen = set()
         for r in OS.read_sheet(sheet):
+            if export and not OS.from_export(r, export):
+                n["other_export"] += 1
+                continue
             v = norm(r.get("verdict"))
             t, f0, f1 = (norm(r.get(k)) for k in ("track", "first_frame", "last_frame"))
             readable = t.isdigit() and f0.isdigit() and f1.isdigit()
@@ -80,7 +87,10 @@ def occlusions(seq, sheet=None):
             if not readable:
                 n["unreadable"] += 1
                 continue
-            rows.append(dict(track=key[0], first=key[1], last=key[2], occluder=norm(r.get("occluder_id")) or "unknown",
+            if not norm(r.get("occluder_id")):
+                n["no_occluder"] += 1
+                continue
+            rows.append(dict(track=key[0], first=key[1], last=key[2], occluder=norm(r["occluder_id"]),
                              from_code=key in code))
         n["missing"] = len(code - seen)
     df = pd.DataFrame(rows, columns=["track", "first", "last", "occluder", "from_code"])
@@ -109,10 +119,14 @@ def _touches_ignore(seq, track, first, last):
 
 def problems(counts):
     """What stops the tracking evaluation (docs/v2_protocol_own_clips.md, Section 3): every sheet row
-    must have a verdict the guide uses, no box error may remain, and every number must be readable."""
-    words = dict(no_verdict="rows without a verdict", box_error="rows marked 'box error'",
+    must come from this export and have a verdict the guide uses, no box error may remain, every occlusion
+    must name its occluder, and every number must be readable."""
+    words = dict(other_export="rows not made from this export, so their track numbers can mean other objects "
+                              "(run tools/occluder_sheet.py on this export again)",
+                 no_verdict="rows without a verdict", box_error="rows marked 'box error'",
                  other_verdict="rows with a verdict the guide does not use",
                  unreadable="'occlusion' rows without a track or frame number",
+                 no_occluder="'occlusion' rows that name no occluder (write 'unknown' if nobody can tell)",
                  unknown_id="rows naming an ID that is not in the export",
                  missing="occlusions on the code's current list with no row on the sheet (regenerate the sheet)",
                  duplicate="duplicated rows",

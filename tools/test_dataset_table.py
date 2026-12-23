@@ -32,10 +32,11 @@ def clips_dir(tag, answers=(("occlusion", "scene"), ("occlusion", "2")), names=(
         cdir = os.path.join(clips, name); os.makedirs(cdir)
         exp = write_xml(scenario(), os.path.join(cdir, f"{name}_cvat.zip"))
         json.dump({"fps": 10.0}, open(os.path.join(cdir, "clip.json"), "w"))
-        seq, _ = OS.load_clip(exp, name)
+        seq, meta = OS.load_clip(exp, name)
         rows = [{c: "" for c in OS.COLUMNS} | dict(event=f"E{k + 1:03d}", track=e["track"], label=e["label"],
                                                    first_frame=e["first_frame"], last_frame=e["last_frame"],
-                                                   verdict=answers[k][0], occluder_id=answers[k][1])
+                                                   verdict=answers[k][0], occluder_id=answers[k][1],
+                                                   export=meta["export"])
                 for k, e in enumerate(OS.find_events(seq))]
         with open(os.path.join(cdir, f"{name}_events.csv"), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.DictWriter(f, fieldnames=OS.COLUMNS); w.writeheader(); w.writerows(rows)

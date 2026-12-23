@@ -1,0 +1,15 @@
+[
+  {"name": "pedestrian", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "cycle", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "two-wheeler", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "auto-rickshaw", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "e-rickshaw", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "car", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "lcv", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "mini-bus", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "bus", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "truck", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "animal", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "other", "type": "rectangle", "attributes": [{"name": "scene_hidden", "input_type": "checkbox", "mutable": true, "values": ["false"], "default_value": "false"}]},
+  {"name": "ignore_region", "type": "rectangle", "attributes": []}
+]
