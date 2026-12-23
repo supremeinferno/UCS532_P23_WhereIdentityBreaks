@@ -95,11 +95,26 @@ The rule has three parts:
 | Hybrid-SORT | `max_age` (ships 230) | `max_obs` 90 |
 | ByteTrack (bridge check only) | `max_lost_frames`, and `max_age` set to the same value (in ByteTrack it changes only how lost tracks are drawn) | – |
 
+**Tested on 23 Dec 2026.** One made-up box was hidden for 10, 11 and 12 frames, with the lifetime set to 10 frames. The official trackers ran from our pinned code (`p23/core.py`); the BoxMOT ones ran with the network blocked.
+
+| Tracker | Hidden 10 frames | Hidden 11 | Hidden 12 |
+|---|---|---|---|
+| SORT, OC-SORT (official) | same ID | new ID | new ID |
+| BoxMOT OC-SORT; Deep OC-SORT, Hybrid-SORT, BoostTrack++ (no ReID) | same ID | new ID | new ID |
+| ByteTrack, official and BoxMOT | same ID | **same ID** | new ID |
+
+- **So `max_age` = L does what the official SORT and OC-SORT do.** A track survives L missing frames and is gone after L + 1. The same holds at a lifetime of 3 frames (hidden 3 and 4 frames).
+- **ByteTrack keeps a lost track one frame longer than its setting.** This is true of the official code and of BoxMOT's copy alike.
+  - The cause is in the pinned official `byte_tracker.py`. A track removed in one frame stays in the lost list, because line 283 takes away only the tracks removed in earlier frames. So the track can still be matched on the next frame (line 204).
+  - The bridge check compares like with like, so it is unaffected.
+  - Our "matched lifetime" comparisons, however, give ByteTrack one frame more than SORT and OC-SORT. Section 9 lists this as a team decision.
+
 ## 5. ReID weights
 
 - **What BoxMOT uses by default:** `osnet_x0_25_msmt17.pt`, an OSNet model trained on MSMT17, which is a dataset of people.
   - BoxMOT downloads it from Google Drive (file id `1sSwXSUlj4_tHZequ_iZ8w_Jh0VaRQMqF`) and checks no hash.
 - **Pinned:** sha256 `6f57607fed9f502b9efed546108132ee715df5a5b6e6932c6269bacb47f59f99`, 3,057,863 bytes, downloaded 23 Dec 2026.
+  - Kept at `data/weights_reid/osnet_x0_25_msmt17.pt`. The `data/` folder is not in git, so keep a copy in the team drive too: the Drive link may disappear one day, and the hash only helps while a copy exists.
 - **Why the file needs care.**
   - BoxMOT opens ReID files with `torch.load(weights_only=False)`, which runs any code hidden in the file.
   - PyTorch's safe mode cannot open this file at all, because it uses the format from before PyTorch 1.6.
@@ -129,12 +144,16 @@ The rule has three parts:
 - **Output format.** BoxMOT returns one row per box: `[x1, y1, x2, y2, id, conf, cls, det_ind]`.
   - IDs start at 0. The runner adds 1 and writes the usual MOT text format.
   - The boxes are the trackers' own estimates, as with the official trackers.
+  - **Tested (Section 4 test):** no tracker, official or BoxMOT, outputs a box for an object while it is hidden. So BoxMOT's output follows the same rule as the official trackers' and is used as it comes.
+  - **After an object comes back,** the official SORT and OC-SORT wait for 3 hits before showing its track again, and so do BoxMOT's OC-SORT, Deep OC-SORT and BoostTrack++. Hybrid-SORT ships `min_hits` 1, and ByteTrack (official and BoxMOT) shows a found-again track at once. StrongSORT was not in this test.
 - **Bridge check.** We set BoxMOT's OC-SORT and ByteTrack to the official runs' settings (table in Section 3) and run them on one sequence's oracle input.
   - HOTA and IDF1 should agree with the official code's within 1 point.
   - A bigger gap must be explained before any BoxMOT number is used.
   - This one check tests the file hand-over, the column order and the lifetime mapping together.
+  - **Which settings to match.** Section 3's table lists only settings with the same name in both. BoxMOT's ByteTrack also has `min_hits` and its own duplicate-removal and matching settings. So the bridge run matches every setting, from a full comparison made when the runner is written, not only the four rows shown.
 - **Same checks as the official trackers.** `tools/track_own.py` runs the perfect-tracker and swap checks on every clip, for BoxMOT trackers too.
 - **No downloads during a run.** The runner blocks the network, as the test runs did.
+- **The runner's own tests repeat the hidden-box test** of Section 4 (lifetimes and output rule), so a later BoxMOT version cannot change them unnoticed.
 
 ## 8. What the test run showed (23 Dec 2026)
 
@@ -148,7 +167,16 @@ We ran every BoxMOT 26.0.0 tracker at its shipped settings on made-up boxes, wit
 | Segmentation masks | MAF-HDA |
 | 3D boxes and camera data | EagerMOT |
 
+- **With ReID switched off** (`use_embeddings` false), Deep OC-SORT, Hybrid-SORT and BoostTrack++ ran on a black frame and downloaded nothing. StrongSORT refuses that setting.
+- **The hidden-box test** is in Sections 4 and 7.
+
 ## 9. Not decided here
 
 - **The FastTracker benchmark.** Its pre-registered analysis uses the official SORT, ByteTrack and OC-SORT only. Any BoxMOT run on it is exploratory and labelled so.
 - **UCMCTrack and TrackTrack:** whether to run them from their own code.
+- **ByteTrack's extra frame (Section 4). This is the team's call.**
+  - The choice is between two options:
+    - give ByteTrack a setting of L − 1, so every tracker keeps a lost track for exactly L frames;
+    - keep ByteTrack's public behaviour and state the one-frame difference in the paper.
+  - At 1 s the extra frame comes on top of 10 frames on our clips, and on top of 15 or 30 on FastTracker, depending on the video's frame rate.
+  - It also touches the FastTracker comparison and the frozen ride-along test, whose "matched lifetime" arms gave SORT and OC-SORT one frame less than ByteTrack. The frozen test is not changed.
