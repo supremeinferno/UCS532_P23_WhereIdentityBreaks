@@ -1,0 +1,43 @@
+# The picture test (docs/v2_pictures_preregistration.md). This file holds only what single pictures add.
+# The two detectors, the matching, the rider rule, the hidden share, "beside" (near_mult), the resamples and the seed
+# come from detection_study in default.yaml, which is locked.
+pictures: configs/pictures_list.csv           # the chosen pictures, fixed before any detector ran on them
+test:                         # Bengaluru traffic cameras, CC BY 4.0
+  dataset: iisc-aim/BMD-45
+  revision: "3e3f6a0b4834d282890c34986216c487914c5dff"
+  folder: BMD-45-Val
+  labels:
+    BMD-45-Val/_annotations.coco.json: "037749672a059d85b6daaa982e9f2f6b158b959d348e67852d3141c92acc8ea9"
+seen:                         # the UVH-26 detector was trained and tuned on these pictures: none of them takes part
+  dataset: iisc-aim/UVH-26
+  revision: "59f82c57821e8a54dc40bc1f42e83909dbad0b70"
+  labels:
+    UVH-26-Train/UVH-26-MV-Train.json: "7a575d1131cd8dea32e736b1919a4e073dae328d1a7c9d4842f65bfb60c43a92"
+    UVH-26-Val/UVH-26-MV-Val.json: "9d279f48589e653d7749b9636c945a8763b457c067f23ea79def3fa70c8e8ab4"
+looked_at: [124161, 124162, 124251, 124602, 124924, 124948, 644210, 644228, 644259, 644289, 644326, 644416]   # opened while planning
+layout: {iou: 0.7, share: 0.5, least: 3}      # the same scene: half of a picture's boxes (at least 3 boxes) lie on boxes of the other
+classes:
+  tw: [Two-wheeler, Bicycle]                  # riders are inside these boxes
+  big: [Bus, Truck, Mini-bus]
+  other: [Hatchback, Sedan, SUV, MUV, Van, LCV, Tempo-traveller, Three-wheeler]   # beside one of these, but not beside a bus or truck
+size_ratio: 1.35              # partners: height and width both within this factor
+size_ratio_checks: [1.25, 1.5]
+uncovered: 0.05               # check: only two-wheelers hidden by less than this
+lenient: {inside: 0.7, height: 0.3333}        # check: a found vehicle this much inside the label, and at least this tall, also counts
+large_gap: 0.10               # one more in ten is missed
+level: 97.5                   # two main results, one per detector: 5% shared between them
+guard: 1.5                    # every verdict uses an interval this much wider, because the cameras are not named
+fit: {classes: [Hatchback, Sedan, SUV, MUV, Bus, Truck], height: 64, least: 0.5}   # COCO must find this share of the uncovered ones this tall
+more_detectors:               # two other networks trained on COCO: is it one network's habit? (pictures scaled to 640 only)
+  YOLO26-X:
+    weights: data/weights_coco/yolo26x.pt
+    url: https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26x.pt
+    sha256: "9fdd44a31c504547ffb81d2c6d9e6dac3493c8eaa8b0398d3f43bae6c7003e92"
+    tw: [bicycle, motorcycle]
+    person: [person]
+  RT-DETR-X:
+    weights: data/weights_coco/rtdetr-x.pt
+    url: https://github.com/ultralytics/assets/releases/download/v8.4.0/rtdetr-x.pt
+    sha256: "81071ffee0986edff2dd2d790da364843b66717cdc61d9491edb50790fd3345b"
+    tw: [bicycle, motorcycle]
+    person: [person]

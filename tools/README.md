@@ -16,6 +16,12 @@ Run every command from the project's main folder. Each file says at its top what
 | `detstudy_own.py` | The same test on our own clips |
 | `detstudy_align_diag.py`, `detstudy_align_by_object.py`, `detstudy_eye_check.py` | Check that video frames and ground truth line up in time |
 
+**Picture test: two-wheelers beside a bus or truck, in public pictures from Bengaluru**
+
+| Tool | What it does |
+|---|---|
+| `picstudy_run.py` | Chooses the pictures, stamps the rules, downloads the pictures (6.3 GB), runs the detectors and the analysis, each as its own stage |
+
 **Making our own dataset**
 
 | Tool | What it does |

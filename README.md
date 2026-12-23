@@ -14,7 +14,7 @@ flowchart LR
   C --> E["Tracking test: does it keep its identity?"]
 ```
 
-**Where it stands (23 December 2026).** The method and the rules are fixed, the code is written, and there is a first result on public data. The main result needs our own junction clips, which wait for ethics approval and permission to film.
+**Where it stands (23 December 2026).** There is a first result on public videos. A larger test, on 1,948 public pictures from Bengaluru's traffic cameras, comes next, and its rules are fixed. The deciding comparison of the two detectors, and everything about tracking, need our own junction clips, which wait for ethics approval and permission to film.
 
 ## What we have found so far
 
@@ -28,7 +28,9 @@ All three findings come from FastTracker-MOT (2025), 12 public traffic-camera vi
 
 *Each line is one video, from the detector trained on everyday photos (COCO) to the one trained on Indian traffic (UVH-26). Blue lines rise: UVH-26 found more. The two panels on the left, near a bus or truck, are the ones the question is about.*
 
-The third question is the heart of the project, and public data cannot settle it. Only 3 of the 12 videos have enough two-wheelers near a bus or truck. The closest Indian dataset, TrafficMOT (ACM MM 2024), has released 27 clips of 30 frames, without occlusion labels. So the deciding test will run on our own clips.
+The third question is the heart of the project, and the public videos cannot settle it: only 3 of the 12 have enough two-wheelers near a bus or truck. The closest Indian video dataset, TrafficMOT (ACM MM 2024), has released 27 fully labelled clips of 30 frames, without occlusion labels.
+
+**Next: is a two-wheeler harder to find when it is beside a bus or truck?** Public pictures can answer this. [BMD-45](https://huggingface.co/datasets/iisc-aim/BMD-45) (2026) has labelled pictures from Bengaluru's traffic cameras. In 1,948 of them, all new to the Indian detector, a two-wheeler is beside a bus or truck. We compare each one with two-wheelers of the same size in the same picture that are not beside one. The [rules](docs/v2_pictures_preregistration.md) are fixed, and we have run no detector on these pictures yet. The test also compares the two detectors, but UVH-26 was trained on pictures from the same camera network, so that part shows its best case. The deciding comparison, and everything about tracking, still need our own clips.
 
 ## Find your way around
 
@@ -38,10 +40,10 @@ The third question is the heart of the project, and public data cannot settle it
 | [`tools/`](tools) | Every command, with its tests |
 | [`p23/`](p23) | The project's own code |
 | [`runs/`](runs) | Saved results, so that every number can be checked |
-| [`configs/`](configs/default.yaml) | All settings, in one file |
+| [`configs/`](configs) | All settings: `default.yaml`, and `pictures.yaml` with its list of pictures for the picture test |
 | [`results/`](results) | Version 1's detections on the public videos, which two tools still read |
 
-Every folder except `configs` opens with a short guide to its files. **With only five minutes,** read the [detection result](docs/v2_detection_result.md), then the [paper draft](docs/v2_paper_draft.md).
+Every other folder opens with a short guide to its files. **With only five minutes,** read the [detection result](docs/v2_detection_result.md), then the [paper draft](docs/v2_paper_draft.md).
 
 ## Run it
 
@@ -83,7 +85,7 @@ To run the detectors again as well, delete `runs/v2/detstudy/dets` and run the `
 ## How the results are protected
 
 - **Rules first.** The question, the data and the decision rule are written down and hash-stamped before a test runs. For the detection study, merge commits signed by GitHub show this order, and its code refuses to run if a rule has changed. For the bus idea (finding 2), the rules and the result were first committed together, so only our own time stamps show it.
-- **What we had seen before.** On the public videos the detection study was not blind. Version 1 had already run an older detector on them, and what it missed there led to the question. Our own clips will be the clean test: none has been filmed yet, so no detector has seen one ([details](docs/v2_detection_deviations.md)).
+- **What we had seen before.** On the public videos the detection study was not blind. Version 1 had already run an older detector on them, and what it missed there led to the question. Our own clips will be the clean test: none has been filmed yet, so no detector has seen one ([details](docs/v2_detection_deviations.md)). For the picture test, Section 2 of its [rules](docs/v2_pictures_preregistration.md) lists what we had seen.
 - **Labels.** Every result is marked as pre-registered or exploratory.
 - **Controls.** A perfect tracker must score 100, and one swapped identity must show up as exactly two switches in each video.
 - **Newer trackers.** They run from one library. For the two trackers that we also run from official code, OC-SORT and ByteTrack, the library agrees with it within 0.2 points on seven videos with perfect boxes. The other four were not compared ([details](docs/v2_boxmot_pin.md)).
@@ -102,11 +104,12 @@ Version 1, with its report, slides, authors and credits, is kept under the tag [
 
 ## What is left
 
-1. **Ethics approval** (or a written exemption) and **permission for the filming spots**. Drafts are in [docs/ethics](docs/ethics).
-2. **A pilot clip.** It tells us how much video the test needs.
-3. **Filming and annotation.** A second person annotates about 10% again, so that we can report agreement.
-4. **The deciding detection test** on our clips, then the tracker comparison. The code for both is written and tested.
-5. **The paper.** The target is ICVGIP 2027.
+1. **The picture test.** The rules, the code and the list of pictures are ready.
+2. **Ethics approval** (or a written exemption) and **permission for the filming spots**. Drafts are in [docs/ethics](docs/ethics).
+3. **A pilot clip.** It tells us how much video the tracking test needs.
+4. **Filming and annotation.** A second person annotates about 10% again, so that we can report agreement.
+5. **The deciding detection test** on our clips, then the tracker comparison. The code for both is written and tested.
+6. **The paper.** The target is ICVGIP 2027.
 
 ## AI use
 
@@ -123,7 +126,8 @@ Our code is under the MIT licence ([LICENSE](LICENSE)). Reused code, data and we
 | OC-SORT (Cao et al., 2023) | [noahcao/OC_SORT](https://github.com/noahcao/OC_SORT) | MIT |
 | TrackEval | [JonathonLuiten/TrackEval](https://github.com/JonathonLuiten/TrackEval) | MIT |
 | BoxMOT, the newer trackers | [PyPI, version 26.0.0](https://pypi.org/project/boxmot/26.0.0/) | AGPL-3.0 |
-| YOLO11, RT-DETR | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | AGPL-3.0 |
+| YOLO11, YOLO26, RT-DETR | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | AGPL-3.0 |
 | FastTracker-MOT videos | [Hamidreza-Hashemp/FastTracker-Benchmark](https://huggingface.co/datasets/Hamidreza-Hashemp/FastTracker-Benchmark) | bigscience-openrail-m |
 | UVH-26 detector | [iisc-aim/UVH-26](https://huggingface.co/iisc-aim/UVH-26) | Apache-2.0 on its page; the file itself carries an AGPL-3.0 mark |
+| BMD-45 and UVH-26 pictures and labels (Sharma et al., 2026 and 2025) | [iisc-aim/BMD-45](https://huggingface.co/datasets/iisc-aim/BMD-45), [iisc-aim/UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26) | CC BY 4.0 |
 | CVAT, the labelling program | [cvat.ai](https://www.cvat.ai) | MIT |

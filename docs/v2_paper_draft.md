@@ -22,7 +22,7 @@ We first tried the obvious remedy, a better guess of where the hidden object is.
 - **Q1.** Are two-wheelers near a bus or truck missed more often than those far from one, even when they are mostly visible?
 - **Q2.** Does a detector trained on Indian traffic miss fewer of them than the same detector trained on everyday photographs?
 
-Public data cannot answer these questions. In FastTracker-MOT, only 3 of the 12 videos have at least 50 boxes of two-wheelers near a bus or truck, so even a result that points the same way in every video could not reach p < 0.05. Indian traffic datasets either have single images without identities [UVH-26 2025; BMD-45 2026] or very short clips without occlusion labels [TrafficMOT 2024].
+Public videos cannot answer these questions. In FastTracker-MOT, only 3 of the 12 videos have at least 50 boxes of two-wheelers near a bus or truck, so even a result that points the same way in every video could not reach p < 0.05. The Indian clips that are public are very short and have no occlusion labels [TrafficMOT 2024]. Single pictures can answer Q1: BMD-45 [BMD-45 2026] has 1,948 pictures from Bengaluru's traffic cameras that the Indian detector never saw and that show a two-wheeler beside a bus or truck. We test Q1 on them, with rules fixed in advance (`docs/v2_pictures_preregistration.md`). They can show Q2 only on the Indian detector's home ground, because it was trained on pictures from the same camera network. [WAITS: the result.] The deciding test of Q2, and all of tracking, need new clips.
 
 We contribute:
 
