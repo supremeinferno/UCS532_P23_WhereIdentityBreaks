@@ -57,6 +57,17 @@ Start real annotation only after this test passes.
 
 **Pilot first.** Film one session, cut **one 30–60 s pilot clip**, and annotate it fully (Steps 3–7) before filming the rest. The pilot measures two things that decide the dataset size: how many hours annotation really takes, and **R**, the number of small road users per minute that pass behind a bus or truck. Video needed ≈ 150 ÷ R minutes.
 
+When the pilot's occluder sheet is filled in, run:
+```
+python tools/pilot_rate.py <clip>_cvat.zip --clip <clip> --sheet <clip>_events.csv --hours <person-hours from the time log>
+```
+It reports:
+- R, with a rough interval, and the minutes of video needed for about 150 such events;
+- how many two-wheeler and cycle boxes per minute are near a bus or truck. The detection study needs clips with at least 50 of them each, at least 6 such clips, and 10 are planned;
+- the person-hours per minute of video.
+
+Without `--sheet`, it gives a rough first look from the boxes alone.
+
 ## Step 3. Labels
 
 Use these 12 labels, spelled exactly like this, plus `ignore_region` (Step 4). Choose the label once per track.
@@ -192,3 +203,4 @@ Recording is at 30 fps; **annotation is at 10 frames per second.** The time budg
 3. Done (23 Dec 2026): `p23/cvat.py` reads "CVAT for video 1.1" files (Outside, `scene_hidden`, ignore regions) into a sequence. The detection study's stages for our clips (`tools/detstudy_own.py`) use it, and they are stamped before any clip exists. Still to do: connect it to the tracking pipeline once the pilot clip exists.
 4. Done (23 Dec 2026): `tools/occluder_sheet.py` writes the event list and the picture strips. It has been tested on made-up exports (`tools/test_occluder_sheet.py`), and on Korean ground truth turned into a CVAT export.
 5. Done (23 Dec 2026): `tools/agreement.py` covers the second annotation (TrackEval scores, plus label and `scene_hidden` agreement) and the occluder sheet (verdict, occluder ID and label, and each person against Eq. 1). It has been tested on made-up exports (`tools/test_agreement.py`).
+6. Done (23 Dec 2026): `tools/pilot_rate.py` turns the pilot's export and occluder sheet into R, the video needed, near boxes per minute and person-hours per minute. It has been tested on made-up exports (`tools/test_pilot_rate.py`).
