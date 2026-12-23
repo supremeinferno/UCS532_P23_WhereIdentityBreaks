@@ -13,6 +13,8 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import pilot_rate as PR                         # noqa: E402
 import occluder_sheet as OS                     # noqa: E402
+from p23 import cvat as CV, core as C           # noqa: E402
+from p23.util import load_config                # noqa: E402
 from cvat_fixtures import N, scenario, write_xml   # noqa: E402
 
 TMP = tempfile.mkdtemp(prefix="p23_pilot_rate_test_")
@@ -74,6 +76,27 @@ def the_sheet_overrides_the_code():
                                                  dict(track="1", first_frame="1", last_frame="2", verdict="occlusion", occluder_id="6")]))
     assert r["sheet_rows_without_verdict"] == 1 and r["sheet_rows_unreadable"] == 1, r
     assert r["target_occlusions"] == 2 and r["targets_by_occluder"] == {"bus": 1, "truck": 1}, r   # ID 6 is the truck
+
+
+@test
+def the_scene_hidden_tick_does_not_change_near_boxes():
+    # The pilot tool loads clips with the tick folded in (occluder_sheet.load_clip); the detection study's
+    # own-clip stage does not (tools/detstudy_own.py). Near boxes must come out the same either way.
+    T = scenario()
+    lab, bs = T[0]
+    T[0] = (lab, [(f, x1, y1, x2, y2, out, True) for f, x1, y1, x2, y2, out, _ in bs])    # two-wheeler ticked throughout
+    p = write_xml(T, os.path.join(TMP, "ticked_cvat.zip"))
+    S = load_config(os.path.join(ROOT, "configs", "default.yaml"))["detection_study"]
+    pilot, _ = OS.load_clip(p, "T")
+    boxes, meta = CV.read_cvat_video(p)
+    own = CV.to_sequence(boxes, meta, "T", 10.0)
+    C.add_occlusion(own)
+    tw = lambda q: q.gt_all[q.gt_all.id == 1].sort_values("frame")
+    assert (tw(pilot).vis == 0).all() and not (tw(own).vis == 0).all(), "the tick did not land"
+    a, b = PR.near_boxes(pilot, S), PR.near_boxes(own, S)
+    cols = ["frame", "id", "near", "vis"]
+    assert a[cols].reset_index(drop=True).equals(b[cols].reset_index(drop=True)), (a[cols], b[cols])
+    assert PR.report(p, "T")["near_boxes"] == 5
 
 
 @test
