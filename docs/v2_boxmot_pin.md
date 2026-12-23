@@ -109,9 +109,9 @@ The rule has three parts:
   - Such a track then stays on the "removed" list for good (line 284 only ever adds). The next time it is lost, it is dropped at once.
 - **ByteTrack stays at L, like the others.** This was Claude's choice on 23 Dec 2026; the team can change it before any clip is tracked.
   - An earlier version of this note offered L − 1 as a way to make all trackers match. That would be worse: every gap of exactly L frames would then go through the faulty path and leave a broken track, which does not happen to SORT or OC-SORT.
-  - We do not patch the official code.
-- **What the paper does about it.** It states the extra frame, and gives every comparison with ByteTrack a second time with a corrected ByteTrack, the row "ByteTrack (exact)" in `tools/track_own.py`.
-  - It runs the same official file. After each frame, the tracks just removed also leave the lost list.
+  - The "ByteTrack" row is always the official code, unmodified. It is the baseline.
+- **What the paper does about it.** It states the extra frame, and gives every comparison with ByteTrack a second time with "ByteTrack (exact)", a row in `tools/track_own.py`.
+  - This is our own variant, with one change made while it runs: after each frame, the tracks just removed also leave the lost list. It is reported as a check and never as the ByteTrack baseline.
   - It keeps a track through exactly L missing frames, and the track carries on as normal afterwards, like SORT and OC-SORT.
 - **It can matter.** On FastTracker with perfect boxes, ByteTrack's lead over OC-SORT is no longer clear once the extra frame is removed (`docs/v2_ridealong_result.md`, note under "Rechecked paired comparisons").
 - `tools/test_track_own.py` checks the behaviour of the official trackers and of the corrected ByteTrack.
