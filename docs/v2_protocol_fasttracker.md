@@ -139,7 +139,7 @@ The paper's text and its Table XI also disagree with each other (MOTA 63.8 again
 - **Detector input, as used in v1 and the ride-along test.** YOLOv8m with COCO weights, confidence ≥ 0.1, image size 1280, COCO classes person, bicycle, car, motorcycle, bus and truck. It is run once and the boxes are cached.
   - **To do (v2 plan):** YOLO11-X with COCO weights against YOLO11-X trained on UVH-26.
 - **Trackers.** Official code at pinned commits: SORT `2236dff5…`, ByteTrack `d1bf0191…`, OC-SORT `8462e7e7…`.
-  - **To do (v2 plan):** the 2023+ trackers in BoxMOT at a pinned version.
+  - **To do (v2 plan):** the 2023+ trackers in BoxMOT at a pinned version. Pinned on 23 Dec 2026 to BoxMOT 26.0.0 (`docs/v2_boxmot_pin.md`). On this benchmark, any BoxMOT run is exploratory.
 - **Track lifetime.** How long a lost track is kept. It is set in seconds and converted with each video's frame rate. The default is 1 s, ByteTrack's public default (30 frames at 30 fps, 15 at 15 fps).
 - **No tuning on the test set.** FastTracker-MOT is test data only, so tracker settings come from each tracker's published defaults.
   - An exploratory check on these same 12 videos found a 3-second lifetime much better: 59 instead of 27 of the 64 target events kept, with oracle boxes.
@@ -190,6 +190,7 @@ Effect: overall metrics move by about 1 point, the intervals are 1.5–1.8 times
 1. Done (23 Dec 2026): `traffic.revision` is pinned, and the 12 hashes are checked when loading.
 2. Add per-class scores, if the paper needs them.
 3. Add the v2 detectors (YOLO11-X, COCO and UVH-26) and the BoxMOT trackers, all at pinned versions.
+   - Done (23 Dec 2026): BoxMOT is pinned to 26.0.0 (`docs/v2_boxmot_pin.md`). The program that runs its trackers is still to do.
    - Done (23 Dec 2026): the UVH-26 weights and annotations are pinned to repository commits (`uvh26.detector_revision`, `uvh26.revision`), and their sha256 is checked after download. v1's weights path was wrong, so v1 never ran the UVH-26 detector.
 4. Decide whether to report MOTA and IDF1. If we do, their pre-2023 papers must be cited; see `docs/v2_related_work.md`.
 5. Fix the gap-sweep sampling (v1's last bug). It does not affect anything in this protocol.

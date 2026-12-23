@@ -62,10 +62,10 @@ Written on 23 Dec 2026, before any clip of ours existed. The FastTracker protoco
   - No value is chosen from it on our clips.
   - Protocol §6 explains why: the longer lifetime that looked better on FastTracker was found on test data, so it cannot be chosen there either.
 - **The pilot stays in the results,** since nothing is tuned.
-- **Other settings:** each tracker's published defaults.
+- **Other settings:** each tracker's published defaults. For the BoxMOT trackers, these are the values BoxMOT 26.0.0 ships, with only the lifetime changed (`docs/v2_boxmot_pin.md`, Section 3).
 - **Trackers:**
   - Now: the official SORT, ByteTrack and OC-SORT at their pinned commits (protocol §6). They also test the pipeline.
-  - Later: the 2023+ baselines from BoxMOT, pinned to one version in a later change, before any tracking run on our clips.
+  - The 2023+ baselines from BoxMOT, pinned on 23 Dec 2026 to BoxMOT 26.0.0 before any clip of ours existed (`docs/v2_boxmot_pin.md`). That note fixes which trackers run, their settings and lifetimes, the ReID weights and the checks before use. The program that runs them comes in a later change.
   - The tool takes a list of trackers, so new ones plug in without other changes.
 
 ## 7. Detector inputs
