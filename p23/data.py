@@ -1,62 +1,19 @@
 """
-p23/data.py - getting the data onto disk, the same way on every machine.
+p23/data.py - loading videos.
 
-  1. FastTracker-MOT (Hashempoor et al., 2025): 12 dense traffic-camera videos with public ground truth. Its version is
-     pinned, and a ground-truth file with another sha256 stops the run.
-  2. Our own clips: cutting a video into the frames that are labelled (tools/pre_annotate.py uses extract_frames).
-  3. UVH-26 (Sharma et al., 2025): its label file, for occlusion counts, and the weights of its YOLO11-X detector.
-
-Data is never committed: it is downloaded into data/.
+  * FastTracker-MOT (Hashempoor et al., 2025): 12 dense traffic-camera videos with public ground truth. The version is
+    pinned: a ground-truth file with another sha256 stops the run. tools/get_data.py downloads the videos.
+  * Our own clips: cutting a video into the frames that are labelled (tools/pre_annotate.py).
 """
-import os, io, json, glob, zipfile, hashlib
-import pandas as pd
+import os, io, zipfile, hashlib
 
-from .core import Sequence, load_mot_sequence, GT_COLS
+from .core import load_mot_sequence
 
 # Labels used for our own clip (and pre-loaded into CVAT). Order = class id 1..6.
 OWN_LABELS = ["pedestrian", "cycle", "two-wheeler", "auto-rickshaw", "e-rickshaw", "car", "lcv", "mini-bus", "bus",
               "truck", "animal", "other", "ignore_region"]   # v2 guide, Step 3 (same list as p23/cvat.py)
 # COCO -> our labels, used only to pre-draw boxes for the annotators.
 COCO_TO_OWN = {0: "pedestrian", 1: "cycle", 2: "car", 3: "two-wheeler", 5: "bus", 7: "truck"}
-
-
-def get_traffic(cfg, log):
-    """FastTracker-MOT dense-traffic benchmark (2025): MOT layout <seq>/gt/gt.txt, img1/, seqinfo.ini."""
-    root = cfg.get("local_dir") or os.path.join(cfg["_data_dir"], "traffic")
-    wanted = list(cfg.get("sequences") or [])
-
-    def found():
-        out = {}
-        for g in sorted(glob.glob(f"{root}/**/gt/gt.txt", recursive=True)):
-            d = os.path.dirname(os.path.dirname(g))
-            if os.path.isdir(f"{d}/img1"):
-                out[os.path.basename(d)] = d
-        return out
-
-    have = found()
-    missing = [s for s in wanted if s not in have] if wanted else ([] if have else ["*"])
-    if missing and not (cfg.get("local_dir") and have):
-        from huggingface_hub import snapshot_download
-        sub = cfg["subdir"].strip("/")
-        pats = [f"{sub}/{s}/*" for s in missing] if wanted else [f"{sub}/*"]
-        log.info(f"downloading {cfg['hf_repo']} {missing} (about 1 GB per video) ...")
-        snapshot_download(cfg["hf_repo"], repo_type="dataset", local_dir=root, allow_patterns=pats,
-                          revision=cfg.get("revision"))
-        have = found()
-    names = [s for s in wanted if s in have] if wanted else sorted(have)
-    if not names:
-        raise RuntimeError(f"traffic sequences not found under {root}")
-    if cfg.get("verify_gt", True):
-        check_traffic_gt({s: have[s] for s in names}, cfg.get("gt_sha256") or {}, log)
-    log.info(f"traffic benchmark: {len(names)} videos used: {names}")
-    seqs = []
-    for s in names:
-        q = load_traffic_sequence(have[s], log)
-        log.info(f"  {s}: {q.n_frames} frames, {q.fps:g} fps, {q.width}x{q.height}, "
-                 f"{q.gt['id'].nunique()} tracks, {len(q.gt)} boxes, "
-                 f"classes {q.gt.cls.map(q.class_names).value_counts().to_dict()}")
-        seqs.append(q)
-    return seqs
 
 
 def check_traffic_gt(dirs, expected, log):
@@ -163,62 +120,8 @@ def write_cvat_mot(path, rows, labels=OWN_LABELS):
         z.writestr("gt/labels.txt", "\n".join(labels) + "\n")
 
 
-def vehicles_only(seq, exclude=("pedestrian",)):
-    """The same clip with pedestrians removed from the ground truth (for vehicle-only detectors)."""
-    keep = [c for c, n in seq.class_names.items() if n not in exclude]
-    g = seq.gt_all[seq.gt_all.cls.isin(keep)].copy()
-    out = Sequence(seq.name + "-vehicles", g, g.copy(), seq.n_frames, seq.fps, seq.width, seq.height,
-                   seq.img_dir, seq.img_pattern, {c: seq.class_names[c] for c in keep}, False, seq.img_offset)
-    return out
-
-
-# ----------------------------------------------------------------------------
-# UVH-26
-# ----------------------------------------------------------------------------
-# UVH-26's 14 classes (v1.0: Hatchback, Sedan, SUV, MUV, Bus, Truck, Three-wheeler, Two-wheeler, LCV,
-# Mini-bus, Tempo-traveller, Bicycle, Van, Others) grouped into our labels. v2 fix: v1 listed
-# '2-Wheeler', '3-Wheeler' and 'Cycle', which are not UVH-26's names, so 30,211 two-wheelers,
-# 10,467 three-wheelers and 681 bicycles of the validation set silently became 'other'.
-UVH_GROUPS = {"Two-wheeler": "two-wheeler", "Three-wheeler": "three-wheeler", "Bicycle": "cycle",
-              "Hatchback": "car", "Sedan": "car", "SUV": "car", "MUV": "car", "Van": "car",
-              "Bus": "bus-truck", "Mini-bus": "bus-truck", "Tempo-traveller": "bus-truck",
-              "Truck": "bus-truck", "LCV": "bus-truck", "Others": "other",
-              # v1's spellings, kept as aliases so either form maps the same way
-              "2-Wheeler": "two-wheeler", "3-Wheeler": "three-wheeler", "Cycle": "cycle",
-              "M. Bus": "bus-truck", "T. Traveller": "bus-truck", "Other": "other"}
-
-
 def _norm(name):
     return str(name).lower().replace(" ", "").replace(".", "").replace("-", "").replace("_", "")
-
-
-def _uvh_group(name):
-    """Our label for one UVH-26 class name. An unknown name stops the run (v1 guessed, and guessed wrong)."""
-    if name in UVH_GROUPS:
-        return UVH_GROUPS[name]
-    for k, v in UVH_GROUPS.items():
-        if _norm(k) == _norm(name):
-            return v
-    raise ValueError(f"UVH-26 class '{name}' is not in UVH_GROUPS; add it there. Known: {sorted(UVH_GROUPS)}")
-
-
-def uvh26_sequence(coco, log=None):
-    """UVH-26 COCO annotations -> one Sequence with one 'frame' per image, classes grouped by UVH_GROUPS."""
-    cats = {c["id"]: c["name"] for c in coco["categories"]}
-    grp = {k: _uvh_group(n) for k, n in cats.items()}
-    groups = sorted(set(grp.values()))
-    gid = {g: i + 1 for i, g in enumerate(groups)}
-    img = {im["id"]: (im.get("width", 1920), im.get("height", 1080)) for im in coco["images"]}
-    order = {iid: k + 1 for k, iid in enumerate(sorted(img))}
-    rows = [[order[a["image_id"]], k + 1, *a["bbox"], 1, gid[grp[a["category_id"]]], 1.0]
-            for k, a in enumerate(coco["annotations"]) if a["image_id"] in order]
-    g = pd.DataFrame(rows, columns=GT_COLS)
-    g = g[(g.w > 1) & (g.h > 1)]
-    if log:
-        log.info(f"UVH-26 validation: {len(img)} images, {len(g)} boxes, class groups "
-                 f"{ {n: grp[k] for k, n in cats.items()} }")
-    return Sequence("UVH-26-val", g, g.copy(), len(img), 1.0, 1920, 1080, None, "",
-                    {v: k for k, v in gid.items()}, False)
 
 
 def check_sha256(path, expected, what):
@@ -229,38 +132,3 @@ def check_sha256(path, expected, what):
     if got != expected:
         raise RuntimeError(f"{what}: {path} has sha256 {got}, expected {expected}. "
                            "Delete the file and run again to download the pinned version.")
-
-
-def get_uvh26_annotations(cfg, log):
-    """Download only the UVH-26 validation COCO file at the pinned dataset commit, check its hash, and
-    return it as one Sequence. v2 fix: v1 fell back to the newest files when its revision failed."""
-    from huggingface_hub import list_repo_files, hf_hub_download
-    repo, rev = cfg["hf_repo"], cfg["revision"]
-    files = list_repo_files(repo, repo_type="dataset", revision=rev)
-    js = [f for f in files if f.endswith(".json") and cfg["ann_pattern"].lower() in f.lower()]
-    if len(js) != 1:
-        raise RuntimeError(f"UVH-26: {len(js)} files match '{cfg['ann_pattern']}' in {repo}@{rev}, need exactly 1: {js[:10]}")
-    p = hf_hub_download(repo, js[0], repo_type="dataset", revision=rev,
-                        local_dir=os.path.join(cfg["_data_dir"], "uvh26"))
-    check_sha256(p, cfg.get("ann_sha256"), "UVH-26 annotations")
-    log.info(f"UVH-26: using {js[0]} (dataset commit {rev[:8]}, sha256 checked)")
-    with open(p) as f:
-        coco = json.load(f)
-    return uvh26_sequence(coco, log), js[0], rev
-
-
-def get_uvh26_detector(cfg, log):
-    """Path to UVH-26's released YOLO11-X weights (Bengaluru CCTV, 14 vehicle classes) at the pinned
-    model-repository commit, or None if they cannot be downloaded. Downloaded bytes that are not the
-    pinned file stop the run. v2 fix: v1 looked in the wrong folder and never found the weights."""
-    from huggingface_hub import hf_hub_download
-    rev = cfg["detector_revision"]
-    try:
-        p = hf_hub_download(cfg["hf_repo"], cfg["detector_weights"], repo_type="model", revision=rev,
-                            local_dir=os.path.join(cfg["_data_dir"], "uvh26"))
-    except Exception as e:
-        log.info(f"UVH-26 detector not available -> Indian-detector comparison skipped: {repr(e)[:200]}")
-        return None
-    check_sha256(p, cfg.get("detector_sha256"), "UVH-26 detector weights")
-    log.info(f"UVH-26 detector: {p} (model commit {rev[:8]}, sha256 checked)")
-    return p

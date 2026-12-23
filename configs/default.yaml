@@ -2,15 +2,8 @@
 
 data_dir: data                # not committed: videos, frames, weights, cloned public code
 
-traffic:                      # FastTracker-MOT, Hashempoor & Hwang 2025 - dense urban-traffic CCTV, public GT
-  enabled: true
-  hf_repo: Fleyderer/FastTracker-Benchmark-MOT
-  subdir: FastTracker-Benchmark-MOT/train
-  revision: "c4069d2d2df8ceaff68c729f055dc6164d55d4c4"   # mirror commit of 17 Feb 2026; its gt.txt files equal the official release (7e16fad)
-  sequences: []               # empty = all 12 videos (about 13 GB); list names to use a subset
-  local_dir: null
-  verify_gt: true             # stop if a video's gt/gt.txt is not the pinned 2026 release (hashes below)
-  gt_sha256:                  # sha256 of each video's gt/gt.txt in the pinned release
+traffic:                      # FastTracker-MOT (Hashempoor et al., 2025), official release 7e16fad
+  gt_sha256:                  # sha256 of each video's gt/gt.txt; another file stops the run
     task_day_left_turn: "d061e084186ac50a41dcf38b688817281186e3263b8f981b1c0589bbc2c8e002"
     task_day_occlusion: "ea8f82e5c8e551d39533c2e93ad55672ce3f83baacdac8f0066def69eefb2523"
     task_day_pedestrian_crossing: "09eb16646caca3b85a86d5c8a3e710941c8522131a16259b5c777c6dad7f03bf"
@@ -24,15 +17,10 @@ traffic:                      # FastTracker-MOT, Hashempoor & Hwang 2025 - dense
     task_night_right_turn_pedestrian_occlusion: "436da68b6faf4b8ca384266699b6ad22b54ec0ef61f7c4bfa925f218b5fd3340"
     task_tunnel: "4b96c3be696735245827370dbf073e55041cffe03bae931b40fe11f64bcfd4b3"
 
-uvh26:                        # Sharma et al., IISc 2025 - Bengaluru CCTV
-  enabled: true
-  hf_repo: iisc-aim/UVH-26    # a dataset repository and a model repository share this name
-  revision: "89813cfd8e0e6b658db79afd5551675d3107fe0e"   # dataset repository commit (its v1.0 branch on 23 Dec 2026), CC BY 4.0
-  ann_pattern: MV-Val.json    # validation annotations only (no images are downloaded)
-  ann_sha256: "9d279f48589e653d7749b9636c945a8763b457c067f23ea79def3fa70c8e8ab4"   # UVH-26-Val/UVH-26-MV-Val.json at that commit
+uvh26:                        # Sharma et al., IISc 2025: a detector trained on Bengaluru traffic cameras
+  hf_repo: iisc-aim/UVH-26
   detector_revision: "50cab97469c74773624426ec6c61fce4196dbbeb"   # model repository commit (its v1.0 branch on 23 Dec 2026), Apache-2.0
   detector_weights: weights/YOLOv11-X/UVH-26-MV-YOLOv11-X.pt
-  detector_sha256: "60a619d2c75078d8075623ce8bc128ed7efdde97356659e3c02b788cbc021e44"
 
 detection_study:              # v2: are two-wheelers near buses and trucks missed more often, and does UVH-26 miss fewer?
                               # Pre-registered in docs/v2_detection_preregistration.md; run with tools/detstudy_run.py

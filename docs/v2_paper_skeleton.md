@@ -3,7 +3,7 @@
 This fixes the paper's story and its result sentences **before** the detection study's numbers exist, so the numbers cannot shape the story. When it was written, the analysis stage had not run: `runs/v2/detstudy/results.json` did not exist, and no one had read the detection caches. The detectors' runs on FastTracker were still going. Each section says what goes in it, which file supplies it, and whether that file exists yet.
 
 **Working title:** *Hidden Behind the Bus: an occlusion-labelled tracking benchmark for Indian junctions, and a pre-registered study of detection near large vehicles.*
-**Authors:** [Author 1], [Author 2], [Author 3], [Author 4]. **Affiliation:** [Institute].
+**Author:** Pranav Garg. **Affiliation:** [Institute].
 
 ## 0. Rules for writing it
 
@@ -26,8 +26,8 @@ This fixes the paper's story and its result sentences **before** the detection s
 |---|---|---|
 | C1. The first Indian fixed-camera junction benchmark with long clips, human-checked IDs and per-occlusion labels, including who hid whom | `data/own/`, `docs/v2_annotation_guide.md`, agreement scores (`tools/agreement.py`) | waiting for ethics approval, filming permission and filming |
 | C2. A fixed, documented evaluation protocol, with the v1 errors corrected | `docs/v2_protocol_fasttracker.md` | done |
-| C3. A pre-registered detection study: UVH-26 against COCO YOLO11-X on two-wheelers near buses and trucks | `docs/v2_detection_preregistration.md`, the two hash stamps, `results.json` | FastTracker first look running; confirmatory test waits for our clips |
-| C4. A pre-registered negative result: carrying hidden tracks with their occluder does not help (team decision, Section 8) | `docs/v2_ridealong_result.md` | done |
+| C3. A pre-registered detection study: UVH-26 against COCO YOLO11-X on two-wheelers near buses and trucks | `docs/v2_detection_preregistration.md`, the two hash stamps, `results.json` | FastTracker first look done (`docs/v2_detection_result.md`); the confirmatory test waits for our clips |
+| C4. A pre-registered negative result: carrying hidden tracks with their occluder does not help (open decision, Section 8) | `docs/v2_ridealong_result.md` | done |
 
 **Not new, so cite instead of claiming** (copied from `docs/v2_related_work.md`, "What this means for v2's claims"):
 - per-occlusion identity scoring (The generator is the tracker; Quo Vadis);
@@ -116,9 +116,9 @@ For FastTracker, use the same keys with `ft.`. The `visible` and `partly` bands 
 
 ## 6. AI-use statement (draft)
 
-> The code for this project was written by Claude (Anthropic), an AI assistant. Claude also wrote the pre-registrations, the evaluation protocol, the annotation guide and [which parts of this paper's text]. It ran the literature search with AI research agents. Every arXiv ID was then checked against arXiv's record, and venues against Crossref or the proceedings page where one exists; [list any reference not checked]. Claude made the first judgement of the frame-alignment check on FastTracker-MOT, from pictures; [teammate] then checked the same pictures [only if done]. The authors [chose the project's direction on 23 Dec 2026; approved the frame-check deviation; reviewed …; keep only what is true]. All annotation was done or corrected by people. [If pre-labels were used: boxes proposed by the detectors were corrected by hand.]
+> The code for this project was written by Claude (Anthropic), an AI assistant. Claude also wrote the pre-registrations, the evaluation protocol, the annotation guide and [which parts of this paper's text]. It ran the literature search with AI research agents. Every arXiv ID was then checked against arXiv's record, and venues against Crossref or the proceedings page where one exists; [list any reference not checked]. Claude made the first judgement of the frame-alignment check on FastTracker-MOT, from pictures; [name] then checked the same pictures [only if done]. The authors [chose the project's direction on 23 Dec 2026; approved the frame-check deviation; reviewed …; keep only what is true]. All annotation was done or corrected by people. [If pre-labels were used: boxes proposed by the detectors were corrected by hand.]
 
-Fill in the brackets with what really happened, and delete any that did not happen. On 23 Dec 2026 no teammate had checked the eye-check pictures or any result yet.
+Fill in the brackets with what really happened, and delete any that did not happen. On 23 Dec 2026 no person had checked the eye-check pictures or any result yet.
 
 ## 7. Older references we cannot avoid (mark them as such)
 
@@ -136,17 +136,17 @@ Fill in the brackets with what really happened, and delete any that did not happ
 
 DanceTrack is not used in v2, so it is not cited.
 
-## 8. Decisions for the team
+## 8. Open decisions
 
 1. **Report MOTA and IDF1?** Recommendation: yes. Every tracking benchmark reports them, so cite CLEAR MOT and IDF1 as older work.
 2. **Keep the ride-along section (C4)?** Recommendation: yes, short. The detection study's question comes from that test (pre-registration §1), so the paper reads better with it. A pre-registered negative result also shows the method was not tuned until it worked. It needs Huang & Essa and SORT as older citations.
 3. **Venue.** The 22 Dec research check chose ICVGIP 2027 as the main target, WACV 2028 as a stretch and IEEE Access as the backup. The page limit, format and deadline: **to be taken from the official call for papers**, not guessed.
 4. **Licence for the released clips and labels.**
-5. **Authors and their order.**
+5. **Author.** Decided on 23 Dec 2026: Pranav Garg.
 
 ## 9. Before submission: these block it
 
-- [ ] A teammate looks at the eye-check pictures in `runs/v2/detstudy/eye_check/`. The approved deviation rests on Claude's look alone so far.
+- [ ] A person looks at the eye-check pictures in `runs/v2/detstudy/eye_check/`. The approved deviation rests on Claude's look alone so far.
 - [ ] Ethics approval or a written exemption, and written permission for the filming spots (drafts in `docs/ethics/`).
 - [ ] Faces and number plates blurred in every released frame and figure.
 - [ ] The UVH-26 weights licence: the repository says Apache-2.0, but the file carries Ultralytics' AGPL-3.0 stamp. Settle which applies to our use and release.

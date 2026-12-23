@@ -1,14 +1,13 @@
-# Tested with Python 3.12 (Google Colab) and 3.13. The tracker and metric code
-# (SORT, ByteTrack, OC-SORT, TrackEval) is cloned at pinned commits by p23/core.py.
+# Tested with Python 3.12. The code of SORT, ByteTrack, OC-SORT and TrackEval is downloaded at fixed versions by
+# p23/core.py. The newer trackers need an environment of their own: docs/v2_boxmot_pin.md, Section 1.
 numpy>=1.26
 scipy>=1.11
 pandas>=2.1
 matplotlib>=3.8
+pillow>=10
 opencv-python-headless>=4.9
 pyyaml>=6.0
-ultralytics>=8.3.0      # YOLOv8 (evaluation), RT-DETR (annotation help), YOLO11 (UVH-26 weights)
-lap>=0.5.12             # used by OC-SORT and SORT
-filterpy>=1.4.5         # Kalman filter used by SORT and OC-SORT
-huggingface_hub>=0.24   # DanceTrack and UVH-26 downloads
-gdown>=5.0              # our clip's video (Google Drive link)
-python-pptx>=1.0        # slides/make_slides.py
+ultralytics>=8.3.0      # YOLO11 (detection study) and RT-DETR (first boxes for the annotators)
+lap>=0.5.12             # used by SORT and OC-SORT
+filterpy>=1.4.5         # Kalman filter of SORT and OC-SORT
+huggingface_hub>=0.24   # downloads of the videos and the UVH-26 weights

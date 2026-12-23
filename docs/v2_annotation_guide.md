@@ -196,12 +196,6 @@ Recording is at 30 fps; **annotation is at 10 frames per second.** The time budg
 | For the detection study and the tracking evaluation: `<clip>_cvat.zip`, the kit's `frames.zip` the CVAT task was made from, `clip.json` (the kit's `own_clip.json`, with `"prelabels"` added), and, for tracking, the filled-in occluder sheet `<clip>_events.csv` | `data/own/<clip>/`, one folder per clip, holding every annotated clip and nothing else (`data/` is never committed). Make the CVAT task from the whole `frames.zip`, with no frame step and no start frame. See `docs/v2_detection_own_clips.md` and `docs/v2_protocol_own_clips.md`. |
 | Time log | private project folder |
 
-## To do before the pilot (Claude)
+## The tools have not met a real export yet
 
-1. Done (23 Dec 2026): the kit (`tools/pre_annotate.py`, `p23/data.py`) uses the 12 labels plus `ignore_region`, cuts frames at 10 fps, maps COCO classes to the new labels, and folds riders into two-wheeler and cycle boxes.
-2. Done (23 Dec 2026): the Step 0 checker, `tools/check_cvat_export.py`. It has been tested on made-up exports only, so the real Step 0 export is its first real test.
-3. Done (23 Dec 2026): `p23/cvat.py` reads "CVAT for video 1.1" files (Outside, `scene_hidden`, ignore regions) into a sequence. The detection study's stages for our clips (`tools/detstudy_own.py`) use it, and they are stamped before any clip exists. Still to do: connect it to the tracking pipeline once the pilot clip exists.
-4. Done (23 Dec 2026): `tools/occluder_sheet.py` writes the event list and the picture strips. It has been tested on made-up exports (`tools/test_occluder_sheet.py`), and on Korean ground truth turned into a CVAT export.
-5. Done (23 Dec 2026): `tools/agreement.py` covers the second annotation (TrackEval scores, plus label and `scene_hidden` agreement) and the occluder sheet (verdict, occluder ID and label, and each person against Eq. 1). It has been tested on made-up exports (`tools/test_agreement.py`).
-6. Done (23 Dec 2026): `tools/pilot_rate.py` turns the pilot's export and occluder sheet into R, the video needed, near boxes per minute and person-hours per minute. It has been tested on made-up exports (`tools/test_pilot_rate.py`).
-7. Done (23 Dec 2026): `tools/track_own.py` scores trackers on our clips by the rules in `docs/v2_protocol_own_clips.md`. It refuses a sheet with rows still open, and counts events with `tools/own_events.py`, as the pilot tool does. It has been tested on made-up exports (`tools/test_track_own.py`).
+Every tool in this guide has been tested on made-up exports only. The export of Step 0 is their first real test, so do Step 0 before anything else.

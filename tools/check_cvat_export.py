@@ -97,7 +97,7 @@ def check(mot_path, xml_path, say=print):
     R["frame_shift"] = best
     R["pass"] = bool(R["labels"] and R["tracks"] and R["hidden"] and R["outside"])
     say("Step 0: " + ("PASS for 1-4. Confirm 5 by eye, then start annotating." if R["pass"]
-                      else "FAIL. Send both files and this output to Claude before annotating."))
+                      else "FAIL. Solve this before annotating."))
     return R
 
 

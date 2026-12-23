@@ -1,6 +1,6 @@
 # How we score trackers on FastTracker-MOT (corrected protocol, v2)
 
-Status: 23 Dec 2026. These rules match the code on the private repo's `main`. The public repo's `main` (6fa305a) has the same scoring code but does not pin the data version (Section 1). Anything the code does not yet do is marked **to do**.
+Status: 23 Dec 2026. These rules match the code in this repository. Anything the code does not yet do is marked **to do**.
 
 FastTracker-MOT is our outside test set: 12 Korean city-CCTV videos with public ground truth. Our own Indian clips will be scored with the same rules, plus hand-checked occlusion labels.
 
@@ -8,7 +8,7 @@ FastTracker-MOT is our outside test set: 12 Korean city-CCTV videos with public 
 
 **Source.** FastTracker benchmark (Hashempoor et al., arXiv 2508.14370, 2025). The official copy is the Hugging Face dataset `Hamidreza-Hashemp/FastTracker-Benchmark`, commit **`7e16fad855e64fae3fe7754f1bec8c8fbb50fd87`** (1 Mar 2026). It holds one zip per video under `train/`. The dataset card gives the licence as bigscience-openrail-m.
 
-**What our code downloads.** The loader needs the unzipped MOT folder layout (`<video>/gt/gt.txt`, `img1/`), so the code downloads the mirror `Fleyderer/FastTracker-Benchmark-MOT`, whose latest commit is `c4069d2d2df8ceaff68c729f055dc6164d55d4c4` (17 Feb 2026). On 22 Dec 2026 we read each official zip at `7e16fad` and compared its `gt.txt` with our copy. **All 12 are byte-identical.**
+**What our code downloads.** `tools/get_data.py` downloads the official zips, and `tools/detstudy_run.py prepare` unpacks their frames and ground truth. Version 1 and the ride-along test used an unzipped mirror instead, `Fleyderer/FastTracker-Benchmark-MOT`, whose latest commit is `c4069d2d2df8ceaff68c729f055dc6164d55d4c4` (17 Feb 2026). On 22 Dec 2026 we read each official zip at `7e16fad` and compared its `gt.txt` with our copy. **All 12 are byte-identical.**
 
 **Why the version must be pinned.** The October 2025 release differs from the 2026 one in 8 of the 12 ground-truth files:
 - parts of three videos are shifted in time, by 6 to 25 frames;
@@ -33,7 +33,7 @@ Scores on the two releases cannot be compared.
 | task_night_right_turn_pedestrian_occlusion | `436da68b6faf4b8ca384266699b6ad22b54ec0ef61f7c4bfa925f218b5fd3340` |
 | task_tunnel | `4b96c3be696735245827370dbf073e55041cffe03bae931b40fe11f64bcfd4b3` |
 
-**Done (code).** `traffic.revision` is pinned to the mirror commit `c4069d2…`, and the loader checks the 12 hashes above every time it loads the data. A different `gt.txt` stops the run. The check is off only in the smoke test, whose stand-in videos reuse two of these names.
+**In the code.** The loader checks the 12 hashes above (`traffic.gt_sha256` in `configs/default.yaml`) every time it loads the data. A different `gt.txt` stops the run.
 
 ### The 12 videos
 
@@ -187,10 +187,10 @@ Effect: overall metrics move by about 1 point, the intervals are 1.5–1.8 times
 
 ## 11. To do (code), not yet done
 
-1. Done (23 Dec 2026): `traffic.revision` is pinned, and the 12 hashes are checked when loading.
+1. Done (23 Dec 2026): the 12 hashes are checked when loading.
 2. Add per-class scores, if the paper needs them.
 3. Add the v2 detectors (YOLO11-X, COCO and UVH-26) and the BoxMOT trackers, all at pinned versions.
    - Done (23 Dec 2026): BoxMOT is pinned to 26.0.0 (`docs/v2_boxmot_pin.md`). Its runner is written and checked against the official code (Section 7 there). It is used on our own clips (`tools/track_own.py --boxmot`).
-   - Done (23 Dec 2026): the UVH-26 weights and annotations are pinned to repository commits (`uvh26.detector_revision`, `uvh26.revision`), and their sha256 is checked after download. v1's weights path was wrong, so v1 never ran the UVH-26 detector.
+   - Done (23 Dec 2026): the UVH-26 weights are pinned to a repository commit (`uvh26.detector_revision`), and their sha256 is checked. v1's weights path was wrong, so v1 never ran the UVH-26 detector.
 4. Decide whether to report MOTA and IDF1. If we do, their pre-2023 papers must be cited; see `docs/v2_related_work.md`.
-5. Fix the gap-sweep sampling (v1's last bug). It does not affect anything in this protocol.
+5. Dropped: the gap-sweep sampling, v1's last bug. Version 2 does not use that experiment, and its code is gone.

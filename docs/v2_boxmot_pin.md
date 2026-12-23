@@ -29,7 +29,7 @@ The own-clip protocol (`docs/v2_protocol_own_clips.md`, Section 6) says the 2023
 ## 2. Which trackers
 
 The rule has three parts:
-- the tracker has a 2023+ paper (the team's rule for references);
+- the tracker has a 2023+ paper (the project's rule for references);
 - it is on our planned list (`docs/v2_related_work.md`, Section D);
 - BoxMOT 26.0.0 ships it.
 
