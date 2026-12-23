@@ -31,7 +31,7 @@ uvh26:                        # Sharma et al., IISc 2025 - Bengaluru CCTV, CC BY
   hf_repo: iisc-aim/UVH-26
   revision: v1.0
   ann_pattern: MV-Val.json    # validation annotations only (no images are downloaded)
-  detector_weights: weights/YOLOv11-X/UVH-26-MV/UVH-26-MV-YOLOv11-X.pt
+  detector_weights: weights/YOLOv11-X/UVH-26-MV-YOLOv11-X.pt
 
 detector:                     # Ultralytics YOLOv8 (2023), COCO weights, run once and cached
   weights: yolov8m.pt
