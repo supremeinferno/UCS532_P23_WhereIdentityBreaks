@@ -121,12 +121,19 @@ No venue sets a recency rule. CVPR and WACV both tell authors to cite all work t
 | Quo Vadis (Dendorfer et al., NeurIPS) | 2022 · [2210.07681](https://arxiv.org/abs/2210.07681) | Already measured identity before and after occlusion, by occlusion length | No: prior art for our measuring tool |
 | Huang & Essa, "Tracking multiple objects through occlusions" (CVPR) | 2005 · [doi](https://doi.org/10.1109/cvpr.2005.350) | Hidden objects move with their occluder: the ride-along idea | Only if ride-along is left out of the paper entirely |
 | CLEAR MOT (Bernardin & Stiefelhagen, EURASIP JIVP) | 2008 · [doi](https://doi.org/10.1155/2008/246309) | Defines MOTA | Only if we don't report MOTA |
-| IDF1 (Ristani et al., ECCV workshops) | 2016 (not yet checked against a database) | Defines IDF1 | Only if we don't report IDF1 |
+| IDF1 (Ristani et al., ECCV 2016 Workshops) | 2016 · [doi](https://doi.org/10.1007/978-3-319-48881-3_2) | Defines IDF1 | Only if we don't report IDF1 |
+| SORT (Bewley et al., ICIP) | 2016 · [doi](https://doi.org/10.1109/ICIP.2016.7533003) | One of the two trackers in the ride-along test, and one of v1's trackers | Only if the paper reports no SORT run, the ride-along test included |
+| ByteTrack (Zhang et al., ECCV) | 2022 · [doi](https://doi.org/10.1007/978-3-031-20047-2_1) | The protocol's default track lifetime (1 s) is ByteTrack's public default (protocol §6) | Only if we name neither ByteTrack nor its default |
+| COCO (Lin et al., ECCV) | 2014 · [doi](https://doi.org/10.1007/978-3-319-10602-1_48) | The COCO-trained detector is half of the detection study | No |
 | TrackEval (software) | 2020 | The scoring tool | Cite the repository |
 | DanceTrack (Sun et al., CVPR) | 2022 · [2111.14690](https://arxiv.org/abs/2111.14690) | Only if we use it; v2 has dropped it | Yes |
 
+IDF1, SORT, ByteTrack and COCO were checked against Crossref by DOI on 23 Dec 2026: title, venue and year all match. arXiv's API was rate-limited that day, so only DOI links are given for these four.
+
 **Still open for the team.** Under the 2023+ rule, older work is cited only where we use it, and is marked as older work we cannot avoid. That means:
-- HOTA, Quo Vadis and Huang & Essa, in any case;
+- HOTA, Quo Vadis and COCO, in any case;
+- Huang & Essa and SORT, if the paper keeps the ride-along test;
+- ByteTrack, if we name it or its default lifetime;
 - CLEAR MOT and IDF1, if we report MOTA and IDF1;
 - TrackEval, as software.
 
