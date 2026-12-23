@@ -2,6 +2,18 @@
 
 These files let you check every number without running a detector.
 
+**`v2/waiting/`: our tracker**
+
+| File | What it holds |
+|---|---|
+| `results.json` | Every number of the test, the chosen settings, and the learned rule |
+| `fig_kept.png` | The main table as a figure |
+| `events.csv.gz` | What happened to every hidden road user under every tracker |
+| `trackeval.csv` | HOTA, IDF1 and the other scores, per video |
+| `given_back.csv.gz` | Every identity the list gave back, and whether it was the right road user |
+| `pairs.csv.gz` | Every compared pair of tracks, from which the rule is learned |
+| `boxes/`, `three/` | The side test with boxes from three detectors |
+
 **`v2/pictures/`: the picture test**
 
 | File | What it holds |

@@ -1,22 +1,59 @@
 # Hidden Behind the Bus
 
-**An occlusion-labelled tracking benchmark for Indian junctions, and a pre-registered study of detection near large vehicles**
+**A tracker add-on that gives hidden road users their identity back, and the tests that led to it**
 
 **Pranav Garg** · UCS532 Computer Vision, topic P23 (Multi-Object Tracking in Dense Traffic) · Thapar Institute of Engineering and Technology
 
-On Indian roads, two-wheelers, cycles and pedestrians keep disappearing behind buses and trucks. When a tracker loses someone there, they come out with a new identity, and every count or path built on it is wrong. This project asks why that happens, and builds the data to measure it.
+On Indian roads, two-wheelers, cycles and pedestrians keep disappearing behind buses and trucks. When a tracker loses someone there, they come out with a new identity, and every count or path built on it is wrong. This project builds a small add-on for trackers that gives them the old identity back.
 
 ```mermaid
 flowchart LR
-  A["Film a busy junction"] --> B["Label boxes and identities"]
-  B --> C["List every occlusion: who was hidden, and by what"]
-  C --> D["Detection test: is the two-wheeler found?"]
-  C --> E["Tracking test: does it keep its identity?"]
+  A["Video"] --> B["Detector: a box for every road user"]
+  B --> C["Any tracker: an identity for every box"]
+  C -->|"someone disappears"| D["Waiting list: remember place, speed, size and look"]
+  C -->|"someone new appears"| E["Re-match: is it one of those who wait?"]
+  D --> E
+  E --> F["Yes: the old identity. No: a new one"]
 ```
 
-**Where it stands (23 December 2026).** The first clear result is in, from 1,948 public pictures of Bengaluru's traffic cameras: a bus or truck beside a mostly visible two-wheeler does not make it harder to find. Tracking, and the deciding comparison of the two detectors, need our own junction clips. Those wait for ethics approval and permission to film.
+The waiting list and the re-match are ours. The detector and the tracker are public work of others.
 
-## The main result so far: beside a bus is not the problem
+**Where it stands (23 December 2026).** The add-on works on 12 public traffic videos, on top of five of six recent trackers. We knew these videos before, so this is a development result. The proof needs new videos, best our own clips of Indian junctions, and those wait for ethics approval and permission to film.
+
+## The main result: road users get their identity back
+
+| Tracker, all on the same boxes | Kept behind a bus or truck, of 64 | Kept in other occlusions, of 929 | IDF1 | HOTA | Identity switches |
+|---|---|---|---|---|---|
+| StrongSORT (IEEE TMM 2023) | 19 | 338 | 47.0 | 42.6 | 1,275 |
+| + our waiting list | 25 | 357 | 48.3 | 43.2 | 1,064 |
+| BoostTrack++ (arXiv 2024) | 14 | 366 | 54.6 | 47.1 | 455 |
+| + our waiting list | 26 | 411 | 57.8 | 49.2 | 310 |
+| Deep OC-SORT (ICIP 2023) | 19 | 372 | 52.7 | 46.0 | 536 |
+| + our waiting list | 30 | 391 | 54.2 | 47.0 | 392 |
+| FastTracker (arXiv 2025) | 29 | 388 | 61.2 | 52.2 | 1,259 |
+| + our waiting list | 34 | 425 | 62.5 | 52.8 | 1,084 |
+| OC-SORT (CVPR 2023) | 29 | 473 | 62.9 | 53.2 | 958 |
+| + our waiting list | 34 | 497 | 63.9 | 53.9 | 876 |
+| Hybrid-SORT (AAAI 2024) | 30 | 493 | 57.5 | 50.2 | 1,338 |
+| + our waiting list | 30 | 493 | 57.7 | 50.2 | 1,326 |
+| **Ours** | 35 | 506 | 63.8 | 54.0 | 1,180 |
+
+*Kept* means that the last identity in the 3 seconds before hiding is the first one in the 3 seconds after. By our older and stricter measure, 5 frames on each side, ours kept 23 and OC-SORT 19.
+
+On top of the six trackers, the list saved 39 identities behind a bus or truck and lost none that the tracker alone had kept. These are the same 64 cases seen through six trackers, 0 to 12 for each. Our own tracker is OC-SORT with the list, and it shows a known road user again at once. ([result, and what it does not show](docs/v2_tracker_result.md), [code](p23/waiting.py))
+
+![Identities kept by six trackers, alone and with the waiting list](runs/v2/waiting/fig_kept.png)
+
+*Each row is one tracker. Grey: alone. Blue: with our waiting list. The numbers are identities kept.*
+
+Four limits matter most:
+
+- **64 cases are few.** Ours kept 6 more than OC-SORT and lost none. Against FastTracker it kept 9 more and lost 3, which could still be chance.
+- **39 of the 64 hardly moved,** because they were waiting or parked. Among them are 23 of the 26 two-wheelers, so the test says little about two-wheelers that ride.
+- **The scores for tracking as a whole move little:** the list adds 0 to 2 points of HOTA. Ours also has more identity switches than OC-SORT alone (1,180 against 958), because it shows a road user again at once.
+- **Hybrid-SORT keeps almost as many identities.** Ours is ahead of it in HOTA and IDF1.
+
+## Second result: beside a bus is not the problem
 
 We expected detectors to miss two-wheelers beside a bus or truck more often. So we compared 1,374 of them, all mostly visible, with others of the same size in the same picture. The rules were public before we ran any detector on any picture of this test.
 
@@ -38,13 +75,13 @@ Two more things came out of this test:
 - **The Indian detector finds far more, but it is no win.** Of all 4,167 mostly visible two-wheelers beside a bus or truck, it found 88%, and the same network trained on everyday photos 49%. But only 66% of its two-wheeler boxes were right, against 77%. It was also trained on pictures from the same camera network, so this is its best case.
 - **Being covered seems to matter much more.** Partly covered two-wheelers were missed more often than visible ones of the same size. The everyday detector found 28% against 47%, and the Indian one 73% against 87%. We looked at this after the result, so it is a lead for the next test and proves nothing.
 
-So the question moves from *beside* the bus to *behind* it. That is what our own clips will label.
+So the question moves from *beside* the bus to *behind* it. That is where the add-on works, and what our own clips will label.
 
 ## What the public videos showed
 
-Three earlier findings come from FastTracker-MOT (2025), 12 public traffic-camera videos.
+Three earlier findings come from the same 12 public videos, FastTracker-MOT (2025).
 
-1. **Most of these road users are lost before they are hidden.** A pedestrian, cycle or two-wheeler passed behind a bus or truck 64 times. In 37 of those, the tracker had no track of it beforehand, and in 31 of the 37 that was because the detector had missed it or was unsure of it. This finding is exploratory. ([details](docs/v2_ridealong_result.md))
+1. **Most of these road users are lost before they are hidden.** A pedestrian, cycle or two-wheeler passed behind a bus or truck 64 times. In 37 of those, the tracker had no track of it in the 5 frames before, and in 31 of the 37 that was because the detector had missed it or was unsure of it. This finding is exploratory. ([details](docs/v2_ridealong_result.md))
 2. **Carrying a hidden track along with the bus does not help.** The basic idea goes back to Huang and Essa (CVPR 2005); we built our own version of it. In a test whose rules were fixed in advance, it kept 9 of 27 identities and the plain tracker kept 16. We dropped it and report it as a negative result. ([details](docs/v2_ridealong_result.md))
 3. **Does a detector trained on Indian traffic find more two-wheelers near buses and trucks?** <!-- one-line result -->In a first look at the 3 videos that have enough of them (10 two-wheelers), the detector trained on Indian traffic (UVH-26) found 31.6% of the boxes near a bus or truck, and the same detector trained on everyday photos (COCO) found 11.1%. UVH-26 was higher in 3 of the 3 videos, and COCO in 0. Precision was 23.5% for UVH-26 and 35.0% for COCO. So few videos cannot settle the question.<!-- end --> By the rule fixed in advance, this counts as "no clear difference". The Indian detector's lower precision alone would have ruled out a win, even with more videos. ([details](docs/v2_detection_result.md))
 
@@ -65,7 +102,7 @@ The public videos cannot settle the third question: only 3 of the 12 have enough
 | [`configs/`](configs) | All settings: `default.yaml`, and `pictures.yaml` with its list of pictures for the picture test |
 | [`results/`](results) | Version 1's detections on the public videos, which two tools still read |
 
-Every other folder opens with a short guide to its files. **With only five minutes,** read the [result of the picture test](docs/v2_pictures_result.md), then the [paper draft](docs/v2_paper_draft.md).
+Every other folder opens with a short guide to its files. **With only five minutes,** read the [result of the tracker](docs/v2_tracker_result.md), then the [result of the picture test](docs/v2_pictures_result.md).
 
 ## Run it
 
@@ -90,6 +127,7 @@ python run_tests.py
 **3. Remake the result tables and the figures** from the saved results
 
 ```bash
+python tools/waiting_figure.py            # the tracker
 python tools/picstudy_report.py           # the picture test
 python tools/detstudy_report.py           # the public videos
 python tools/detstudy_figure.py
@@ -110,13 +148,14 @@ diff runs/my_check/results.json runs/v2/pictures/results.json # prints nothing: 
 python tools/get_data.py                  # download and check everything
 python tools/detstudy_run.py prepare      # unpack the videos
 python tools/detstudy_run.py analyse      # about 8 minutes
+python tools/waiting_test.py --out runs/my_check_tracker      # the tracker test, about 10 minutes
 ```
 
 To run the detectors on the videos again as well, delete `runs/v2/detstudy/dets` and run the `timing` and `detect` stages first (about 3 hours on an Apple M4). Every tool states its commands at the top of its file.
 
 ## How the results are protected
 
-- **Rules first.** The question, the data and the decision rule are written down and hash-stamped before a test runs. For the picture test and the detection study, merge commits signed by GitHub show this order, and the code refuses to run if a rule has changed. For the bus idea (finding 2), the rules and the result were first committed together, so only our own time stamps show it.
+- **Rules first, except for the tracker.** The tracker test had no rules fixed beforehand, so it is exploratory. For the other tests, the question, the data and the decision rule were written down and hash-stamped before the test ran. For the picture test and the detection study, merge commits signed by GitHub show this order, and the code refuses to run if a rule has changed. For the bus idea (finding 2), the rules and the result were first committed together, so only our own time stamps show it.
 - **What we had seen before.** On the public videos the detection study was not blind. Version 1 had already run an older detector on them, and what it missed there led to the question. Our own clips will be the clean test: none has been filmed yet, so no detector has seen one ([details](docs/v2_detection_deviations.md)). For the picture test, Section 2 of its [rules](docs/v2_pictures_preregistration.md) lists what we had seen.
 - **Labels.** Every result is marked as pre-registered or exploratory (looked at afterwards).
 - **Controls.** A perfect tracker must score 100, and one swapped identity must show up as exactly two switches in each video.
@@ -126,11 +165,12 @@ To run the detectors on the videos again as well, delete `runs/v2/detstudy/dets`
 
 | Version 1 | This version |
 |---|---|
-| Compared three known trackers on public videos | Asks one question, and fixes the test before running it |
+| Compared three known trackers on public videos | Adds a part of its own that improves five of six recent trackers on them |
+| Decided how to test while testing | The detection and picture tests were fixed in writing first |
 | The planned Indian clip was not recorded | Indian junction clips are the core, with checked identities and a label for who hid whom |
 | Six code errors, found when Claude reviewed the code | Five are fixed, and scores moved by about 1 point. The sixth was in an experiment this version does not use |
 | One of the six: error bars treated every track as independent | Whole videos are resampled, which makes the bars 1.5 to 1.8 times wider |
-| SORT (2016), ByteTrack (2022) and OC-SORT (2023) | Five trackers published from 2023 to 2025, at one pinned software version |
+| SORT (2016), ByteTrack (2022) and OC-SORT (2023) | Six trackers published from 2023 to 2025, at pinned versions |
 
 Version 1, with its report, slides, authors and credits, is kept under the tag [`v1`](https://github.com/supremeinferno/UCS532_P23_WhereIdentityBreaks/tree/v1). Its numbers are from before the fixes.
 
@@ -139,7 +179,7 @@ Version 1, with its report, slides, authors and credits, is kept under the tag [
 1. **Ethics approval** (or a written exemption) and **permission for the filming spots**. Drafts are in [docs/ethics](docs/ethics).
 2. **A pilot clip.** It tells us how much video the tracking test needs.
 3. **Filming and annotation.** A second person annotates about 10% again, so that we can report agreement.
-4. **The deciding detection test** on our clips, then the tracker comparison. The code for both is written and tested.
+4. **The deciding test of the tracker** on our clips, with everything about it fixed before, and the detection test. The code is written and tested.
 5. **The paper.** The target is ICVGIP 2027.
 
 One more step is possible without filming: a second picture test on the 27,358 labelled pictures we have kept untouched. It would test the two leads of the first one, with rules fixed before.
@@ -157,6 +197,7 @@ Our code is under the MIT licence ([LICENSE](LICENSE)). Reused code, data and we
 | SORT (Bewley et al., 2016) | [abewley/sort](https://github.com/abewley/sort) | GPL-3.0 |
 | ByteTrack (Zhang et al., 2022) | [ifzhang/ByteTrack](https://github.com/ifzhang/ByteTrack) | MIT |
 | OC-SORT (Cao et al., 2023) | [noahcao/OC_SORT](https://github.com/noahcao/OC_SORT) | MIT |
+| FastTracker (Hashempoor et al., 2025) | [Hamidreza-Hashempoor/FastTracker](https://github.com/Hamidreza-Hashempoor/FastTracker) | MIT |
 | TrackEval | [JonathonLuiten/TrackEval](https://github.com/JonathonLuiten/TrackEval) | MIT |
 | BoxMOT, the newer trackers | [PyPI, version 26.0.0](https://pypi.org/project/boxmot/26.0.0/) | AGPL-3.0 |
 | YOLO11, YOLO26, RT-DETR | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | AGPL-3.0 |
