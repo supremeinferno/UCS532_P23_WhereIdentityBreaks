@@ -77,5 +77,8 @@ All 7 study videos peak at shift 0, and none of their ranges goes beyond ±1 fra
 - The 5 videos outside the study are not affected.
 - The paper will report the failed check, its flaw, the diagnostic, the eye check and the segment check.
 - The result doc will also show, as an exploratory check, the numbers without frames 487–670 of `task_night_right_turn_pedestrian_occlusion`.
+  - The code for it, `tools/detstudy_explore.py`, was merged on 23 Dec 2026, before the stamped analysis first ran.
+  - It drops that stretch's boxes and detections, so the stretch also leaves the minimum-size counts. It then reruns the primary comparison and the three other groups with the stamped code, at both image sizes.
+  - It first checks that, with the stretch kept, it reproduces the stamped `results.json`.
 
 **Status.** Approved by the team on 23 Dec 2026. It was recorded and merged before any detector ran on the study videos with two-wheeler classes switched on.
