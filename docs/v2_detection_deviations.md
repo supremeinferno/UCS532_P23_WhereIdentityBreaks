@@ -127,7 +127,8 @@ Written on 23 Dec 2026, before filming began and before any detector ran on a cl
 1. **The list closes when the `timing` stage runs on our clips.** `timing` records the list, and `detect` refuses any other (`tools/detstudy_own.py`). The confirmatory result is the run on that list, in `runs/v2/detstudy_own/`.
 2. **The team decides when to run `timing` before seeing any detection on our clips.** Base the decision on the pilot's numbers (`tools/pilot_rate.py`): near boxes per minute tell how many clips should reach 50 near boxes. How many of those must favour the same detector is in `docs/v2_paper_skeleton.md` §5.
 3. **Clips annotated after that run go into a second run with the same code, in its own output folder.**
-   - Copy `runs/v2/detstudy_own/prereg_hashes.txt` into that folder unchanged, so every stage checks the same stamp.
+   - Put the later clips in their own clips folder, for example `data/own_later/`, and run with `--clips data/own_later --out runs/v2/detstudy_own_later`. `manifest` takes every clip folder under `--clips`, so the confirmatory clips must not be in it.
+   - Copy `runs/v2/detstudy_own/prereg_hashes.txt` into that output folder unchanged, so every stage checks the same stamp.
    - The second run is reported as exploratory (pre-registration §10), next to the confirmatory result.
    - It is never pooled into the confirmatory test.
 4. **Ties.** The sign test drops clips where both detectors have exactly the same recall (`sign_test` in `p23/detstudy.py`). Counts of clips that must agree apply to untied clips.
