@@ -31,7 +31,7 @@ The negative controls still pass after the fixes: a perfect tracker scores 100/1
 
 With YOLOv8 the metrics rise by about 1 point, because trackers are no longer charged for missing the fake object. With the oracle they fall by about 1 point, because it no longer gets that object for free. Survival hardly moves.
 
-**Rechecked paired comparisons.** Four of v1's paired comparisons could be rechecked with video-level intervals. All four reach the same conclusion as before:
+**Rechecked paired comparisons.** Four of v1's paired comparisons could be rechecked with video-level intervals. All four reach the same conclusion as before. One of them, OC-SORT − ByteTrack with perfect boxes, does not hold once ByteTrack's lifetime is truly matched; see the note below the table:
 
 | Comparison | Input | Difference | v1 interval (tracks) | v2 interval (videos) |
 |---|---|---|---|---|
@@ -53,6 +53,7 @@ With YOLOv8 the metrics rise by about 1 point, because trackers are no longer ch
 - **With perfect boxes, ByteTrack still beats SORT, by a little less.** Its lead over OC-SORT is no longer clear, because the interval now includes zero.
 - **Few events decide this.** With perfect boxes, removing the extra frame costs ByteTrack 13 kept events and gives it 6 others.
 - **The ride-along test is not affected.** Its primary comparison is OC-SORT with ride-along against plain OC-SORT, with no ByteTrack in it.
+- v1's DanceTrack rows were not rechecked this way.
 - This check is exploratory: it was made after the results were known. `tools/byte_extra_frame.py` makes the table, and first reproduces all 1,986 saved ByteTrack outcomes.
 
 v1's SORT with a 1-frame life and its ByteTrack without the second round were not rerun, so predictions P1 and P4 are not rechecked yet.
