@@ -65,6 +65,23 @@ def it_knows_every_comparison_of_the_analysis():
     assert set(names) | {"lenient matching"} == set(F.NAMES)
 
 
+@test
+def the_example_marks_what_the_main_comparison_uses():
+    import numpy as np, pandas as pd, yaml
+    import picstudy_example as X
+    from p23.util import load_config
+    S = load_config(os.path.join(ROOT, "configs", "default.yaml"))["detection_study"]
+    with open(os.path.join(ROOT, "configs", "pictures.yaml"), encoding="utf-8") as f:
+        P = yaml.safe_load(f)
+    boxes = [("Two-wheeler", 100, 100, 50, 100), ("Bus", 160, 0, 200, 190), ("Two-wheeler", 500, 100, 50, 100), ("Two-wheeler", 500, 220, 30, 60), ("Bus", 560, 700, 60, 60)]
+    d = pd.DataFrame([(7, 500, 100, 50, 100, 0.9, "motorcycle")], columns=["frame", "x", "y", "w", "h", "conf", "cls"])
+    marks, vehicles = X.compared("1.png", boxes, d, S["detectors"]["COCO"], S, P)
+    assert marks == [("beside", False, (100, 100, 50, 100)), ("partner", True, (500, 100, 50, 100))] and vehicles == [(160, 0, 200, 190)], (marks, vehicles)
+    path = os.path.join(TMP, "example.jpg")
+    assert X.draw(np.full((800, 900, 3), 120, np.uint8), marks, vehicles, path, "COCO") == "COCO: 0 of 1 beside a bus or truck found, 1 of 1 partners found"
+    assert os.path.getsize(path) > 5000
+
+
 if __name__ == "__main__":
     for n, s in results:
         print(f"{s[:4]}  {n}" + ("" if s == "PASS" else f"\n      {s}"))
