@@ -1,0 +1,459 @@
+{
+  "note": "not planned; made after the analysis",
+  "by_hidden_share": [
+    {
+      "low": 0.0,
+      "high": 0.05,
+      "two_wheelers": 7701,
+      "UVH-26": 86.6,
+      "COCO": 50.0
+    },
+    {
+      "low": 0.05,
+      "high": 0.25,
+      "two_wheelers": 1869,
+      "UVH-26": 82.5,
+      "COCO": 39.1
+    },
+    {
+      "low": 0.25,
+      "high": 0.5,
+      "two_wheelers": 1674,
+      "UVH-26": 76.9,
+      "COCO": 30.6
+    },
+    {
+      "low": 0.5,
+      "high": 0.75,
+      "two_wheelers": 804,
+      "UVH-26": 67.8,
+      "COCO": 24.3
+    },
+    {
+      "low": 0.75,
+      "high": 0.9,
+      "two_wheelers": 219,
+      "UVH-26": 55.3,
+      "COCO": 20.5
+    },
+    {
+      "low": 0.9,
+      "high": 1.0,
+      "two_wheelers": 322,
+      "UVH-26": 64.0,
+      "COCO": 20.5
+    }
+  ],
+  "by_height_mostly_visible": [
+    {
+      "low": 0.0,
+      "high": 48.0,
+      "two_wheelers": 626,
+      "UVH-26": 55.8,
+      "COCO": 2.4
+    },
+    {
+      "low": 48.0,
+      "high": 64.0,
+      "two_wheelers": 1053,
+      "UVH-26": 70.2,
+      "COCO": 14.6
+    },
+    {
+      "low": 64.0,
+      "high": 96.0,
+      "two_wheelers": 2081,
+      "UVH-26": 81.1,
+      "COCO": 29.6
+    },
+    {
+      "low": 96.0,
+      "high": 128.0,
+      "two_wheelers": 1564,
+      "UVH-26": 88.9,
+      "COCO": 49.4
+    },
+    {
+      "low": 128.0,
+      "high": 192.0,
+      "two_wheelers": 2068,
+      "UVH-26": 93.9,
+      "COCO": 65.2
+    },
+    {
+      "low": 192.0,
+      "high": 10000.0,
+      "two_wheelers": 2178,
+      "UVH-26": 96.6,
+      "COCO": 76.9
+    }
+  ],
+  "partly_hidden_against_mostly_visible": {
+    "two_wheelers": 1751,
+    "pictures": 860,
+    "partners": 3563,
+    "UVH-26": {
+      "found": 0.7310108509423187,
+      "partners_found": 0.866179416750519,
+      "gap": 0.1351685658082001,
+      "gap_interval": [
+        0.11119296550136644,
+        0.15941656935336754
+      ],
+      "share": 0.8439485363029217,
+      "share_interval": [
+        0.817234012706613,
+        0.8704056418766672
+      ],
+      "level": 95.0,
+      "verdict": "missed more often"
+    },
+    "COCO": {
+      "found": 0.2752712735579669,
+      "partners_found": 0.46727402935284146,
+      "gap": 0.19200275579487477,
+      "gap_interval": [
+        0.16511579590331446,
+        0.21926508925735028
+      ],
+      "share": 0.5891003057439509,
+      "share_interval": [
+        0.5425169741309973,
+        0.6363445499732903
+      ],
+      "level": 95.0,
+      "verdict": "missed more often"
+    },
+    "difference": {
+      "of": "UVH-26 minus COCO",
+      "gap": -0.05683418998667466,
+      "gap_interval": [
+        -0.09074205869568615,
+        -0.023002388821869488
+      ],
+      "share": 0.25484823055897077,
+      "share_interval": [
+        0.2043657179177609,
+        0.3042521841752404
+      ],
+      "verdict": "smaller gap"
+    }
+  },
+  "ridden_share_percent": {
+    "big": 78.6,
+    "clear": 60.7,
+    "other": 75.3
+  },
+  "main_comparison_ridden_only": {
+    "two_wheelers": 891,
+    "pictures": 589,
+    "partners": 1272,
+    "UVH-26": {
+      "found": 0.9539842873176206,
+      "partners_found": 0.9154508043396933,
+      "gap": -0.038533482977927594,
+      "gap_interval": [
+        -0.06339606003227713,
+        -0.013903951921888523
+      ],
+      "share": 1.0420923579893748,
+      "share_interval": [
+        1.0148581811072777,
+        1.0707519043659535
+      ],
+      "level": 95.0,
+      "verdict": "missed less often"
+    },
+    "COCO": {
+      "found": 0.5869809203142536,
+      "partners_found": 0.552169846614291,
+      "gap": -0.0348110736999627,
+      "gap_interval": [
+        -0.07487931826627058,
+        0.005072707480340493
+      ],
+      "share": 1.0630441410616893,
+      "share_interval": [
+        0.9910737813653404,
+        1.1422409499076696
+      ],
+      "level": 95.0,
+      "verdict": "no large difference"
+    },
+    "difference": {
+      "of": "UVH-26 minus COCO",
+      "gap": -0.003722409277964893,
+      "gap_interval": [
+        -0.04629078859300268,
+        0.03997916635062223
+      ],
+      "share": -0.02095178307231449,
+      "share_interval": [
+        -0.09861986032741188,
+        0.05135858257080609
+      ],
+      "verdict": "not clear"
+    }
+  },
+  "main_comparison_by_distance": {
+    "touching": {
+      "two_wheelers": 366,
+      "pictures": 290,
+      "partners": 514,
+      "UVH-26": {
+        "found": 0.8852459016393442,
+        "partners_found": 0.8185336976320582,
+        "gap": -0.06671220400728603,
+        "gap_interval": [
+          -0.11493447212899466,
+          -0.019582215706696725
+        ],
+        "share": 1.0815020862308762,
+        "share_interval": [
+          1.0230263157894737,
+          1.147262289355197
+        ],
+        "level": 95.0,
+        "verdict": "not clear"
+      },
+      "COCO": {
+        "found": 0.43989071038251365,
+        "partners_found": 0.443943533697632,
+        "gap": 0.004052823315118361,
+        "gap_interval": [
+          -0.05282337892829555,
+          0.05983923163954606
+        ],
+        "share": 0.9908708585495949,
+        "share_interval": [
+          0.8727691288814753,
+          1.1273413555436882
+        ],
+        "level": 95.0,
+        "verdict": "no large difference"
+      },
+      "difference": {
+        "of": "UVH-26 minus COCO",
+        "gap": -0.07076502732240439,
+        "gap_interval": [
+          -0.1348665309144762,
+          -0.006856936505350983
+        ],
+        "share": 0.09063122768128129,
+        "share_interval": [
+          -0.040712728495845764,
+          0.21192332501915287
+        ],
+        "verdict": "not clear"
+      }
+    },
+    "up to a quarter of its height away": {
+      "two_wheelers": 245,
+      "pictures": 214,
+      "partners": 357,
+      "UVH-26": {
+        "found": 0.9102040816326531,
+        "partners_found": 0.854047619047619,
+        "gap": -0.056156462585033984,
+        "gap_interval": [
+          -0.10721116780045345,
+          -0.005818341164718178
+        ],
+        "share": 1.0657533155442271,
+        "share_interval": [
+          1.0065392070002037,
+          1.131194819006479
+        ],
+        "level": 95.0,
+        "verdict": "not clear"
+      },
+      "COCO": {
+        "found": 0.46122448979591835,
+        "partners_found": 0.43561224489795913,
+        "gap": -0.025612244897959206,
+        "gap_interval": [
+          -0.1009223182406984,
+          0.049171337591603886
+        ],
+        "share": 1.058795970953385,
+        "share_interval": [
+          0.8962221884087375,
+          1.2535906255711402
+        ],
+        "level": 95.0,
+        "verdict": "not clear"
+      },
+      "difference": {
+        "of": "UVH-26 minus COCO",
+        "gap": -0.030544217687074778,
+        "gap_interval": [
+          -0.11680658381808567,
+          0.055651331719128394
+        ],
+        "share": 0.006957344590842185,
+        "share_interval": [
+          -0.1861965374881717,
+          0.17741244169654363
+        ],
+        "verdict": "not clear"
+      }
+    },
+    "a quarter to a half": {
+      "two_wheelers": 259,
+      "pictures": 233,
+      "partners": 389,
+      "UVH-26": {
+        "found": 0.918918918918919,
+        "partners_found": 0.834041184041184,
+        "gap": -0.08487773487773483,
+        "gap_interval": [
+          -0.13262993002544535,
+          -0.035999547803617575
+        ],
+        "share": 1.1017668389784738,
+        "share_interval": [
+          1.0413324069631749,
+          1.1657155505586396
+        ],
+        "level": 95.0,
+        "verdict": "missed less often"
+      },
+      "COCO": {
+        "found": 0.44787644787644787,
+        "partners_found": 0.43011583011583016,
+        "gap": -0.01776061776061785,
+        "gap_interval": [
+          -0.08656940991517986,
+          0.05133600582024505
+        ],
+        "share": 1.0412926391382409,
+        "share_interval": [
+          0.8874187564841344,
+          1.2180156715607682
+        ],
+        "level": 95.0,
+        "verdict": "not clear"
+      },
+      "difference": {
+        "of": "UVH-26 minus COCO",
+        "gap": -0.06711711711711697,
+        "gap_interval": [
+          -0.14434013080804456,
+          0.0116033496732026
+        ],
+        "share": 0.060474199840232945,
+        "share_interval": [
+          -0.11850809591814807,
+          0.21836378256826575
+        ],
+        "verdict": "not clear"
+      }
+    },
+    "a half to one": {
+      "two_wheelers": 504,
+      "pictures": 420,
+      "partners": 773,
+      "UVH-26": {
+        "found": 0.9047619047619048,
+        "partners_found": 0.8626653439153439,
+        "gap": -0.04209656084656091,
+        "gap_interval": [
+          -0.07805090319660134,
+          -0.007827632475327747
+        ],
+        "share": 1.0487982520029133,
+        "share_interval": [
+          1.0088789987598676,
+          1.0926068012471113
+        ],
+        "level": 95.0,
+        "verdict": "no large difference"
+      },
+      "COCO": {
+        "found": 0.5416666666666666,
+        "partners_found": 0.4934193121693122,
+        "gap": -0.04824735449735438,
+        "gap_interval": [
+          -0.09579975743447589,
+          0.000268330741718721
+        ],
+        "share": 1.0977816500234565,
+        "share_interval": [
+          0.9994732161422772,
+          1.202421777482569
+        ],
+        "level": 95.0,
+        "verdict": "not clear"
+      },
+      "difference": {
+        "of": "UVH-26 minus COCO",
+        "gap": 0.00615079365079347,
+        "gap_interval": [
+          -0.048001893130225605,
+          0.06112233274977953
+        ],
+        "share": -0.04898339802054319,
+        "share_interval": [
+          -0.15582596402762564,
+          0.051084484673811555
+        ],
+        "verdict": "not clear"
+      }
+    }
+  },
+  "same_precision": {
+    "precision": 0.6593120111909455,
+    "score_at_least": {
+      "UVH-26": 0.25,
+      "COCO": 0.15
+    },
+    "beside_a_bus_or_truck": {
+      "two_wheelers": 4167,
+      "pictures": 1809,
+      "UVH-26": 0.878809695224382,
+      "COCO": 0.560595152387809,
+      "difference": {
+        "of": "UVH-26 minus COCO",
+        "value": 0.3182145428365731,
+        "interval": [
+          0.30138339321493207,
+          0.3353165159447882
+        ],
+        "verdict": "more"
+      }
+    }
+  },
+  "giant_boxes": {
+    "two_wheeler_boxes": {
+      "UVH-26": 15727,
+      "COCO": 7034
+    },
+    "giant": {
+      "UVH-26": 3704,
+      "COCO": 3
+    },
+    "precision": {
+      "UVH-26": 0.6593120111909455,
+      "COCO": 0.7675575774808076
+    },
+    "precision_without": {
+      "UVH-26": 0.8621808200948182,
+      "COCO": 0.7678850803584127
+    },
+    "beside_a_bus_or_truck_without": {
+      "two_wheelers": 4167,
+      "pictures": 1809,
+      "UVH-26": 0.8783297336213103,
+      "COCO": 0.4929205663546916,
+      "difference": {
+        "of": "UVH-26 minus COCO",
+        "value": 0.38540916726661867,
+        "interval": [
+          0.36818036826164857,
+          0.4033032488928924
+        ],
+        "verdict": "more"
+      }
+    }
+  }
+}
