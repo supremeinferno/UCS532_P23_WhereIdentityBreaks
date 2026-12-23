@@ -16,6 +16,7 @@
 | Document | What it fixes |
 |---|---|
 | [v2_detection_preregistration.md](v2_detection_preregistration.md) | The detection study: questions, data, groups and decision rule. This file is locked, so what it gets wrong about earlier detector runs is corrected in the deviations document |
+| [v2_pictures_preregistration.md](v2_pictures_preregistration.md) | The picture test: two-wheelers beside a bus or truck in 1,948 public pictures from Bengaluru |
 | [v2_detection_own_clips.md](v2_detection_own_clips.md) | The same test on our own clips |
 | [v2_detection_deviations.md](v2_detection_deviations.md) | Every departure from those rules, with its reason, and what had been seen before they were fixed |
 | [v2_ridealong_preregistration.md](v2_ridealong_preregistration.md) | The test of the idea that failed |

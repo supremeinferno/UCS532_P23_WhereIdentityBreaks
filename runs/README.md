@@ -22,4 +22,5 @@ These files let you check every number without running a detector.
 | `v2/ridealong/` | Results of the idea that failed: every occlusion's outcome, survival, scores and the paired comparisons |
 | `v2/fix_check/` | Occlusions counted before and after the error fixes |
 | `v2/boxmot_bridge/` | The newer trackers against the official code |
+| `v2/pictures/` | The stamp for the picture test. Its results will come here |
 | `v2/detstudy_own/` | The stamp for the test on our own clips. Its results will come here |
