@@ -2,6 +2,14 @@
 
 Run every command from the project's main folder. Each file says at its top what it reads and writes. All tests together: `python run_tests.py`.
 
+**Our tracker: a returning road user gets the old identity back**
+
+| Tool | What it does |
+|---|---|
+| `waiting_test.py` | Learns the re-match rule and tests our tracker (`p23/waiting.py`) against the public ones |
+| `waiting_public.py` | Runs five newer public trackers on the same boxes, for that test |
+| `waiting_figure.py` | Prints the main table and draws the figure from the saved results |
+
 **Detection study: does training on Indian traffic help near buses and trucks?**
 
 | Tool | What it does |

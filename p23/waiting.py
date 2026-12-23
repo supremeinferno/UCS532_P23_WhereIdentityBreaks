@@ -1,18 +1,19 @@
 """
-p23/waiting.py - our tracker: OC-SORT plus a waiting list that gives a returning road user the old ID back.
+p23/waiting.py - our tracker: a waiting list that gives a returning road user the old ID back.
 
-The host is the official OC-SORT code (pubcode/), used as published, with its option for low-score boxes on.
-Ours is what happens after every host update:
-  1. show at once   the host stays silent for min_hits frames each time a known track comes back.
-                    A track that was confirmed once is shown again as soon as it is matched.
-  2. waiting list   an ID that is no longer matched waits for up to 10 seconds, with its last place,
-                    speed, size and look.
-  3. re-match       a newly confirmed track is compared with everyone who waits. A small rule (logistic
-                    regression on place, size, time and look) gives the chance that both are the same road
-                    user. Above 50% the new track takes the waiting ID; otherwise it gets a new one.
+WaitingList works on top of any tracker. It reads that tracker's boxes and IDs frame by frame:
+  1. waiting list   an ID that is no longer shown waits for up to 10 seconds, with its last place, speed,
+                    size and look.
+  2. re-match       a new ID is compared with everyone who waits. A small rule (logistic regression on place,
+                    size, time and look) gives the chance that both are the same road user. Above 50% the new
+                    one takes the waiting ID; otherwise it keeps a new one.
 
-It works frame by frame (online): no future frame and no ground truth is read. The rule is learned from
-other videos (tools/waiting_test.py).
+WaitingListTracker puts it on the official OC-SORT code (pubcode/), used as published with its option for
+low-score boxes on, and adds one more thing: the host stays silent for min_hits frames each time a known track
+comes back; here a track that was confirmed once is shown again as soon as it is matched.
+
+Both work online: no future frame and no ground truth is read. The rule is learned from other videos
+(tools/waiting_test.py).
 """
 import numpy as np
 
@@ -25,8 +26,8 @@ FEATURES = ("log_dist", "dist", "log_gap", "gap", "size", "size_max", "look", "c
 class Known:
     """What we remember about one track."""
 
-    def __init__(self, track):
-        self.id, self.track, self.votes, self.seen = None, track, np.zeros(2), []
+    def __init__(self):
+        self.id, self.votes, self.seen = None, np.zeros(2), []
 
     def add(self, frame, box, group, score):
         self.seen.append((frame, box, score)); self.votes[group] += score
@@ -87,45 +88,33 @@ def chance(x, rule):
     return 1 / (1 + np.exp(-z))
 
 
-class WaitingListTracker:
-    def __init__(self, fps, life=90, det_thresh=0.5, low_boxes=True, rule=None, looks=None, at_once=True, min_hits=3,
-                 log=None):
-        """rule: {"small": ..., "vehicle": ...} (None: no re-match). looks: p23.look.Looks of this video.
+class WaitingList:
+    def __init__(self, fps, rule=None, looks=None, log=None):
+        """rule: {"small": ..., "vehicle": ...} (None: nobody is re-matched). looks: p23.look.Looks of this video.
         log: a list that receives every compared pair (used to learn the rule)."""
-        from pubcode.ocsort import ocsort as O
-        self.host = O.OCSort(det_thresh=det_thresh, max_age=life, min_hits=min_hits, iou_threshold=0.3,
-                             delta_t=3, inertia=0.2, use_byte=low_boxes)
-        self.fps, self.rule, self.looks, self.at_once, self.min_hits, self.log = fps, rule, looks, at_once, min_hits, log
-        self.known, self.n, self.links = {}, 0, []
+        self.fps, self.rule, self.looks, self.log = fps, rule, looks, log
+        self.now, self.known, self.n, self.links = {}, {}, 0, []      # now: the tracker's ID -> Known; known: our ID -> Known
 
-    def update(self, frame, dets, size):
-        """dets: rows of x1, y1, x2, y2, score, COCO class. Returns rows of frame, id, x, y, w, h, 1."""
-        dets = np.asarray(dets, float).reshape(-1, 6)
-        self.host.update(dets[:, :5].copy(), size, size)
-        group = {tuple(d[:4]): (GROUP.get(int(d[5]), VEHICLE), d[4]) for d in dets}
-        start = self.host.frame_count <= self.min_hits
-        fresh, rows = [], []
-        for t in self.host.trackers:
-            seen = t.last_observation.sum() >= 0
-            if t.time_since_update or not (seen or start):
-                continue
-            box = t.last_observation[:4] if seen else t.get_state()[0]
-            k = getattr(t, "known", None)
+    def update(self, frame, boxes, before=None):
+        """boxes: [(the tracker's ID, box, group, score)] of this frame. before: {ID: [(frame, box, group, score)]}, what
+        the tracker saw of a new track before it first showed it. Returns our IDs, and the tracker's IDs that are void:
+        their road user has a new track now, so the tracker should forget them."""
+        fresh = []
+        for t, box, group, score in boxes:
+            k = self.now.get(t)
             if k is None:
-                k = t.known = Known(t)
-            k.add(frame, box.copy(), *group.get(tuple(box), (k.group, 0.0)))
-            streak = start or t.hit_streak >= self.min_hits
-            if k.id is None and streak:
+                k = self.now[t] = Known()
+                for old in (before or {}).get(t, ()):
+                    k.add(*old)
                 fresh.append(k)
-            elif k.id is not None and (streak or self.at_once):
-                rows.append((k, box))
-        if fresh:
-            self._name(fresh, frame)
-            rows += [(k, k.seen[-1][1]) for k in fresh]
-        for i in [i for i, k in self.known.items()
-                  if frame - k.seen[-1][0] > WAIT * self.fps and not any(k.track is t for t in self.host.trackers)]:
+            k.add(frame, np.array(box, float), group, score)
+        void = self._name(fresh, frame) if fresh else []
+        ids = [self.now[t].id for t, *_ in boxes]
+        gone = {i for i, k in self.known.items() if frame - k.seen[-1][0] > WAIT * self.fps}
+        for i in gone:
             del self.known[i]
-        return [[frame, k.id, b[0], b[1], b[2] - b[0], b[3] - b[1], 1.0] for k, b in rows]
+        self.now = {t: k for t, k in self.now.items() if k.id not in gone}
+        return ids, void
 
     def _look(self, old, new):
         """Likeness of the looks (features, colours) of two tracks: the mean over all pairs of their boxes."""
@@ -136,7 +125,7 @@ class WaitingListTracker:
         return (None, None) if a is None or b is None else tuple(float((p @ q.T).mean()) for p, q in zip(a, b))
 
     def _name(self, fresh, frame):
-        """Give every newly confirmed track the ID of a waiting one that fits, or a new ID."""
+        """Give every new track the ID of a waiting one that fits, or a new ID."""
         found = []
         for i, new in enumerate(fresh):
             for old in self.known.values() if self.rule or self.log is not None else ():
@@ -153,7 +142,7 @@ class WaitingListTracker:
                     p = chance(x, self.rule["vehicle" if new.group else "small"])
                     if p > 0.5:
                         found.append((p, i, old))
-        taken, used = {}, set()
+        taken, used, void = {}, set(), []
         for p, i, old in sorted(found, key=lambda z: -z[0]):
             if i not in taken and old.id not in used:
                 taken[i] = old; used.add(old.id)
@@ -164,8 +153,51 @@ class WaitingListTracker:
                 old = taken[i]
                 new.id = old.id; new.votes += old.votes
                 self.links.append((frame, old.id, old.seen[-1][0], new.seen[0][0]))
-                self.host.trackers[:] = [t for t in self.host.trackers if t is not old.track]   # the old track must not come back
+                void += [t for t, k in self.now.items() if k is old]
             self.known[new.id] = new
+        for t in void:                                    # if the tracker shows it again, it is someone new
+            del self.now[t]
+        return void
+
+
+class WaitingListTracker:
+    def __init__(self, fps, life=90, det_thresh=0.5, low_boxes=True, at_once=True, min_hits=3, **kw):
+        """life, det_thresh, min_hits: OC-SORT's own settings. kw: rule, looks and log of the waiting list."""
+        from pubcode.ocsort import ocsort as O
+        self.host = O.OCSort(det_thresh=det_thresh, max_age=life, min_hits=min_hits, iou_threshold=0.3,
+                             delta_t=3, inertia=0.2, use_byte=low_boxes)
+        self.list, self.at_once, self.min_hits, self.before, self.shown = WaitingList(fps, **kw), at_once, min_hits, {}, set()
+
+    @property
+    def links(self):
+        return self.list.links
+
+    def update(self, frame, dets, size):
+        """dets: rows of x1, y1, x2, y2, score, COCO class. Returns rows of frame, id, x, y, w, h, 1."""
+        dets = np.asarray(dets, float).reshape(-1, 6)
+        self.host.update(dets[:, :5].copy(), size, size)
+        group = {tuple(d[:4]): (GROUP.get(int(d[5]), VEHICLE), d[4]) for d in dets}
+        start = self.host.frame_count <= self.min_hits
+        boxes, show = [], []
+        for t in self.host.trackers:
+            seen = t.last_observation.sum() >= 0
+            if t.time_since_update or not (seen or start):
+                continue
+            box = t.last_observation[:4] if seen else t.get_state()[0]
+            streak = start or t.hit_streak >= self.min_hits
+            row = (box.copy(), *group.get(tuple(box), (SMALL, 0.0)))
+            if t.id in self.shown or streak:
+                self.shown.add(t.id)
+                boxes.append((t.id, *row)); show.append(streak or self.at_once)
+            else:
+                self.before.setdefault(t.id, []).append((frame, *row))
+        ids, void = self.list.update(frame, boxes, self.before)
+        if void:                                          # the old track must not come back
+            self.host.trackers[:] = [t for t in self.host.trackers if t.id not in void]
+        alive = {t.id for t in self.host.trackers}
+        self.shown &= alive
+        self.before = {i: b for i, b in self.before.items() if i in alive - self.shown}
+        return [[frame, i, b[0], b[1], b[2] - b[0], b[3] - b[1], 1.0] for i, (_, b, _, _), s in zip(ids, boxes, show) if s]
 
 
 def run(dets, f0, f1, fps, size, **kw):
@@ -175,3 +207,18 @@ def run(dets, f0, f1, fps, size, **kw):
     for f in range(f0, f1 + 1):
         rows += t.update(f, dets.get(f, np.empty((0, 6))), size)
     return np.array(rows, float).reshape(-1, 7), t
+
+
+def on_top(tracks, dets, fps, **kw):
+    """The waiting list on the finished output of any tracker, read in time order. tracks: rows of frame, id, x, y, w, h,
+    score. A track's kind (small road user or vehicle) and score come from the box it overlaps most. Returns (rows, list)."""
+    from p23.core import iou_matrix
+    w, out = WaitingList(fps, **kw), np.array(tracks, float)
+    for f in np.unique(out[:, 0]):
+        i = np.flatnonzero(out[:, 0] == f)
+        b = np.c_[out[i, 2:4], out[i, 2:4] + out[i, 4:6]]
+        d = dets.get(int(f), np.empty((0, 6)))
+        best = iou_matrix(b, d[:, :4]).argmax(1) if len(d) else None
+        out[i, 1] = w.update(int(f), [(int(out[r, 1]), b[k], *((GROUP.get(int(d[best[k], 5]), VEHICLE), d[best[k], 4]) if len(d) else (SMALL, 0.0)))
+                                      for k, r in enumerate(i)])[0]
+    return out, w

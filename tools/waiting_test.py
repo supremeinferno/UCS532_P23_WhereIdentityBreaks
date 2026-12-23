@@ -1,7 +1,7 @@
 """
 tools/waiting_test.py - learn the re-match rule and test our tracker (p23/waiting.py) against the public one.
 
-    python tools/waiting_test.py            # all 12 videos, about 4 minutes on an Apple M4
+    python tools/waiting_test.py            # all 12 videos, about 12 minutes on an Apple M4
 
 Events: a road user is at least half hidden for a while and visible before and after. Target events: a small
 road user (person, bicycle, motorbike, small electric vehicle) hidden by a bus, truck or heavy vehicle.
@@ -39,7 +39,6 @@ LIVES = (30, 90)
 MORE = ((("runs/v2/detstudy/dets/COCO_1280", "runs/v2/waiting/boxes"),
          {"person": 0, "bicycle": 1, "car": 2, "motorcycle": 3, "bus": 5, "truck": 7}, False),
         (("runs/v2/detstudy/dets/UVH-26_1280",), {"bicycle": 1, "Two-wheeler": 3}, True))
-PLACE = 6                                                             # the first 6 features need no picture
 
 
 def _inside(a, b):
@@ -91,11 +90,23 @@ def load(name):
     return s, ev
 
 
-def looks(s):
+def looks(s, cache):
+    """The looks of one video. What was computed before is read from the cache folder."""
     import cv2
     from p23 import look
     cv2.setNumThreads(1)
-    return look.Looks(lambda f: cv2.imread(s.frame_path(int(f))), look.DetectorFeatures(f"{ROOT}/{look.WEIGHTS}"))
+    lk = look.Looks(lambda f: cv2.imread(s.frame_path(int(f))), look.DetectorFeatures(f"{ROOT}/{look.WEIGHTS}"))
+    path = f"{cache}/{s.name}.pkl"
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            lk.done = pickle.load(f)
+    return lk
+
+
+def keep(lk, s, cache):
+    with open(f"{cache}/{s.name}.pkl.part", "wb") as f:
+        pickle.dump(lk.done, f)
+    os.replace(f"{cache}/{s.name}.pkl.part", f"{cache}/{s.name}.pkl")
 
 
 def before_after(match, gid, start, end, n):
@@ -133,9 +144,9 @@ def place_only(P):
 
 def pairs(a):
     """All compared pairs of one video, with the truth: do both tracks follow the same road user?"""
-    name, boxes, lives, te = a
+    name, boxes, lives, cache = a
     s, ev = load(name)
-    size, dets, lk, res = (s.height, s.width), detections(name, boxes), looks(s), []
+    size, dets, lk, res = (s.height, s.width), detections(name, boxes), looks(s, cache), []
     for L in lives:
         log = []
         trk, _ = W.run(dets, 1, s.n_frames, s.fps, size, life=round(L * s.fps / 30), looks=lk, log=log)
@@ -152,31 +163,39 @@ def pairs(a):
         P["target"] = [any(r.gt_id in (p, q) and r.start - near <= t1 and r.end + near >= t0 for r in ev[ev.target].itertuples())
                        for p, q, t0, t1 in zip(P.true_new, P.true_old, P["last"], P["first"])]
         res.append(P.assign(seq=name, life=L))
-    with open(f"{te}/{name}.pkl", "wb") as f:                 # the looks are needed again when tracking
-        pickle.dump(lk.done, f)
+    keep(lk, s, cache)                                         # needed again when tracking
     return pd.concat(res, ignore_index=True)
 
 
+def trackers(s, dets, boxes, lives, rules, lk):
+    """{name: function that tracks the video}: the public trackers alone, then ours in its three versions."""
+    size, frames = (s.height, s.width), lambda L: int(round(L * s.fps / 30))
+    plain = {f: d[:, :5] for f, d in dets.items()}
+    arms = {n: (lambda t=t, L=L: C.run_ocsort(plain, 1, s.n_frames, frames(L), t, size=size)) for n, (t, L) in OFFICIAL.items()}
+    path = f"{ROOT}/runs/v2/waiting/public/{s.name}.csv.gz"              # from tools/waiting_public.py
+    if boxes == "yolov8" and os.path.exists(path):
+        for k, d in pd.read_csv(path).groupby("tracker"):
+            arms[k] = lambda d=d[["frame", "id", "x", "y", "w", "h", "score"]].values: d
+    ours = lambda L, **kw: W.run(dets, 1, s.n_frames, s.fps, size, life=frames(L), **kw)[0]
+    for L in lives:
+        arms[f"ours L{L}, no re-match"] = lambda L=L: ours(L)
+        arms[f"ours L{L}, place only"] = lambda L=L: ours(L, rule=rules[L, "place"])
+        arms[f"ours L{L}"] = lambda L=L: ours(L, rule=rules[L, "all"], looks=lk)
+    return arms
+
+
 def track(a):
-    """Every tracker on one video: outcome of every event, and files for TrackEval."""
-    name, boxes, lives, rules, te = a
+    """Trackers on one video: the outcome of every event, and files for TrackEval. top: names of public trackers to run
+    again with our waiting list on top (None: run every tracker without it)."""
+    name, boxes, lives, rules, te, cache, top = a
     s, ev = load(name)
     C.write_gt_for_trackeval(s, te)
-    size, dets, lk = (s.height, s.width), detections(name, boxes), looks(s)
-    with open(f"{te}/{name}.pkl", "rb") as f:
-        lk.done = pickle.load(f)
-    plain = {f: d[:, :5] for f, d in dets.items()}
-    rows, links = [], {}
-    frames = lambda L: int(round(L * s.fps / 30))
-    arms = {n: (lambda t=t, L=L: C.run_ocsort(plain, 1, s.n_frames, frames(L), t, size=size)) for n, (t, L) in OFFICIAL.items()}
-    for L in lives:
-        def ours(L=L, **kw):
-            trk, t = W.run(dets, 1, s.n_frames, s.fps, size, life=frames(L), **kw)
-            links[L, bool(kw), kw.get("looks") is not None] = t.links
-            return trk
-        arms[f"ours L{L}, no re-match"] = ours
-        arms[f"ours L{L}, place only"] = lambda L=L, f=ours: f(rule=rules[L, "place"])
-        arms[f"ours L{L}"] = lambda L=L, f=ours: f(rule=rules[L, "all"], looks=lk)
+    dets, lk = detections(name, boxes), looks(s, cache)
+    arms = trackers(s, dets, boxes, lives, rules, lk)
+    if top is not None:
+        rule = rules[max(lives), "all"]
+        arms = {f"{n} + waiting list": (lambda f=arms[n]: W.on_top(f(), dets, s.fps, rule=rule, looks=lk)[0]) for n in top}
+    rows = []
     for arm, fn in arms.items():
         trk = fn()
         C.write_tracks_for_trackeval(trk, s, arm.replace(" ", "_"), te)
@@ -184,8 +203,19 @@ def track(a):
         for r in ev.itertuples():
             rows.append((name, arm, r.gt_id, r.cls, r.start, r.end, r.target,
                          before_after(m, r.gt_id, r.start, r.end, int(3 * s.fps)), C.outcome(m, r.gt_id, r.start, r.end)))
-    ours_links = {f"L{L}": len(v) for (L, rule, look), v in links.items() if look}
-    return pd.DataFrame(rows, columns="seq arm gt_id cls start end target kept_3s strict".split()), (name, s.n_frames, ours_links)
+    keep(lk, s, cache)
+    return pd.DataFrame(rows, columns="seq arm gt_id cls start end target kept_3s strict".split()), (name, s.n_frames)
+
+
+def family(arm):
+    """Tracker's name without its settings: "OC-SORT t0.3 L90" -> "OC-SORT"."""
+    return arm.split(" t0")[0].removesuffix(" 1s").removesuffix(" 3s")
+
+
+def best_settings(E):
+    """For every public tracker the setting that keeps most of the events that are NOT target events."""
+    k = E[~E.target & (E.kept_3s == "kept") & ~E.arm.str.startswith("ours")].groupby("arm").size()
+    return k.groupby(family).idxmax().to_dict()
 
 
 class _Seq:
@@ -207,25 +237,30 @@ def main():
     ap.add_argument("--videos", nargs="+")
     a = ap.parse_args()
     os.environ["YOLO_OFFLINE"] = "True"
-    te = os.path.join(a.out, "te")
+    te, cache = os.path.join(a.out, "te"), os.path.join(ROOT, "data/looks")
     shutil.rmtree(te, ignore_errors=True)
     os.makedirs(te)
+    os.makedirs(cache, exist_ok=True)
     C.setup_public_code(os.path.join(ROOT, "data/ext"))
-    names = a.videos or sorted(os.path.basename(os.path.dirname(p.rstrip("/"))) for p in glob.glob(f"{ROOT}/data/fasttracker/*/gt/"))
+    names = a.videos or sorted(os.path.basename(os.path.dirname(p.rstrip("/")))
+                               for p in glob.glob(f"{ROOT}/data/fasttracker/*/gt/"))
     t0 = time.time()
     with get_context("spawn").Pool(a.workers) as pool:
-        P = pd.concat(pool.map(pairs, [(n, a.boxes, a.lives, te) for n in names], chunksize=1), ignore_index=True)
-        P.round(4).to_csv(f"{a.out}/pairs.csv.gz", index=False)
+        P = pd.concat(pool.map(pairs, [(n, a.boxes, a.lives, cache) for n in names], chunksize=1), ignore_index=True)
+        P.round(6).to_csv(f"{a.out}/pairs.csv.gz", index=False)
         use = P[(P.true_new >= 0) & (P.true_old >= 0) & ~P.target]
         print(f"{len(names)} videos, {len(use)} pairs to learn from, {time.time() - t0:.0f} s", flush=True)
         rules = {n: {(L, k): learn(f(use[(use.seq != n) & (use.life == L)])) for L in a.lives
                      for k, f in (("place", place_only), ("all", lambda d: d))} for n in names}
         final = {f"L{L}": learn(use[use.life == L]) for L in a.lives}
-        res = pool.map(track, [(n, a.boxes, a.lives, rules[n], te) for n in names], chunksize=1)
+        jobs = lambda top: [(n, a.boxes, a.lives, rules[n], te, cache, top) for n in names]
+        res = pool.map(track, jobs(None), chunksize=1)
         E = pd.concat([r[0] for r in res], ignore_index=True)
+        chosen = best_settings(E)
+        E = pd.concat([E] + [r[0] for r in pool.map(track, jobs(list(chosen.values())), chunksize=1)], ignore_index=True)
         E.to_csv(f"{a.out}/events.csv.gz", index=False)
         arms = list(E.arm.unique())
-        seqs = [r[1][:2] for r in res]
+        seqs = [r[1] for r in res]
         print(f"tracking done, {time.time() - t0:.0f} s", flush=True)
         M = pd.concat(pool.map(trackeval, [(seqs, [x.replace(" ", "_")], te) for x in arms], chunksize=1), ignore_index=True)
     M["arm"] = M.tracker.str.replace("_", " ")
@@ -237,13 +272,14 @@ def main():
     for x in arms:
         d = E[E.arm == x]
         t, o = d[d.target], d[~d.target]
-        rows[x] = dict(target=len(t), **{f"target_{k}": int((t.kept_3s == k).sum()) for k in ("kept", "switched", "lost", "untracked")},
+        rows[x] = dict(target=len(t),
+                       **{f"target_{k}": int((t.kept_3s == k).sum()) for k in ("kept", "switched", "lost", "untracked")},
                        target_strict=int((t.strict == "kept").sum()), other=len(o), other_kept=int((o.kept_3s == "kept").sum()),
                        other_strict=int((o.strict == "kept").sum()),
                        **{k: round(float(al.loc[x, k]), 2) for k in ("HOTA", "IDF1", "MOTA")}, IDSW=int(al.loc[x, "IDSW"]))
-    best = lambda xs: max(xs, key=lambda x: rows[x]["other_kept"])
-    chosen = dict(ours=best([f"ours L{L}" for L in a.lives]), official=best(list(OFFICIAL)))
-    json.dump(dict(boxes=a.boxes, chosen=chosen, arms=rows, links={r[1][0]: r[1][2] for r in res}, videos=len(names), rule=final), open(f"{a.out}/results.json", "w"), indent=1)
+    chosen["ours"] = max((f"ours L{L}" for L in a.lives), key=lambda x: rows[x]["other_kept"])
+    with open(f"{a.out}/results.json", "w") as f:
+        json.dump(dict(boxes=a.boxes, videos=len(names), chosen=chosen, arms=rows, rule=final), f, indent=1)
     print(pd.DataFrame(rows).T.to_string())
     print("chosen on the other events:", chosen)
     print(f"{time.time() - t0:.0f} s")

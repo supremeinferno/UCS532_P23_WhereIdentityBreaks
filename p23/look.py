@@ -1,5 +1,5 @@
 """
-p23/look.py - how a road user looks: features of the detector we already use, and colours.
+p23/look.py - how a road user looks: features from a detector's network, and colours.
 
 The features are those of layer 6 of YOLO11-X (Ultralytics, 2024), averaged over four strips from top to
 bottom. They are computed only when an ID has vanished or a new one has appeared, not for every box.

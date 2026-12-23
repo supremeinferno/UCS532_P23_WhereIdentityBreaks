@@ -1,7 +1,14 @@
 {
+ "boxes": "yolov8",
+ "videos": 12,
  "chosen": {
-  "ours": "ours L90",
-  "official": "OC-SORT t0.3 L90"
+  "BoostTrack++": "BoostTrack++ 3s",
+  "Deep OC-SORT": "Deep OC-SORT 3s",
+  "FastTracker": "FastTracker t0.3 L90",
+  "Hybrid-SORT": "Hybrid-SORT 3s",
+  "OC-SORT": "OC-SORT t0.3 L90",
+  "StrongSORT": "StrongSORT 3s",
+  "ours": "ours L90"
  },
  "arms": {
   "OC-SORT t0.5 L30": {
@@ -94,6 +101,216 @@
    "MOTA": 47.41,
    "IDSW": 1381
   },
+  "BoostTrack++ 1s": {
+   "target": 64,
+   "target_kept": 5,
+   "target_switched": 31,
+   "target_lost": 8,
+   "target_untracked": 20,
+   "target_strict": 5,
+   "other": 929,
+   "other_kept": 332,
+   "other_strict": 255,
+   "HOTA": 46.88,
+   "IDF1": 54.07,
+   "MOTA": 41.99,
+   "IDSW": 529
+  },
+  "BoostTrack++ 3s": {
+   "target": 64,
+   "target_kept": 14,
+   "target_switched": 21,
+   "target_lost": 9,
+   "target_untracked": 20,
+   "target_strict": 11,
+   "other": 929,
+   "other_kept": 366,
+   "other_strict": 266,
+   "HOTA": 47.06,
+   "IDF1": 54.6,
+   "MOTA": 41.98,
+   "IDSW": 455
+  },
+  "Deep OC-SORT 1s": {
+   "target": 64,
+   "target_kept": 7,
+   "target_switched": 33,
+   "target_lost": 5,
+   "target_untracked": 19,
+   "target_strict": 6,
+   "other": 929,
+   "other_kept": 331,
+   "other_strict": 274,
+   "HOTA": 45.19,
+   "IDF1": 50.96,
+   "MOTA": 39.13,
+   "IDSW": 721
+  },
+  "Deep OC-SORT 3s": {
+   "target": 64,
+   "target_kept": 19,
+   "target_switched": 21,
+   "target_lost": 5,
+   "target_untracked": 19,
+   "target_strict": 13,
+   "other": 929,
+   "other_kept": 372,
+   "other_strict": 285,
+   "HOTA": 46.05,
+   "IDF1": 52.74,
+   "MOTA": 39.17,
+   "IDSW": 536
+  },
+  "FastTracker t0.3 L30": {
+   "target": 64,
+   "target_kept": 18,
+   "target_switched": 29,
+   "target_lost": 3,
+   "target_untracked": 14,
+   "target_strict": 12,
+   "other": 929,
+   "other_kept": 365,
+   "other_strict": 334,
+   "HOTA": 51.27,
+   "IDF1": 59.31,
+   "MOTA": 49.18,
+   "IDSW": 1310
+  },
+  "FastTracker t0.3 L90": {
+   "target": 64,
+   "target_kept": 29,
+   "target_switched": 19,
+   "target_lost": 2,
+   "target_untracked": 14,
+   "target_strict": 17,
+   "other": 929,
+   "other_kept": 388,
+   "other_strict": 347,
+   "HOTA": 52.22,
+   "IDF1": 61.22,
+   "MOTA": 49.26,
+   "IDSW": 1259
+  },
+  "FastTracker t0.5 L30": {
+   "target": 64,
+   "target_kept": 15,
+   "target_switched": 28,
+   "target_lost": 4,
+   "target_untracked": 17,
+   "target_strict": 11,
+   "other": 929,
+   "other_kept": 356,
+   "other_strict": 321,
+   "HOTA": 49.8,
+   "IDF1": 57.53,
+   "MOTA": 45.95,
+   "IDSW": 667
+  },
+  "FastTracker t0.5 L90": {
+   "target": 64,
+   "target_kept": 24,
+   "target_switched": 20,
+   "target_lost": 3,
+   "target_untracked": 17,
+   "target_strict": 15,
+   "other": 929,
+   "other_kept": 382,
+   "other_strict": 336,
+   "HOTA": 50.34,
+   "IDF1": 58.53,
+   "MOTA": 46.01,
+   "IDSW": 656
+  },
+  "FastTracker t0.7 L30": {
+   "target": 64,
+   "target_kept": 11,
+   "target_switched": 18,
+   "target_lost": 4,
+   "target_untracked": 31,
+   "target_strict": 5,
+   "other": 929,
+   "other_kept": 292,
+   "other_strict": 267,
+   "HOTA": 46.05,
+   "IDF1": 52.43,
+   "MOTA": 39.24,
+   "IDSW": 338
+  },
+  "FastTracker t0.7 L90": {
+   "target": 64,
+   "target_kept": 14,
+   "target_switched": 15,
+   "target_lost": 4,
+   "target_untracked": 31,
+   "target_strict": 7,
+   "other": 929,
+   "other_kept": 302,
+   "other_strict": 274,
+   "HOTA": 46.4,
+   "IDF1": 52.94,
+   "MOTA": 39.33,
+   "IDSW": 338
+  },
+  "Hybrid-SORT 1s": {
+   "target": 64,
+   "target_kept": 16,
+   "target_switched": 29,
+   "target_lost": 3,
+   "target_untracked": 16,
+   "target_strict": 11,
+   "other": 929,
+   "other_kept": 425,
+   "other_strict": 365,
+   "HOTA": 49.23,
+   "IDF1": 55.99,
+   "MOTA": 45.23,
+   "IDSW": 1538
+  },
+  "Hybrid-SORT 3s": {
+   "target": 64,
+   "target_kept": 30,
+   "target_switched": 15,
+   "target_lost": 3,
+   "target_untracked": 16,
+   "target_strict": 19,
+   "other": 929,
+   "other_kept": 493,
+   "other_strict": 405,
+   "HOTA": 50.18,
+   "IDF1": 57.51,
+   "MOTA": 45.27,
+   "IDSW": 1338
+  },
+  "StrongSORT 1s": {
+   "target": 64,
+   "target_kept": 6,
+   "target_switched": 26,
+   "target_lost": 5,
+   "target_untracked": 27,
+   "target_strict": 5,
+   "other": 929,
+   "other_kept": 265,
+   "other_strict": 227,
+   "HOTA": 41.98,
+   "IDF1": 45.7,
+   "MOTA": 34.67,
+   "IDSW": 994
+  },
+  "StrongSORT 3s": {
+   "target": 64,
+   "target_kept": 19,
+   "target_switched": 13,
+   "target_lost": 5,
+   "target_untracked": 27,
+   "target_strict": 14,
+   "other": 929,
+   "other_kept": 338,
+   "other_strict": 246,
+   "HOTA": 42.6,
+   "IDF1": 47.04,
+   "MOTA": 34.78,
+   "IDSW": 1275
+  },
   "ours L30, no re-match": {
    "target": 64,
    "target_kept": 11,
@@ -183,59 +400,98 @@
    "IDF1": 63.75,
    "MOTA": 49.85,
    "IDSW": 1180
+  },
+  "BoostTrack++ 3s + waiting list": {
+   "target": 64,
+   "target_kept": 26,
+   "target_switched": 9,
+   "target_lost": 9,
+   "target_untracked": 20,
+   "target_strict": 14,
+   "other": 929,
+   "other_kept": 411,
+   "other_strict": 301,
+   "HOTA": 49.16,
+   "IDF1": 57.76,
+   "MOTA": 42.0,
+   "IDSW": 310
+  },
+  "Deep OC-SORT 3s + waiting list": {
+   "target": 64,
+   "target_kept": 30,
+   "target_switched": 10,
+   "target_lost": 5,
+   "target_untracked": 19,
+   "target_strict": 16,
+   "other": 929,
+   "other_kept": 391,
+   "other_strict": 299,
+   "HOTA": 46.95,
+   "IDF1": 54.18,
+   "MOTA": 39.18,
+   "IDSW": 392
+  },
+  "FastTracker t0.3 L90 + waiting list": {
+   "target": 64,
+   "target_kept": 34,
+   "target_switched": 14,
+   "target_lost": 2,
+   "target_untracked": 14,
+   "target_strict": 20,
+   "other": 929,
+   "other_kept": 425,
+   "other_strict": 367,
+   "HOTA": 52.75,
+   "IDF1": 62.53,
+   "MOTA": 49.28,
+   "IDSW": 1084
+  },
+  "Hybrid-SORT 3s + waiting list": {
+   "target": 64,
+   "target_kept": 30,
+   "target_switched": 15,
+   "target_lost": 3,
+   "target_untracked": 16,
+   "target_strict": 19,
+   "other": 929,
+   "other_kept": 493,
+   "other_strict": 405,
+   "HOTA": 50.22,
+   "IDF1": 57.66,
+   "MOTA": 45.27,
+   "IDSW": 1326
+  },
+  "OC-SORT t0.3 L90 + waiting list": {
+   "target": 64,
+   "target_kept": 35,
+   "target_switched": 10,
+   "target_lost": 4,
+   "target_untracked": 15,
+   "target_strict": 22,
+   "other": 929,
+   "other_kept": 473,
+   "other_strict": 371,
+   "HOTA": 51.4,
+   "IDF1": 60.83,
+   "MOTA": 47.45,
+   "IDSW": 1155
+  },
+  "StrongSORT 3s + waiting list": {
+   "target": 64,
+   "target_kept": 25,
+   "target_switched": 7,
+   "target_lost": 5,
+   "target_untracked": 27,
+   "target_strict": 16,
+   "other": 929,
+   "other_kept": 357,
+   "other_strict": 261,
+   "HOTA": 43.25,
+   "IDF1": 48.28,
+   "MOTA": 34.81,
+   "IDSW": 1064
   }
  },
- "links": {
-  "task_day_left_turn": {
-   "L30": 15,
-   "L90": 9
-  },
-  "task_day_occlusion": {
-   "L30": 14,
-   "L90": 7
-  },
-  "task_day_pedestrian_crossing": {
-   "L30": 11,
-   "L90": 8
-  },
-  "task_day_right_turn": {
-   "L30": 30,
-   "L90": 17
-  },
-  "task_day_right_turn_occlusion": {
-   "L30": 6,
-   "L90": 3
-  },
-  "task_day_right_turn_pedestrian": {
-   "L30": 4,
-   "L90": 4
-  },
-  "task_night_far_objects": {
-   "L30": 6,
-   "L90": 8
-  },
-  "task_night_occlusion": {
-   "L30": 9,
-   "L90": 6
-  },
-  "task_night_occlusion_far_objects": {
-   "L30": 7,
-   "L90": 2
-  },
-  "task_night_right_turn_pedestrian": {
-   "L30": 10,
-   "L90": 4
-  },
-  "task_night_right_turn_pedestrian_occlusion": {
-   "L30": 20,
-   "L90": 12
-  },
-  "task_tunnel": {
-   "L30": 3,
-   "L90": 2
-  }
- },
- "videos": 12,
  "rule": {
   "L30": {
    "small": {

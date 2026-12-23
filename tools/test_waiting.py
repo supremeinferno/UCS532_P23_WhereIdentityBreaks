@@ -112,9 +112,21 @@ def it_never_looks_ahead():
 
 
 @test
+def it_works_on_top_of_another_tracker():
+    d = scene(others=4)
+    host = C.run_byte({f: x[:, :5] for f, x in d.items()}, 1, 200, FPS, 30, size=SIZE)
+    ours, w = W.on_top(host, d, FPS, rule=RULE)
+    same = W.on_top(host, d, FPS)[0]
+    near = lambda t, f: int(t[(t[:, 0] == f)][np.abs(t[t[:, 0] == f][:, 2:4] - d[f][1, :2]).sum(1).argmin(), 1])
+    assert near(host, 50) != near(host, 150) and near(ours, 50) == near(ours, 150)
+    assert np.array_equal(ours[:, 2:], host[:, 2:]) and len(ours) == len({(f, i) for f, i in ours[:, :2]})
+    assert len(set(zip(host[:, 1], same[:, 1]))) == len(set(host[:, 1])) == len(set(same[:, 1]))      # no rule: only new numbers
+
+
+@test
 def far_late_or_resized_is_not_compared():
     def known(f, x, h=100):
-        k = W.Known(None)
+        k = W.Known()
         for i in range(5):
             k.add(f + i, np.array([x, 500, x + 40, 500 + h], float), 0, 0.9)
         return k
@@ -171,6 +183,30 @@ def cut_outs_and_colours():
     looks = K.Looks(lambda f: im, lambda cuts: np.ones((len(cuts), 4)) / 2)
     f, h = looks([(1, np.array([100, 500, 140, 600.])), (2, np.array([-50, 0, 2, 100.]))], 0)
     assert f.shape == (1, 4) and h.shape == (1, len(a)) and looks([(2, np.array([-50, 0, 2, 100.]))], 0) is None
+
+
+@test
+def the_documents_quote_the_saved_results():
+    import json
+    import waiting_figure as F
+    read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
+    J = json.loads(read("runs/v2/waiting/results.json"))
+    E = pd.read_csv(os.path.join(ROOT, "runs/v2/waiting/events.csv.gz"))
+    k = E.assign(kept=E.kept_3s == "kept").pivot_table(index=["target", "seq", "gt_id", "start"], columns="arm", values="kept", aggfunc="first")
+    count = lambda a, b, t: (int((k.loc[t][a] & ~k.loc[t][b].astype(bool)).sum()), int((~k.loc[t][a].astype(bool) & k.loc[t][b]).sum()))
+    pairs = [(b, a) for _, a, b in F.rows(J) if a]
+    gain = {t: np.sum([count(b, a, t) for b, a in pairs], axis=0) for t in (True, False)}
+    page, doc = read("README.md"), read("docs/v2_tracker_result.md")
+    for text in (page, doc):
+        assert F.table(J) in text
+        assert f"saved {gain[True][0]} identities behind a bus or truck and lost {gain[True][1] or 'none'}" in text
+    assert f"saved {gain[False][0]} and lost {gain[False][1]}" in doc
+    ours = J["chosen"]["ours"]
+    for name, a, _ in F.rows(J)[:-1]:
+        x, y = count(ours, a, True)
+        assert f"| {name} | {x} | {y} | {J['arms'][a]['target_strict']} |" in doc, (name, x, y)
+    A = J["arms"][ours]
+    assert f"{A['target_untracked']} had no identity" in doc and f"{A['target_switched']} came out with another one" in doc
 
 
 for n, r in results:
