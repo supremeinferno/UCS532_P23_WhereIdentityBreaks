@@ -31,7 +31,7 @@ def test(fn):
     return fn
 
 
-def clip_dir(tag, answers=None, extra=(), sheet=True):
+def clip_dir(tag, answers=None, extra=(), sheet=True, change=None):
     """data/own-style folder with clip T: export, clip.json and (unless sheet=False) a filled-in sheet.
     answers: (verdict, occluder_id) per code event, in the sheet's order (E001 car 3, E002 two-wheeler 1)."""
     clips = os.path.join(TMP, tag); cdir = os.path.join(clips, "T"); os.makedirs(cdir)
@@ -46,6 +46,7 @@ def clip_dir(tag, answers=None, extra=(), sheet=True):
                                                            first_frame=e["first_frame"], last_frame=e["last_frame"],
                                                            verdict=v, occluder_id=o))
         rows += [{c: "" for c in OS.COLUMNS} | r for r in extra]
+        rows = change(rows) if change else rows
         with open(os.path.join(cdir, "T_events.csv"), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.DictWriter(f, fieldnames=OS.COLUMNS); w.writeheader(); w.writerows(rows)
     return clips
@@ -130,9 +131,24 @@ def it_refuses_an_unfinished_sheet():
 
 
 @test
-def detector_inputs_need_their_caches():
+def it_refuses_an_incomplete_or_stale_sheet():
+    tw = dict(track="1", label="two-wheeler", verdict="occlusion", occluder_id="2")
+    assert "no row on the sheet" in refuses(lambda: T.load(clip_dir("deleted", change=lambda r: r[:1]), "T"))
+    assert "duplicated" in refuses(lambda: T.load(clip_dir("dup", change=lambda r: r + [dict(r[1])]), "T"))
+    assert "earlier export" in refuses(lambda: T.load(clip_dir("stale", extra=[tw | dict(event="E009", first_frame="2",
+                                                                                        last_frame="3")]), "T"))
+    assert "overlap" in refuses(lambda: T.load(clip_dir("overlap", extra=[tw | dict(first_frame="15", last_frame="22")]), "T"))
+
+
+@test
+def detector_inputs_need_their_caches_on_every_frame():
     seq, _, _ = T.load(clip_dir("nocache"), "T")
-    assert "no detection caches" in refuses(lambda: T.inputs_for(seq, "T", os.path.join(TMP, "nodets"), ["COCO"]))
+    dets = os.path.join(TMP, "detrun", "dets"); os.makedirs(dets)
+    assert "cannot tell which frames" in refuses(lambda: T.inputs_for(seq, "T", dets, ["COCO"]))
+    json.dump({"k": 2}, open(os.path.join(TMP, "detrun", "timing.json"), "w"))
+    assert "every frame" in refuses(lambda: T.inputs_for(seq, "T", dets, ["COCO"]))
+    json.dump({"k": 1}, open(os.path.join(TMP, "detrun", "timing.json"), "w"))
+    assert "no detection caches" in refuses(lambda: T.inputs_for(seq, "T", dets, ["COCO"]))
 
 
 if __name__ == "__main__":

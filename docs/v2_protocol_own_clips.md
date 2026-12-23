@@ -32,6 +32,12 @@ Written on 23 Dec 2026, before any clip of ours existed. The FastTracker protoco
   - `not hidden`: not scored;
   - rows people added for occlusions the list missed: scored, if they give the track, first frame and last frame;
   - `box error`, a row without a verdict, an unreadable row, or an ID that is not in the export: **the evaluation refuses to run**. Fix the problem, re-export, and regenerate the sheet.
+- **The sheet must be complete, and only once per event.** The evaluation also refuses:
+  - an event on the code's current list with no row;
+  - a second row for the same event;
+  - a row with an event number (E001, …) that matches no current event. The sheet tool keeps such rows at the end after a re-export, for people to check. Delete them, or re-add them by hand without an event number;
+  - a row people added (no event number) that overlaps another counted row of the same object.
+- Rows people added that touch an ignore region are dropped, as the code drops its own.
 - **Without a sheet**, only for trying the code out, the code's own events are scored with Eq. 1 occluders, and every output says "code only".
 
 ## 4. Target events
@@ -67,12 +73,17 @@ Written on 23 Dec 2026, before any clip of ours existed. The FastTracker protoco
 Every tracker runs on three inputs.
 
 1. **Oracle.** Ground-truth boxes, with score 1.0, of objects that are not hidden: Eq. 1 below 0.5 and no `scene_hidden` tick. (`core.oracle_detections` cannot be used here, because it does not know the tick.)
-2. **COCO.** YOLO11-X with COCO weights, at image size 640. No new detector run: these are the detection study's caches of our clips.
+2. **COCO vehicles.** YOLO11-X with COCO weights, at image size 640. No new detector run: these are the detection study's caches of our clips.
    - It uses person, bicycle, car, motorcycle, bus and truck boxes scoring at least 0.1 (protocol §6).
-   - Person boxes that ride a bicycle or motorcycle are folded into that vehicle's box, by the pre-registered rule (`p23/detstudy.join_riders`, pre-registration §6). The guide labels riders the same way.
-3. **UVH-26.** YOLO11-X with UVH-26 weights, at image size 640, from the same caches. It uses every class, scoring at least 0.1.
+   - Person boxes that ride a bicycle or motorcycle are folded into that vehicle's box. The guide labels riders the same way.
+   - The riding test is the pre-registration's geometric rule (`p23/detstudy.join_riders`, pre-registration §6). Here it applies to every person box the trackers receive (score at least 0.1), not only those at 0.25 or more as in the detection study.
+3. **UVH-26 vehicles.** YOLO11-X with UVH-26 weights, at image size 640, from the same caches. It uses every class, scoring at least 0.1.
 
-**Pedestrians are the same in both detector inputs.** UVH-26 has no pedestrian class, so both detector inputs take their pedestrians from the COCO person boxes that do not ride a two-wheeler or bicycle box of either detector. The two inputs then differ only in their vehicle boxes, as in the detection study.
+**Pedestrians are the same in both detector inputs.** UVH-26 has no pedestrian class. So both detector inputs take their pedestrians from the COCO person boxes that do not ride a two-wheeler or bicycle box of either detector. The two inputs then differ only in their vehicle boxes, as in the detection study.
+
+This makes the COCO input more than COCO alone: its pedestrians are chosen with UVH-26's two-wheelers too. Tables therefore name the inputs "COCO vehicles + shared pedestrians" and "UVH-26 vehicles + shared pedestrians".
+
+**Every frame.** The caches can be reused only if the detectors ran on every frame (k = 1 in the own-clip `timing.json`). If k is larger, tracking needs its own detector run on every frame, and the tool refuses the caches.
 
 Image size 1280 is not used for tracking, because both detectors were trained at 640.
 
@@ -81,9 +92,12 @@ Image size 1280 is not used for tracking, because both detectors were trained at
 - **TrackEval** at the pinned commit. HOTA (with DetA and AssA), MOTA, ID switches, FP and FN at IoU ≥ 0.5, and IDF1 at IoU ≥ 0.5. Reported per clip and over all clips together.
 - **Survival** over every scored event and over target events, for each tracker, input and lifetime.
 - **Intervals:**
-  - clip-level cluster bootstrap, 10,000 resamples, seed 0; paired comparisons resample the same clips;
-  - exact McNemar tests on paired kept / not-kept outcomes, shown as descriptive, because events in one clip are not independent;
+  - for each survival figure, a clip-level cluster bootstrap: 10,000 resamples, seed 0 (`survival.csv`);
   - per-clip results shown next to pooled ones.
+- **Paired comparisons** come later, in the analysis script, with no change to these rules:
+  - a paired clip bootstrap that resamples the same clips for both runs (`core.fast_cluster_boot` with `kept_b`);
+  - an exact binomial test on the discordant pairs (`scipy.stats.binomtest`). `core.mcnemar` is not used, because it switches to a chi-squared test at 25 or more discordant pairs;
+  - both shown as descriptive, because events in one clip are not independent.
 - **No verdicts.** The baselines describe. A test planned later gets its own pre-registration before it runs.
 
 ## 9. Checks before any reported run (as protocol §8)

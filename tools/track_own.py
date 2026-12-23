@@ -32,6 +32,9 @@ import own_events as OE                         # noqa: E402
 THR, WINDOW, MIN_SCORE, IMGSZ = 0.5, 5, 0.1, 640
 LIFETIMES = (0.5, 1.0, 2.0, 3.0, 5.0)           # seconds; 1 s is the main table (Section 6)
 INPUTS = ("oracle", "COCO", "UVH-26")
+INPUT_LABELS = {"oracle": "oracle: ground truth of objects that are not hidden",
+                "COCO": "COCO vehicles + shared pedestrians",
+                "UVH-26": "UVH-26 vehicles + shared pedestrians"}
 COCO_KEEP = {"person", "bicycle", "car", "motorcycle", "bus", "truck"}
 TWO_WHEEL = {"bicycle", "motorcycle", "twowheeler"}
 
@@ -107,6 +110,13 @@ def inputs_for(seq, name, dets, wanted):
     if "oracle" in wanted:
         got["oracle"] = oracle(seq)
     if {"COCO", "UVH-26"} & set(wanted):
+        tj = os.path.join(os.path.dirname(os.path.abspath(dets)), "timing.json")
+        if not os.path.exists(tj):
+            sys.exit(f"no {tj}: cannot tell which frames the detectors ran on")
+        k = int(json.load(open(tj))["k"])
+        if k != 1:
+            sys.exit(f"the detection caches hold only every k-th frame (k = {k}): tracking needs every frame "
+                     "(docs/v2_protocol_own_clips.md, Section 7), so run the detectors on every frame for it")
         p = {d: os.path.join(dets, f"{d}_{IMGSZ}", f"{name}.csv.gz") for d in ("COCO", "UVH-26")}
         miss = [x for x in p.values() if not os.path.exists(x)]
         if miss:
@@ -212,14 +222,17 @@ def evaluate(clips, dets, out, wanted=INPUTS, lifetimes=LIFETIMES, code_only=Fal
         shutil.rmtree(root, ignore_errors=True)
     parts = te.tracker.str.split("__", expand=True)
     te.insert(0, "input", parts[0]); te.insert(1, "tracker_name", parts[1]); te.insert(2, "lifetime", parts[2])
+    te.insert(1, "input_label", te.input.map(INPUT_LABELS))
     E = pd.DataFrame(rows, columns=["clip", "input", "tracker", "lifetime_s", "track", "first", "last", "hidden",
                                     "occluder", "occluder_label", "target", "from_code", "outcome"])
     S = survival_table(E) if len(E) else pd.DataFrame()
+    if len(S):
+        S.insert(1, "input_label", S.input.map(INPUT_LABELS))
     note = "code only: the code's events and Eq. 1 occluders, not people's answers" if code_only else "people's answers on the sheets"
     te.to_csv(os.path.join(out, "trackeval.csv"), index=False)
     E.to_csv(os.path.join(out, "events.csv"), index=False)
     S.to_csv(os.path.join(out, "survival.csv"), index=False)
-    json.dump(dict(events_from=note, inputs=list(wanted), lifetimes_s=list(lifetimes), window_frames=WINDOW,
+    json.dump(dict(events_from=note, inputs={k: INPUT_LABELS[k] for k in wanted}, lifetimes_s=list(lifetimes), window_frames=WINDOW,
                    clips=info), open(os.path.join(out, "checks.json"), "w"), indent=1)
     bad = [n for n, i in info.items() if not i["perfect_pass"] or i["swap_pass"] is False]
     print(f"{len(names)} clips, {len(runs)} runs; events from {note}.")

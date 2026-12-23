@@ -6,7 +6,7 @@ One function, shared by the pilot tool (R), the dataset table and the tracking e
 three can never count differently. The events are the occluder sheet's (tools/occluder_sheet.py), and
 people's answers on the filled-in sheet decide which count and what hid them.
 """
-import os, sys
+import os, re, sys
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -36,37 +36,65 @@ def occlusions(seq, sheet=None):
     seq    from occluder_sheet.load_clip (scene_hidden counts as hidden, Eq. 1 added)
     sheet  the filled-in <clip>_events.csv, or None for the code's own events and Eq. 1 occluders
 
-    Also returns counts of the sheet rows that do not count, and why: no_verdict, box_error,
-    not_hidden, other_verdict (a word the guide does not use), unreadable (an 'occlusion' row without
-    a track or frame number), unknown_id (a track or occluder ID that is not in the export) and
-    in_ignore_region (a row people added whose object enters an ignore region during it: dropped, as the
-    code drops its own such events).
+    Also returns counts of the sheet rows that do not count, and why:
+      no_verdict, box_error, not_hidden, other_verdict (a word the guide does not use);
+      unreadable     an 'occlusion' row without a track or frame number;
+      unknown_id     a track or occluder ID that is not in the export;
+      missing        events on the code's current list with no row on the sheet;
+      duplicate      a second row for the same event (the first one counts);
+      stale          a row with an event number (E001...) that matches no current event: left over from an
+                     earlier export, kept at the end by the sheet tool for people to check;
+      overlap        a row people added (no event number) whose frames overlap another counted row of the
+                     same object;
+      in_ignore_region  a row people added whose object enters an ignore region during it: dropped, as the
+                     code drops its own such events.
     """
     lab = labels(seq)
     code = {(int(e["track"]), int(e["first_frame"]), int(e["last_frame"])) for e in OS.find_events(seq)}
-    n = dict(no_verdict=0, box_error=0, not_hidden=0, other_verdict=0, unreadable=0, unknown_id=0, in_ignore_region=0)
+    n = dict(no_verdict=0, box_error=0, not_hidden=0, other_verdict=0, unreadable=0, unknown_id=0, missing=0,
+             duplicate=0, stale=0, overlap=0, in_ignore_region=0)
     rows = []
     if sheet is None:
         guess = code_occluders(seq)
         for t, f0, f1 in sorted(code, key=lambda k: (k[1], k[0])):
-            rows.append(dict(track=t, first=f0, last=f1, occluder=guess.get((str(t), str(f0), str(f1)), "scene")))
+            rows.append(dict(track=t, first=f0, last=f1, occluder=guess.get((str(t), str(f0), str(f1)), "scene"),
+                             from_code=True))
     else:
+        seen = set()
         for r in OS.read_sheet(sheet):
             v = norm(r.get("verdict"))
-            if v != "occlusion":
-                key = {"": "no_verdict", "box error": "box_error", "not hidden": "not_hidden"}.get(v, "other_verdict")
-                n[key] += 1
-                continue
             t, f0, f1 = (norm(r.get(k)) for k in ("track", "first_frame", "last_frame"))
-            if not (t.isdigit() and f0.isdigit() and f1.isdigit()):
+            readable = t.isdigit() and f0.isdigit() and f1.isdigit()
+            key = (int(t), int(f0), int(f1)) if readable else None
+            if key in code:
+                if key in seen:
+                    n["duplicate"] += 1
+                    continue
+                seen.add(key)
+            elif re.fullmatch(r"E\d+", (r.get("event") or "").strip()):
+                n["stale"] += 1
+                continue
+            if v != "occlusion":
+                n[{"": "no_verdict", "box error": "box_error", "not hidden": "not_hidden"}.get(v, "other_verdict")] += 1
+                continue
+            if not readable:
                 n["unreadable"] += 1
                 continue
-            rows.append(dict(track=int(t), first=int(f0), last=int(f1), occluder=norm(r.get("occluder_id")) or "unknown"))
-    df = pd.DataFrame(rows, columns=["track", "first", "last", "occluder"])
-    df["from_code"] = [(int(a), int(b), int(c)) in code for a, b, c in zip(df.track, df["first"], df["last"])]
-    ign = [not fc and _touches_ignore(seq, t, a, b) for t, a, b, fc in zip(df.track, df["first"], df["last"], df.from_code)]
-    n["in_ignore_region"] = int(sum(ign))
-    df = df[~pd.Series(ign, index=df.index, dtype=bool)].reset_index(drop=True)
+            rows.append(dict(track=key[0], first=key[1], last=key[2], occluder=norm(r.get("occluder_id")) or "unknown",
+                             from_code=key in code))
+        n["missing"] = len(code - seen)
+    df = pd.DataFrame(rows, columns=["track", "first", "last", "occluder", "from_code"])
+    drop = []
+    for i, r in df.iterrows():
+        if r.from_code:
+            continue
+        same = df[(df.track == r.track) & (df.index != i)]
+        if ((same["first"] <= r["last"]) & (same["last"] >= r["first"])).any():
+            n["overlap"] += 1; drop.append(i)
+        elif _touches_ignore(seq, r.track, r["first"], r["last"]):
+            n["in_ignore_region"] += 1; drop.append(i)
+    df = df.drop(index=drop).reset_index(drop=True)
+    df["from_code"] = df.from_code.astype(bool)
     df["hidden"] = df.track.map(lambda t: lab.get(int(t), NOT_AN_ID))
     df["occluder_label"] = df.occluder.map(lambda o: lab.get(int(o), NOT_AN_ID) if o.isdigit() else o)
     n["unknown_id"] = int(((df.hidden == NOT_AN_ID) | (df.occluder_label == NOT_AN_ID)).sum())
@@ -85,5 +113,9 @@ def problems(counts):
     words = dict(no_verdict="rows without a verdict", box_error="rows marked 'box error'",
                  other_verdict="rows with a verdict the guide does not use",
                  unreadable="'occlusion' rows without a track or frame number",
-                 unknown_id="rows naming an ID that is not in the export")
+                 unknown_id="rows naming an ID that is not in the export",
+                 missing="occlusions on the code's current list with no row on the sheet (regenerate the sheet)",
+                 duplicate="duplicated rows",
+                 stale="rows left over from an earlier export (check them, then delete them or re-add them by hand)",
+                 overlap="added rows that overlap another row of the same object")
     return [f"{counts[k]} {w}" for k, w in words.items() if counts.get(k)]
