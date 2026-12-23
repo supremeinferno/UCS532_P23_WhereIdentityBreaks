@@ -176,6 +176,25 @@ The rule has three parts:
   - **The rule:** HOTA and IDF1 must agree with the official code's within 1 point on each of the seven.
   - A bigger gap must be explained before any BoxMOT number is used.
   - This one check tests the file hand-over, the column order and the lifetime mapping together.
+  - **Result (23 Dec 2026): passed.** Largest difference on any video, in points: OC-SORT: HOTA 0.00, IDF1 0.00; ByteTrack: HOTA 0.18, IDF1 0.14. 1117 of 1120 occlusions (counted once per tracker) end the same way in both. The scores of every video are in `runs/v2/boxmot_bridge/bridge.csv`:
+
+| Video | Tracker | HOTA, official | BoxMOT minus official | IDF1, official | BoxMOT minus official | Same outcome |
+|---|---|---|---|---|---|---|
+| `task_day_occlusion` | OC-SORT | 80.18 | 0.00 | 79.10 | 0.00 | 112 of 112 |
+| `task_day_right_turn` | OC-SORT | 63.56 | 0.00 | 63.35 | 0.00 | 177 of 177 |
+| `task_day_right_turn_occlusion` | OC-SORT | 69.29 | 0.00 | 68.32 | 0.00 | 25 of 25 |
+| `task_night_far_objects` | OC-SORT | 80.40 | 0.00 | 81.89 | 0.00 | 128 of 128 |
+| `task_night_occlusion` | OC-SORT | 87.23 | 0.00 | 85.94 | 0.00 | 15 of 15 |
+| `task_night_right_turn_pedestrian` | OC-SORT | 76.05 | 0.00 | 74.18 | 0.00 | 59 of 59 |
+| `task_night_right_turn_pedestrian_occlusion` | OC-SORT | 72.81 | 0.00 | 72.94 | 0.00 | 44 of 44 |
+| `task_day_occlusion` | ByteTrack | 78.32 | +0.01 | 78.89 | −0.04 | 109 of 112 |
+| `task_day_right_turn` | ByteTrack | 62.45 | 0.00 | 62.72 | −0.01 | 177 of 177 |
+| `task_day_right_turn_occlusion` | ByteTrack | 68.18 | 0.00 | 68.16 | 0.00 | 25 of 25 |
+| `task_night_far_objects` | ByteTrack | 77.84 | +0.01 | 80.88 | 0.00 | 128 of 128 |
+| `task_night_occlusion` | ByteTrack | 84.00 | +0.18 | 85.48 | +0.14 | 15 of 15 |
+| `task_night_right_turn_pedestrian` | ByteTrack | 74.98 | 0.00 | 73.67 | 0.00 | 59 of 59 |
+| `task_night_right_turn_pedestrian_occlusion` | ByteTrack | 71.64 | 0.00 | 72.62 | 0.00 | 44 of 44 |
+
 - **All settings compared, for the bridge check:**
 
 | Setting | Official code, as we run it | BoxMOT ships | Bridge run |
