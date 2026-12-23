@@ -124,8 +124,10 @@ def scene_hidden_as_hidden(seq):
     Sets vis to 0 where scene_hidden is ticked and to 1 elsewhere, in seq.gt and seq.gt_all, so that
     p23.core.extract_events(seq, use_visibility=True) treats ticked frames as hidden at any threshold.
     vis is then a flag, not a visibility estimate: the tick only says "at least half hidden by something
-    without a box". The occluder sheet (tools/occluder_sheet.py) and the scoring of our own clips must both
-    call this, so that the sheet labels exactly the events that are scored.
+    without a box". The occluder sheet (tools/occluder_sheet.py) and the occlusion events used to score
+    tracking on our clips must both call this, so that the sheet labels exactly the events that are scored.
+    The detection study does not call it: its hidden share is Eq. 1 from the boxes (core.add_occlusion,
+    which never reads vis), as pre-registered; see docs/v2_detection_own_clips.md, Section 5.
     """
     for g in (seq.gt, seq.gt_all):
         g["vis"] = np.where(g["scene_hidden"].to_numpy(bool), 0.0, 1.0)

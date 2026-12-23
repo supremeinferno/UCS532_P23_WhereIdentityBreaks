@@ -169,6 +169,7 @@ You may start from machine-drawn boxes only if they come from a model that is **
   - every two-wheeler and cycle: COCO boxes the rider apart from the vehicle. The kit folds riders into the vehicle box automatically, with the same rule as the detection study, but check each one: a person standing just behind a parked two-wheeler can be folded in by mistake;
   - every auto-rickshaw and e-rickshaw: COCO has no such class.
 - We report the share of pre-label boxes that people changed.
+- Record in the clip's `clip.json` whether its pre-labels were used: `"prelabels": true` or `false`. The pre-label model is trained on COCO, like one of the two detectors the detection study compares, so that study reports clips with and without pre-labels apart.
 - Starting from scratch is fine too: another sports-tracking dataset team (TeamTrack, 2024) found that pre-labels often cost as much fixing as they save.
 
 ## Frame rate
@@ -181,12 +182,13 @@ Recording is at 30 fps; **annotation is at 10 frames per second.** The time budg
 |---|---|
 | Raw video | encrypted team drive only |
 | `<clip>_mot.zip`, `<clip>_cvat.zip`, `<clip>_events.csv`, clip info (`.json`) | private project folder, **not** the public GitHub repo, until release |
+| For the detection study: `<clip>_cvat.zip`, the kit's `frames.zip` the CVAT task was made from, and `clip.json` (the kit's `own_clip.json`, with `"prelabels"` added) | `data/own/<clip>/`, one folder per clip, holding every annotated clip and nothing else (`data/` is never committed). Make the CVAT task from the whole `frames.zip`, with no frame step and no start frame. See `docs/v2_detection_own_clips.md`. |
 | Time log | private project folder |
 
 ## To do before the pilot (Claude)
 
 1. Done (23 Dec 2026): the kit (`tools/pre_annotate.py`, `p23/data.py`) uses the 12 labels plus `ignore_region`, cuts frames at 10 fps, maps COCO classes to the new labels, and folds riders into two-wheeler and cycle boxes.
 2. Done (23 Dec 2026): the Step 0 checker, `tools/check_cvat_export.py`. It has been tested on made-up exports only, so the real Step 0 export is its first real test.
-3. Done (23 Dec 2026): `p23/cvat.py` reads "CVAT for video 1.1" files (Outside, `scene_hidden`, ignore regions) into a sequence. Still to do: connect it to the pipeline once the pilot clip exists.
+3. Done (23 Dec 2026): `p23/cvat.py` reads "CVAT for video 1.1" files (Outside, `scene_hidden`, ignore regions) into a sequence. The detection study's stages for our clips (`tools/detstudy_own.py`) use it, and they are stamped before any clip exists. Still to do: connect it to the tracking pipeline once the pilot clip exists.
 4. Done (23 Dec 2026): `tools/occluder_sheet.py` writes the event list and the picture strips. It has been tested on made-up exports (`tools/test_occluder_sheet.py`), and on Korean ground truth turned into a CVAT export.
 5. Done (23 Dec 2026): `tools/agreement.py` covers the second annotation (TrackEval scores, plus label and `scene_hidden` agreement) and the occluder sheet (verdict, occluder ID and label, and each person against Eq. 1). It has been tested on made-up exports (`tools/test_agreement.py`).
