@@ -49,9 +49,7 @@ def _font(size):
 def load_clip(cvat_path, clip, fps=10.0):
     """Sequence of a CVAT export with scene_hidden folded into the visibility column, plus Eq. 1."""
     boxes, meta = CV.read_cvat_video(cvat_path)
-    seq = CV.to_sequence(boxes, meta, clip, fps)
-    for g in (seq.gt, seq.gt_all):
-        g["vis"] = np.where(g["scene_hidden"].values, 0.0, 1.0)
+    seq = CV.scene_hidden_as_hidden(CV.to_sequence(boxes, meta, clip, fps))
     C.add_occlusion(seq)
     return seq, meta
 

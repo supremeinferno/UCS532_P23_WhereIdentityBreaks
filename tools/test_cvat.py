@@ -111,6 +111,14 @@ def to_sequence_rules():
 
 
 @test
+def scene_hidden_counts_as_hidden():
+    b, m = CV.read_cvat_video(write_xml(scenario(), f"{TMP}/d.zip"))
+    q = CV.scene_hidden_as_hidden(CV.to_sequence(b, m, "clip", 10.0))
+    for g in (q.gt, q.gt_all):
+        assert g[g.vis == 0].frame.tolist() == [15, 16] and set(g.vis) == {0.0, 1.0}, g
+
+
+@test
 def frame_filter_step():
     assert CV.frame_step({"frame_filter": "step=3"}) == 3 and CV.frame_step({"frame_filter": ""}) == 1
     b, m = CV.read_cvat_video(write_xml(scenario(), f"{TMP}/c.zip", filt="step=3"))
