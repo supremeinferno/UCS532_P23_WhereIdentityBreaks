@@ -1,9 +1,9 @@
 # Hidden Behind the Bus: an occlusion-labelled tracking benchmark for Indian junctions, and a pre-registered study of detection near large vehicles
 
-**First draft, 23 Dec 2026.** Authors: [to be decided by the team].
+**First draft, 23 Dec 2026.** Author: Pranav Garg.
 
 How to read this draft:
-- **[WAITS]** marks what needs our own clips, the ethics approval or a team decision.
+- **[WAITS]** marks what needs our own clips, the ethics approval or an open decision.
 - The plan behind it, with the claims we may and may not make, is `docs/v2_paper_skeleton.md`.
 - Citations are in square brackets, by short name and year. Every one is in the list at the end, taken from the checked list in `docs/v2_related_work.md`. Work from before 2023 is marked "older": we cite it only where we use it.
 
@@ -93,6 +93,8 @@ The questions, data, code and decision rule were written down and stamped with a
 
 All baselines run from one library at one fixed version (BoxMOT 26.0.0) with the settings it ships, and all get the same boxes. There are two exceptions, both fixed before any tracker ran on our clips. The time a lost track is kept is set to 1 s for all of them. BoostTrack++ comes with a rule, made for people, that deletes every box more than 1.6 times as wide as it is tall. In FastTracker's ground truth that would delete 16% of all boxes and 21% of the car boxes, so the rule is off. A second row shows the tracker as shipped.
 
+We checked the library against official code where we run both. At the official settings and on perfect boxes, its OC-SORT and ByteTrack agree with the official versions within 0.2 points of HOTA and IDF1 on each of seven FastTracker-MOT videos. The other four baselines were not compared with their official code.
+
 Every tracker gets three inputs: perfect boxes of the objects that are not hidden, COCO detections and UVH-26 detections. UVH-26 has no pedestrian class, so both detector inputs share the same pedestrian boxes and differ only in the vehicles. We also report lifetimes of 0.5 to 5 s in full. No value is picked from them, because that would be tuning on the test data. [WAITS: the table.]
 
 ## 7. A negative result: moving a hidden track with its occluder
@@ -107,7 +109,11 @@ Every tracker gets three inputs: perfect boxes of the objects that are not hidde
 
 ### 8.1 Detection, first look on FastTracker-MOT
 
-RESULT_FT
+Only 3 videos meet the pre-registered minimum of 50 near two-wheeler boxes, so the sign test cannot reach p < 0.05 there (the smallest possible p is 0.25). We report this as a first look. UVH-26's recall on near two-wheelers was 0.316 against COCO's 0.111, a difference of +0.205 (95% interval over videos [+0.153, +0.249]; UVH-26 higher in 3 of 3 videos). Together these videos hold only 10 such two-wheelers. The pre-registered label is "no clear difference", the only one that so few videos allow.
+
+At the same score threshold, precision was 0.235 for UVH-26 and 0.350 for COCO. UVH-26's is lower by more than the 0.05 that the rule allows, which alone would have ruled out a win, however many videos agreed. With both set to the same precision, the recall difference is +0.162: the lead is smaller, so part of it comes with false alarms. At image size 1280 the difference is +0.158 [−0.231, +0.329], with UVH-26 higher in 2 of 3 videos, so the lead is not steady there.
+
+For Q1, far recall minus near recall was +0.051 [−0.052, +0.267] for COCO and −0.142 [−0.302, +0.218] for UVH-26. So only COCO misses a larger share of the two-wheelers near a bus or truck than of those far from one, in these 3 videos. COCO's interval includes zero, so that may be chance. These secondary numbers carry no verdict. All tables, by video, hidden share and box height, are in `docs/v2_detection_result.md`.
 
 ### 8.2 Detection on our clips (confirmatory)
 
@@ -132,7 +138,7 @@ RESULT_FT
 
 ## 11. Use of AI
 
-The code for this project was written by Claude (Anthropic), an AI assistant. Claude also wrote the pre-registrations, the evaluation protocol, the annotation guide and the first draft of this text. It searched the literature with AI research agents; every arXiv number was then checked against arXiv's record, and venues against Crossref or the proceedings page where one exists. Claude alone judged the pictures of the frame check [WAITS: a team member's look]. The authors chose the project's direction and approved the deviation in Section 5. All annotation is done or corrected by people. [WAITS: keep only what is true at submission.]
+The code for this project was written by Claude (Anthropic), an AI assistant. Claude also wrote the pre-registrations, the evaluation protocol, the annotation guide and the first draft of this text. It searched the literature with AI research agents; every arXiv number was then checked against arXiv's record, and venues against Crossref or the proceedings page where one exists. Claude alone judged the pictures of the frame check [WAITS: a person's look]. The author approved the project's direction and the deviation in Section 5. All annotation is done or corrected by people. [WAITS: keep only what is true at submission.]
 
 ## References
 
