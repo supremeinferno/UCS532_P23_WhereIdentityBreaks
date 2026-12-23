@@ -265,7 +265,9 @@
     "score_at_0": 1.0,
     "best_score": 1.0
    }
-  ]
+  ],
+  "eye_check": "pass",
+  "eye_check_note": "Deviation 1 in docs/v2_detection_deviations.md, approved by the team on 23 Dec 2026: the check's tie flaw; the sharper check and the eye check show the frames line up (frames 487-670 of task_night_right_turn_pedestrian_occlusion carry no timing evidence either way)."
  },
  "task_day_right_turn_occlusion": {
   "images": 1795,
@@ -332,7 +334,9 @@
     "score_at_0": 0.8461538461538461,
     "best_score": 0.8571428571428571
    }
-  ]
+  ],
+  "eye_check": "pass",
+  "eye_check_note": "Deviation 1 in docs/v2_detection_deviations.md, approved by the team on 23 Dec 2026: the check's tie flaw; the sharper check and the eye check show the frames line up (frames 487-670 of task_night_right_turn_pedestrian_occlusion carry no timing evidence either way)."
  },
  "task_day_right_turn_pedestrian": {
   "images": 1735,
@@ -466,7 +470,9 @@
     "score_at_0": 0.925,
     "best_score": 0.925
    }
-  ]
+  ],
+  "eye_check": "pass",
+  "eye_check_note": "Deviation 1 in docs/v2_detection_deviations.md, approved by the team on 23 Dec 2026: the check's tie flaw; the sharper check and the eye check show the frames line up (frames 487-670 of task_night_right_turn_pedestrian_occlusion carry no timing evidence either way)."
  },
  "task_night_occlusion": {
   "images": 1567,
@@ -533,7 +539,9 @@
     "score_at_0": 0.8181818181818182,
     "best_score": 0.8181818181818182
    }
-  ]
+  ],
+  "eye_check": "pass",
+  "eye_check_note": "Deviation 1 in docs/v2_detection_deviations.md, approved by the team on 23 Dec 2026: the check's tie flaw; the sharper check and the eye check show the frames line up (frames 487-670 of task_night_right_turn_pedestrian_occlusion carry no timing evidence either way)."
  },
  "task_night_occlusion_far_objects": {
   "images": 888,
@@ -667,7 +675,9 @@
     "score_at_0": 0.9672131147540983,
     "best_score": 0.9672131147540983
    }
-  ]
+  ],
+  "eye_check": "pass",
+  "eye_check_note": "Deviation 1 in docs/v2_detection_deviations.md, approved by the team on 23 Dec 2026: the check's tie flaw; the sharper check and the eye check show the frames line up (frames 487-670 of task_night_right_turn_pedestrian_occlusion carry no timing evidence either way)."
  },
  "task_night_right_turn_pedestrian_occlusion": {
   "images": 1841,
@@ -734,7 +744,9 @@
     "score_at_0": 0.9423076923076923,
     "best_score": 0.9423076923076923
    }
-  ]
+  ],
+  "eye_check": "pass",
+  "eye_check_note": "Deviation 1 in docs/v2_detection_deviations.md, approved by the team on 23 Dec 2026: the check's tie flaw; the sharper check and the eye check show the frames line up (frames 487-670 of task_night_right_turn_pedestrian_occlusion carry no timing evidence either way)."
  },
  "task_tunnel": {
   "images": 1800,

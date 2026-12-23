@@ -2,7 +2,7 @@
 
 This records every departure from `docs/v2_detection_preregistration.md` (stamped and merged on 23 Dec 2026), each with its reason, in the order it happened. Nothing here changes the stamped files.
 
-## 1. The frame-alignment check: proposed, awaiting the team's OK
+## 1. The frame-alignment check: approved by the team on 23 Dec 2026
 
 **What the pre-registration says (Section 4).**
 - 40 frames per video, in 8 segments of 5.
@@ -70,12 +70,12 @@ All 7 study videos peak at shift 0, and none of their ranges goes beyond ±1 fra
 - For the same reason, an offset here would matter little. At 6.3 px per frame or less, a 2-frame offset moves a box by at most about 13 px, and it moves the same ground truth for both detectors.
 - The segments on either side line up at shift 0 by eye, with vehicles moving 28–57 px per frame (frames 353 and 844).
 
-**Proposed deviation.**
+**The deviation (approved by the team on 23 Dec 2026).**
 - Use all 7 study videos.
-- After the team's OK, record `eye_check: "pass"` for the 6 failed study videos in `frames.json`, with a note pointing here. This goes in its own change, merged before any detection run.
+- `frames.json` records `eye_check: "pass"` for the 6 failed study videos, with a note pointing here. It was edited in place: the frames stage was not run again. This change was merged before any detection run.
 - No stamped file changes, and nothing else in the study changes.
 - The 5 videos outside the study are not affected.
 - The paper will report the failed check, its flaw, the diagnostic, the eye check and the segment check.
 - The result doc will also show, as an exploratory check, the numbers without frames 487–670 of `task_night_right_turn_pedestrian_occlusion`.
 
-**Status.** Waiting for the team's OK. No detector has been run on the study videos with two-wheeler classes switched on.
+**Status.** Approved by the team on 23 Dec 2026. It was recorded and merged before any detector ran on the study videos with two-wheeler classes switched on.
