@@ -133,6 +133,44 @@ Written on 23 Dec 2026, before filming began and before any detector ran on a cl
    - It is never pooled into the confirmatory test.
 4. **Ties.** The sign test drops clips where both detectors have exactly the same recall (`sign_test` in `p23/detstudy.py`). Counts of clips that must agree apply to untied clips.
 
+## Planned before any clip of ours existed: how a clip is chosen
+
+Written on 23 Dec 2026, before filming began and before any detector ran on a clip of ours.
+
+`docs/v2_detection_own_clips.md` §2 says that every annotated clip counts. It does not say how the 30–60 seconds are chosen from a longer recording. Until now the labelling kit printed how many occlusions its pre-label model had seen, and suggested a busier stretch if there were few. That model is trained on COCO, like one of the two detectors we compare. Clips would have been picked by what a COCO-trained model can see, and that could favour that detector. The rule:
+
+1. A person picks the stretch by eye, before any program has looked at the recording.
+2. The filming log gives the recording, the start time and the reason.
+3. The stretch is not changed because of what a detector finds in it.
+
+The kit (`tools/pre_annotate.py`) no longer counts occlusions.
+
+## Planned before any clip of ours existed: who looks at the pictures
+
+Written on 23 Dec 2026.
+
+The ethics application promises that no unblurred frame is uploaded to an online AI tool. Claude is one. Where this document says that Claude looked at pictures or sorts them, that holds for the public videos only. If a check on our own clips needs someone to look at pictures, the author does it.
+
+## Known fault, not fixed yet: the loader would refuse every real clip
+
+Found on 23 Dec 2026 by reading the source code of CVAT 2.87.0, before any clip existed.
+
+- **What goes wrong.** `docs/v2_detection_own_clips.md` §3, check 5, compares the image size in the frames, in `clip.json` and in the CVAT export. CVAT names the image size in an export only if the task was made from a video. Our tasks are made from pictures (`frames.zip`), so their exports have none. The stamped reader then gives the size as 0×0, and the `manifest` stage refuses the clip with "image sizes differ".
+- **Two things it would misread.** Both can happen by a slip of the mouse in CVAT, and the stamped reader notices neither: a box turned with its round handle is read as if it were straight, and a frame deleted in CVAT silently loses its boxes. The other tools now refuse such exports (`export_problems` in `p23/cvat.py`).
+- **What it affects.** Nothing so far, because no clip has been filmed.
+- **Why the tests missed it.** The made-up exports they used always named a size, and never had a turned box or a deleted frame.
+- **What happens next.** The loader is stamped, so it stays as it is for now. A fix is prepared and tested, but not applied. After the first real export (annotation guide, Step 0), everything that does not fit is fixed at once, as one deviation with a new stamp, before any detector runs on a clip of ours.
+
+## Also run: a rehearsal on three public videos outside the study
+
+Done on 23 Dec 2026, after the analysis. It changes no rule, number or verdict.
+
+To try out the tools for our own clips, from cutting a clip to the last table, both of the study's detectors ran at 640 and 1280 pixels on 20 seconds each of `task_day_left_turn`, `task_day_pedestrian_crossing` and `task_tunnel`. None of these videos is in the study, though its timing stage had already used `task_tunnel`. The pre-label model and the trackers ran on them as well.
+
+- Every second car was labelled as a two-wheeler on purpose, so no number from the rehearsal means anything.
+- We checked only that every step ran and that the built-in checks passed. No detection or tracking score was looked at, and none is kept in this repository.
+- The loader described in the section above ran with the prepared fix, on a copy of the code. Without the fix it refuses CVAT's exports.
+
 ## Correction: what had been seen before the rules were fixed
 
 Written on 23 Dec 2026, after the analysis. It changes no rule, number or verdict.

@@ -25,7 +25,7 @@ def test(fn=None, trackeval=False):
             results.append((f.__name__, "SKIP (no data/ext/TrackEval)")); return f
         try:
             f(); results.append((f.__name__, "PASS"))
-        except Exception as e:
+        except (Exception, SystemExit) as e:
             results.append((f.__name__, f"FAIL {e!r}"[:400]))
         return f
     return run(fn) if fn else run
@@ -63,7 +63,7 @@ def test_identical_annotations_score_100():
 def test_split_track_lowers_idf1_not_deta():
     T = scenario()
     lab, bs = T[0]
-    T[0] = (lab, [b for b in bs if b[0] < 20])
+    T[0] = (lab, bs[:20] + [bs[20][:5] + (True, False)])      # Outside after the split, as CVAT writes it
     T[7] = (lab, [b for b in bs if b[0] >= 20])         # B did not merge the two-wheeler's two pieces
     t = AG.box_agreement(A, export_of(T, "B_split.zip"), "T")["trackeval"]
     assert t["IDSW"] == 1 and t["IDF1"] < 100 and t["MOTA"] < 100 and t["DetA"] > 99.999, t
@@ -100,12 +100,12 @@ def test_frame_range_and_offset():
     assert r["trackeval"]["HOTA"] > 99.999 and r["trackeval"]["IDSW"] == 0, r["trackeval"]
 
 
-def sheet(path, rows):
+def sheet(path, rows, export=OS.export_code(A)):
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=OS.COLUMNS); w.writeheader()
         for ev, tr, f0, f1, verdict, occ in rows:
             w.writerow({c: "" for c in OS.COLUMNS} | dict(event=ev, track=tr, first_frame=f0, last_frame=f1,
-                                                         verdict=verdict, occluder_id=occ))
+                                                         verdict=verdict, occluder_id=occ, export=export))
     return path
 
 
@@ -130,6 +130,31 @@ def test_occluder_agreement():
     a, b = r["versus_code"]["A"], r["versus_code"]["B"]  # the code says scene for E001, the bus (2) for E002
     assert (a["same"]["agree"], a["same"]["n"], a["not_in_export"]) == (2, 2, 1), a
     assert (b["same"]["agree"], b["same"]["n"]) == (1, 2) and b["same_label"]["agree"] == 1, b
+
+
+@test
+def test_a_sheet_from_another_export_stops_the_comparison():
+    rows = [("E001", 3, 6, 8, "occlusion", "scene"), ("E002", 1, 13, 20, "occlusion", "3")]
+    other = sheet(os.path.join(TMP, "C_events.csv"), rows, export="x0123456789ab")
+    for pair in ((SA, other), (other, SB)):
+        try:
+            AG.occluder_agreement(*pair, A, "T")
+        except SystemExit as e:
+            assert "C_events.csv: 2 of 2 rows were not made from" in str(e), e
+        else:
+            raise AssertionError("did not stop")
+
+
+@test
+def test_two_empty_occluders_are_not_an_agreement():
+    empty = sheet(os.path.join(TMP, "D_events.csv"), [("E001", 3, 6, 8, "occlusion", "scene"), ("E002", 1, 13, 20, "occlusion", " ")])
+    for pair in ((empty, empty), (SA, empty)):
+        try:
+            AG.occluder_agreement(*pair, A, "T")
+        except SystemExit as e:
+            assert "D_events.csv: 1 'occlusion' rows name no occluder" in str(e), e
+        else:
+            raise AssertionError("did not stop")
 
 
 @test

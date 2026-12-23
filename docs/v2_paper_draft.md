@@ -134,7 +134,7 @@ For Q1, far recall minus near recall was +0.051 [−0.052, +0.267] for COCO and 
 
 ## 10. Ethics and data release
 
-[WAITS for the approval.] Filming starts only after the institute's ethics committee has approved the study or exempted it in writing, and after each site's owner has given written permission. Raw footage stays on an encrypted drive that only the team can open. Faces and number plates are blurred before anything is released [EgoBlur 2023]. Blurring can affect vision models [Hukkelås 2023]. [WAITS: say whether each number comes from the original or the blurred frames, and give the licence of the released clips and labels.]
+[WAITS for the approval.] Filming starts only after the institute's ethics committee has approved the study or exempted it in writing, and after each site's owner has given written permission. Only the author and one helper can open the raw footage, and it is never uploaded. The clips are labelled and analysed unblurred on the author's own computer, so every number comes from the original frames. Before anything is shown or released, faces and number plates are blurred in every frame [EgoBlur 2023], and the author looks through every blurred clip from start to end. Blurring can affect vision models [Hukkelås 2023], so results on the released frames may differ. [WAITS: the terms of use of the released clips and the licence of the labels.]
 
 ## 11. Use of AI
 

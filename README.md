@@ -14,7 +14,7 @@ flowchart LR
   C --> E["Tracking test: does it keep its identity?"]
 ```
 
-**Where it stands (23 December 2026).** The method, the rules and the code are ready, and there is a first result on public data. The main result needs our own junction clips, which wait for ethics approval and permission to film.
+**Where it stands (23 December 2026).** The method and the rules are fixed, the code is written, and there is a first result on public data. The main result needs our own junction clips, which wait for ethics approval and permission to film.
 
 ## What we have found so far
 

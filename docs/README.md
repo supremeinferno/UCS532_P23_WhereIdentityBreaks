@@ -28,5 +28,6 @@
 | Document | What it is for |
 |---|---|
 | [v2_annotation_guide.md](v2_annotation_guide.md) | Filming, labelling and checking a clip, step by step |
+| [cvat_labels.json](cvat_labels.json) | The label list to paste into the labelling program |
 | [ethics/](ethics) | Drafts of the ethics application, the permission letter and the site notice |
 | [v2_paper_skeleton.md](v2_paper_skeleton.md) | The plan of the paper: claims, sections, open decisions |

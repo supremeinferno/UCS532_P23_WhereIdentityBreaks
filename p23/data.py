@@ -5,13 +5,10 @@ p23/data.py - loading videos.
     pinned: a ground-truth file with another sha256 stops the run. tools/get_data.py downloads the videos.
   * Our own clips: cutting a video into the frames that are labelled (tools/pre_annotate.py).
 """
-import os, io, zipfile, hashlib
+import os, hashlib
 
 from .core import load_mot_sequence
 
-# Labels used for our own clips (and pre-loaded into CVAT). Order = class id 1..13.
-OWN_LABELS = ["pedestrian", "cycle", "two-wheeler", "auto-rickshaw", "e-rickshaw", "car", "lcv", "mini-bus", "bus",
-              "truck", "animal", "other", "ignore_region"]   # v2 guide, Step 3 (same list as p23/cvat.py)
 # COCO -> our labels, used only to pre-draw boxes for the annotators.
 COCO_TO_OWN = {0: "pedestrian", 1: "cycle", 2: "car", 3: "two-wheeler", 5: "bus", 7: "truck"}
 
@@ -108,20 +105,6 @@ def sha256(path, chunk=1 << 20):
         for b in iter(lambda: f.read(chunk), b""):
             h.update(b)
     return h.hexdigest()
-
-
-def write_cvat_mot(path, rows, labels=OWN_LABELS):
-    """rows: iterable of (frame, track_id, x, y, w, h, class_id). Writes a CVAT-importable zip."""
-    buf = io.StringIO()
-    for f, t, x, y, w, h, c in rows:
-        buf.write(f"{int(f)},{int(t)},{x:.2f},{y:.2f},{w:.2f},{h:.2f},1,{int(c)},1.0\n")
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("gt/gt.txt", buf.getvalue())
-        z.writestr("gt/labels.txt", "\n".join(labels) + "\n")
-
-
-def _norm(name):
-    return str(name).lower().replace(" ", "").replace(".", "").replace("-", "").replace("_", "")
 
 
 def check_sha256(path, expected, what):

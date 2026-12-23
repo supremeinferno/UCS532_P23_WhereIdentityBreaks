@@ -14,6 +14,9 @@ occluders  Occluder agreement. Two people's filled-in occluder sheets for the sa
 
            python tools/agreement.py occluders A_events.csv B_events.csv --cvat A_cvat.zip --clip OWN-CLIP-01
 
+           Both sheets must have been made from the export given with --cvat: the same track number can mean another
+           object in another export.
+
 Both print the numbers and write them to a JSON file (--out). Shares come with Wilson 95% intervals over
 independent units (objects or occlusions, not boxes: boxes of one object are not independent). Cohen's
 kappa comes with a bootstrap 95% interval over the same units (10,000 resamples, seed 0).
@@ -88,8 +91,7 @@ def kappa_ci(units, n_boot=N_BOOT, seed=SEED):
 # boxes: blind second annotation
 # ----------------------------------------------------------------------------
 def _load(path, clip, fps):
-    boxes, meta = CV.read_cvat_video(path)
-    return CV.to_sequence(boxes, meta, clip, fps)
+    return CV.to_sequence(*OS.read_export(path, clip), clip, fps)
 
 
 def _restrict(seq, lo, hi):
@@ -197,13 +199,21 @@ def code_occluders(seq):
 
 def occluder_agreement(a_csv, b_csv, cvat, clip, fps=10.0):
     A, B = OS.read_sheet(a_csv), OS.read_sheet(b_csv)
+    seq, meta = OS.load_clip(cvat, clip, fps)
+    for p, rows in ((a_csv, A), (b_csv, B)):
+        other = sum(not OS.from_export(r, meta["export"]) for r in rows)
+        if other:
+            sys.exit(f"{p}: {other} of {len(rows)} rows were not made from {cvat}, so their track numbers can mean other "
+                     "objects. Give --cvat the export that both sheets were made from.")
+        empty = sum(norm(r.get("verdict")) == "occlusion" and not norm(r.get("occluder_id")) for r in rows)
+        if empty:                                      # two empty cells would count as the same answer
+            sys.exit(f"{p}: {empty} 'occlusion' rows name no occluder (write 'unknown' if nobody can tell).")
     ka, kb = {}, {}
     for r in A:
         ka.setdefault(OS._key(r), r)
     for r in B:
         kb.setdefault(OS._key(r), r)
     keys = [k for k in ka if k in kb and norm(ka[k].get("verdict")) and norm(kb[k].get("verdict"))]
-    seq, _ = OS.load_clip(cvat, clip, fps)
     label = {}
     for i, c in zip(seq.gt_all.id, seq.gt_all.cls):
         label.setdefault(str(int(i)), seq.class_names.get(int(c), str(c)))

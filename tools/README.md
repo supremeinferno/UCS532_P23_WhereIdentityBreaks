@@ -20,9 +20,9 @@ Run every command from the project's main folder. Each file says at its top what
 
 | Tool | What it does |
 |---|---|
-| `check_cvat_export.py` | Checks that the labelling program exports what we need |
-| `pre_annotate.py` | Cuts a clip into frames and draws first boxes for a person to correct |
-| `occluder_sheet.py` | Lists every occlusion with pictures, for a person to confirm and to name what hid the object |
+| `check_cvat_export.py` | Checks that the labelling program (CVAT) exports what we need |
+| `pre_annotate.py` | Cuts a clip into frames for the labelling program, and draws first boxes for a person to correct |
+| `occluder_sheet.py` | Lists every occlusion with pictures, for a person to confirm and to name what hid the object. With `--show`, draws one whole frame with every object's number |
 | `agreement.py` | Compares two people's labels |
 | `pilot_rate.py` | Works out from the pilot clip how much video is needed |
 | `dataset_table.py` | Counts clips, boxes, tracks and occlusions for the paper |
