@@ -3,7 +3,7 @@ tools/test_detstudy_figure.py - the figure tool on made-up results (no real dete
 
     python tools/test_detstudy_figure.py
 """
-import os, sys, json, tempfile
+import os, sys, json, tempfile, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -43,6 +43,16 @@ def it_draws_both_files_and_counts_only_videos_with_enough_boxes():
     for ext in ("png", "pdf"):
         p = os.path.join(TMP, "run", f"fig_recall_by_video.{ext}")
         assert os.path.getsize(p) > 5000, p
+
+
+@test
+def drawing_again_gives_the_same_files():
+    def files():
+        F.draw(MADE_UP, os.path.join(TMP, "again"))
+        return [open(os.path.join(TMP, f"again.{ext}"), "rb").read() for ext in ("png", "pdf")]
+    first = files()
+    time.sleep(1.1)                                               # a date inside the file would now differ
+    assert files() == first
 
 
 if __name__ == "__main__":

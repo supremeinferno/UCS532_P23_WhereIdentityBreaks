@@ -17,7 +17,7 @@ In dense mixed traffic, a pedestrian, a cyclist or a two-wheeler often passes be
 
 Common scores do not show where this happens. HOTA [HOTA 2021, older] and IDF1 [IDF1 2016, older] are computed over whole videos and do not say where an identity was lost. Recent work scores each occlusion event on its own [Generator 2026]. We use that view to ask what limits identity in traffic when a small road user passes behind a large vehicle.
 
-We first tried the obvious remedy, a better guess of where the hidden object is. In a pre-registered test on FastTracker-MOT [FastTracker 2025], we moved a hidden track along with the vehicle hiding it, building on an older idea [Huang & Essa 2005, older]. It kept 9 of 27 identities, and the plain tracker kept 16 (Section 7). Tracing single events pointed somewhere else. In 37 of the 64 cases, the road user had never been tracked before it went behind the vehicle. In 31 of those 37, the detector had missed it or scored it too low to be used. That count is exploratory, but it moved our question from tracking to detection:
+We first tried the obvious remedy, a better guess of where the hidden object is. In a test on FastTracker-MOT [FastTracker 2025] with rules fixed in advance, we moved a hidden track along with the vehicle hiding it, building on an older idea [Huang & Essa 2005, older]. It kept 9 of 27 identities, and the plain tracker kept 16 (Section 7). Tracing single events pointed somewhere else. In 37 of the 64 cases, the road user had never been tracked before it went behind the vehicle. In 31 of those 37, the detector had missed it or scored it too low to be used. That count is exploratory, but it moved our question from tracking to detection:
 
 - **Q1.** Are two-wheelers near a bus or truck missed more often than those far from one, even when they are mostly visible?
 - **Q2.** Does a detector trained on Indian traffic miss fewer of them than the same detector trained on everyday photographs?
@@ -73,7 +73,7 @@ The box in *F* that covers most of *B* is its occluder. On our clips, people nam
 
 ## 5. Detection study
 
-The questions, data, code and decision rule were written down and stamped with a hash before any detector ran on a FastTracker frame, and the part that loads our clips before any clip existed. The code refuses to run if a stamped file has changed.
+The questions, data, code and decision rule were written down and stamped with a hash before either detector ran on a FastTracker frame, and the part that loads our clips before any clip existed. The code refuses to run if a stamped file has changed.
 
 **Detectors.** Both are YOLO11-X, trained at an image size of 640. One has COCO weights [COCO 2014, older], the other the released UVH-26 weights, trained on traffic-camera images from Bengaluru [UVH-26 2025]. So the architecture is the same and the training data differs.
 
@@ -85,9 +85,9 @@ The questions, data, code and decision rule were written down and stamped with a
 
 **Secondary analyses** have no verdict of their own. They are the far group, each hidden-share band, equal precision, image size 1280, box height, and Q1: far recall minus near recall for each detector.
 
-**Two datasets.** FastTracker-MOT gives a first look. With 3 eligible videos the smallest possible p is 0.25, so it cannot confirm anything, and we said so before running it. Our clips are the confirmatory test, with the same code and the same rules. At least 6 eligible clips are needed for p < 0.05, and we aim for at least 10.
+**Two datasets.** FastTracker-MOT gives a first look. With 3 eligible videos the smallest possible p is 0.25, so it cannot confirm anything, and we said so before running it. It is not blind either. An older detector with COCO weights, YOLOv8m, had already run on these videos for the test in Section 7, and what it missed there led to our question. Our clips are the confirmatory test, with the same code and the same rules. At least 6 eligible clips are needed for p < 0.05, and we aim for at least 10.
 
-**One deviation.** The planned check that frames and ground truth line up in time failed for 11 of the 12 videos, because of a flaw in the check: when several time shifts scored the same, it reported the most negative one. A sharper check and pictures of 18 frames showed that the videos line up. The team approved using all 7 study videos before any two-wheeler result existed. One stretch of 184 frames cannot be judged either way, and we also report the result without it.
+**One deviation.** The planned check that frames and ground truth line up in time failed for 11 of the 12 videos, because of a flaw in the check: when several time shifts scored the same, it reported the most negative one. A sharper check and pictures of 18 frames showed that the videos line up. The team approved using all 7 study videos before the study had any two-wheeler result. One stretch of 184 frames cannot be judged either way, and we also report the result without it.
 
 ## 6. Tracker baselines
 
@@ -99,7 +99,7 @@ Every tracker gets three inputs: perfect boxes of the objects that are not hidde
 
 ## 7. A negative result: moving a hidden track with its occluder
 
-**The idea.** While a small road user is hidden behind a bus or truck, its track moves with that vehicle and keeps its own motion relative to it, so that it waits where the road user will come out. We added this to [SORT 2016, older] and [OC-SORT 2023]. The settings and the pass rule were hash-stamped before the first run.
+**The idea.** While a small road user is hidden behind a bus or truck, its track moves with that vehicle and keeps its own motion relative to it, so that it waits where the road user will come out. We added this to [SORT 2016, older] and [OC-SORT 2023]. The settings and the pass rule were hash-stamped before the first run. The plan was first committed together with the result, so our repository cannot prove that order.
 
 **The result.** On FastTracker-MOT there are 64 target events in 7 videos. In the primary comparison, with detections from YOLOv8m and a lifetime of 90 frames, both versions of OC-SORT were following 27 of them. The new version kept 9 and the plain one 16. The difference in survival is −0.26 (exact McNemar p = 0.016 against the idea; 95% interval over videos −0.43 to 0.00). With perfect boxes it kept 47 of 64, against 59. It never saved a target event that the plain tracker lost.
 
@@ -130,7 +130,7 @@ For Q1, far recall minus near recall was +0.051 [−0.052, +0.267] for COCO and 
 - **Two versions of each box.** On FastTracker-MOT, the hidden share uses the vehicle's bare box, while near and far use the box joined with its riders.
 - **More than the training data differs.** The two sets of weights share an architecture and an image size, but their class lists differ, and their training recipes may differ too. The study compares two released models. It does not isolate the training images as the cause.
 - **Shared pedestrians.** The detector inputs for tracking share pedestrian boxes from the COCO model, so they compare vehicle detection only.
-- **A first look only.** FastTracker-MOT has 3 eligible videos with 10 two-wheelers near a large vehicle.
+- **A first look only, and not a blind one.** FastTracker-MOT has 3 eligible videos with 10 two-wheelers near a large vehicle. We chose the question after a COCO-trained detector had missed many of the two-wheelers in these same videos, so the comparison there may lean towards UVH-26.
 
 ## 10. Ethics and data release
 

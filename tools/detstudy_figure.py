@@ -79,8 +79,8 @@ def draw(results, path_base):
     fig.legend(handles=handles, loc="lower center", ncol=len(handles), frameon=False, fontsize=7,
                bbox_to_anchor=(0.5, 0.0), handlelength=1.8, columnspacing=1.2)
     fig.subplots_adjust(left=0.08, right=0.99, top=0.88, bottom=0.36, wspace=0.12)
-    for ext in ("png", "pdf"):
-        fig.savefig(f"{path_base}.{ext}", dpi=300, facecolor=SURFACE, bbox_inches="tight", pad_inches=0.05)
+    for ext, meta in (("png", None), ("pdf", {"CreationDate": None})):      # no date, so the same results give the same file
+        fig.savefig(f"{path_base}.{ext}", dpi=300, facecolor=SURFACE, bbox_inches="tight", pad_inches=0.05, metadata=meta)
     plt.close(fig)
     return counts
 
