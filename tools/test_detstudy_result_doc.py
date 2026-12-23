@@ -34,15 +34,17 @@ def test(fn):
     return fn
 
 
-def boxes(ru, rc, seed, mostly):
-    """Seven videos, three with enough near boxes. ru and rc are the recalls of UVH-26 and COCO: a number, or f(video, near)."""
+def boxes(ru, rc, seed, mostly, weak=(0, 0)):
+    """Seven videos, three with enough near boxes. ru and rc are the recalls of UVH-26 and COCO: a number, or f(video, near).
+    weak: the share of each one's missed boxes that it finds with a score of 0.15, below the operating point."""
+    hit = lambda found, w: 0.6 if found else 0.15 * (w > 0 and rng.random() < w)
     rng, rows = np.random.default_rng(seed), []
     for v in range(7):
         for near, n in (("near", 120 if v < 3 else 10), ("far", 300)):
             for vis in ("visible", "partly", "mostly"):
                 a, c = (mostly if vis == "mostly" else x(v, near) if callable(x) else x for x in (ru, rc))
-                rows += [(f"video_{v}", i % 60 + 1, 100 * v + i % 7, 40.0 + i % 50, near, vis, True, 0.6 * (rng.random() < a),
-                          0.6 * (rng.random() < c)) for i in range(n)]
+                rows += [(f"video_{v}", i % 60 + 1, 100 * v + i % 7, 40.0 + i % 50, near, vis, True, hit(rng.random() < a, weak[0]),
+                          hit(rng.random() < c, weak[1])) for i in range(n)]
     return pd.DataFrame(rows, columns=["video", "frame", "id", "h", "near", "vis", "ev", "hit_UVH-26", "hit_COCO"])
 
 
@@ -52,9 +54,9 @@ def detections(precision, seed):
                              conf=np.where(tp, rng.uniform(.3, .95, 4000), rng.uniform(.25, .7, 4000))))
 
 
-def page(ru, rc, precision=(.8, .8), big=None, swap=False, mostly=0.05, change=None):
+def page(ru, rc, precision=(.8, .8), big=None, swap=False, mostly=0.05, change=None, weak=(0, 0)):
     """The filled document for made-up recalls. big: the recalls at 1280. swap: the detectors trade places without the stretch."""
-    out = tempfile.mkdtemp(dir=TMP); small, large = boxes(ru, rc, 1, mostly), boxes(*(big or (ru, rc)), 2, mostly)
+    out = tempfile.mkdtemp(dir=TMP); small, large = boxes(ru, rc, 1, mostly, weak), boxes(*(big or (ru, rc)), 2, mostly, weak)
     D = {"UVH-26": detections(precision[0], 3), "COCO": detections(precision[1], 4)}
     use = sorted(small.video.unique())
     for n in S["detectors"]:                                            # the 1280 part runs only if these files exist
@@ -100,13 +102,15 @@ def uvh_ahead_everywhere():
     assert f"a difference of {DOC.sg(R['primary']['diff'])} (95% interval" in t and "UVH-26 higher in 3 of 3 videos" in t
     assert "UVH-26 is ahead in the main comparison and in all 5 other groups and checks" in t and "UVH-26 is higher in all 3" in t
     assert 'label** is "no clear difference"' in t and "the same detector is ahead" in t and "leaves out zero" in t
+    assert "4 of these 5 look at the same near boxes again, so they are not independent evidence" in t
+    assert f"hold only {R['primary']['objects']} such two-wheelers" in t and R["primary"]["objects"] == 21
 
 
 @test
 def coco_ahead_everywhere_mirrors_it():
     t, _ = page(.4, .6, precision=(.6, .8))
     assert "COCO is ahead in the main comparison and in all 5" in t and "COCO is higher in all 3" in t and "difference of −0." in t
-    assert "UVH-26's is lower by more than the 0.05 that the rule allows, and its recall is not higher either" in t
+    assert "UVH-26's is lower by more than the 0.05 that the rule allows" in t
 
 
 @test
@@ -118,24 +122,43 @@ def videos_and_groups_that_disagree_are_said():
 
 
 @test
-def recall_bought_with_false_alarms_is_said():
-    t, _ = page(.7, .5, precision=(.55, .8))
-    assert "part of its extra recall is bought with false alarms" in t
+def the_false_alarm_reading_follows_equal_precision():
+    """Checked for either detector in the lead: the sentence must mirror when the two trade places."""
+    less, more = (.55, .8), (.8, .55)                                   # the detector in the lead is the less / more precise one
+    for precision, weak, words, cause in ((less, 0, "the lead is the same, so false alarms do not explain it", None),
+                                          (less, .3, "the lead is smaller", ", so part of it comes with false alarms"),
+                                          (less, .7, "the lead goes to the other detector", ", so it came with false alarms"),
+                                          (more, .3, "the lead is smaller", None)):
+        for lead in ("UVH-26", "COCO"):
+            two = lambda x: x if lead == "UVH-26" else x[::-1]
+            t, R = page(*two((.7, .5)), precision=two(precision), weak=two((0, weak)))
+            line = next(l for l in t.splitlines() if l.startswith("- **False alarms.**"))
+            assert words + (cause or "") + "." in line and ("false alarms" in line.split("precision, the")[1]) == bool(cause or not weak), (lead, line)
+            main, equal = R["primary"]["diff"], R["secondary"]["equal_precision"]["near"]["diff"]
+            assert f"the recall difference is {DOC.sg(equal)}: " in line and (main > 0) == (lead == "UVH-26"), (main, equal)
 
 
 @test
 def equal_detectors_have_nobody_ahead():
     t, _ = page(1.0, 1.0)
     assert "In the main comparison neither is ahead" in t and "neither is ahead at either size" in t
-    assert "So neither misses more two-wheelers near a bus or truck" in t
+    assert "So neither misses a larger share of the two-wheelers near a bus or truck" in t
+    assert "With both set to the same precision, the recall difference is +0.000." in t
 
 
 @test
 def the_near_far_reading_follows_the_signs():
-    for uvh, coco, words in ((.4, .3, "So both miss more"), (.9, .3, "So only COCO misses more"), (.4, .9, "So only UVH-26 misses more"),
-                             (.9, .9, "So neither misses more")):
-        t, _ = page(lambda v, near: uvh if near == "near" else .6, lambda v, near: coco if near == "near" else .6)
-        assert words in t, words
+    for uvh, coco, who in ((.4, .3, "both miss"), (.9, .3, "only COCO misses"), (.4, .9, "only UVH-26 misses"), (.9, .9, "neither misses")):
+        t, R = page(lambda v, near: uvh if near == "near" else .6, lambda v, near: coco if near == "near" else .6)
+        assert f"So {who} a larger share of the two-wheelers near a bus or truck than of those far from one, in these 3 videos." in t, who
+        g = R["secondary"]["near_far_gap_visible+partly"]
+        for d in ("COCO", "UVH-26"):
+            assert f"{DOC.sg(g[d]['gap'])} {DOC.ci(g[d]['ci_videos'])} for {d}" in t, d
+    wide = dict(gap=.02, ci_videos=[-.01, .05]); clear = dict(gap=.2, ci_videos=[.1, .3]); other = dict(gap=-.2, ci_videos=[-.3, -.1])
+    for coco, uvh, end in ((wide, wide, "COCO and UVH-26's intervals include zero, so that may be chance."), (clear, clear, "in these 3 videos."),
+                           (wide, clear, "COCO's interval includes zero, so that may be chance."), (other, clear, "in these 3 videos."),
+                           (clear, wide, "UVH-26's interval includes zero, so that may be chance."), (other, other, "in these 3 videos.")):
+        assert DOC.q1_reading({"COCO": coco, "UVH-26": uvh, "videos": 3}).endswith(end), (coco, uvh)
 
 
 @test
@@ -155,6 +178,32 @@ def it_stops_and_writes_nothing_when_it_must():
         stops("one block 'tables'", ru=.7, rc=.5)
     finally:
         PAGE = whole
+
+
+@test
+def the_one_line_result_is_the_same_sentence_for_either_side():
+    import re
+    out = {}
+    for lead, k in (("UVH-26", dict(ru=.7, rc=.5)), ("COCO", dict(ru=.5, rc=.7))):
+        _, R = page(**k)
+        out[lead] = DOC.one_line(R)
+        assert f"found {100 * R['primary']['recall_a']:.1f}% of the boxes near a bus or truck" in out[lead], out[lead]
+        assert "at the 3 videos that have enough of them (21 two-wheelers)" in out[lead] and "cannot settle the question" in out[lead]
+    a, b = (re.sub(r"[\d.]+", "#", out[x]) for x in ("UVH-26", "COCO"))
+    assert a == b and "ahead" not in a
+    run = tempfile.mkdtemp(dir=TMP); f = os.path.join(run, "README.md")
+    json.dump(R, open(os.path.join(run, "results.json"), "w"))
+    open(f, "w").write("3. **Question?** <!-- one-line result -->RESULT<!-- end --> ([details](x))\n")
+    for _ in range(2):                                                  # filling it again changes nothing
+        DOC.main(["--run", run, "--line", f])
+        assert open(f).read() == f"3. **Question?** <!-- one-line result -->{out['COCO']}<!-- end --> ([details](x))\n"
+    open(f, "w").write("no place for it\n")
+    try:
+        DOC.main(["--run", run, "--line", f])
+    except SystemExit as e:
+        assert "one place" in str(e) and open(f).read() == "no place for it\n"
+    else:
+        raise AssertionError("did not stop")
 
 
 @test
