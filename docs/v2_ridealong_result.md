@@ -40,6 +40,21 @@ With YOLOv8 the metrics rise by about 1 point, because trackers are no longer ch
 | OC-SORT − ByteTrack | YOLOv8 | −0.002 | [−0.043, +0.038] | [−0.066, +0.052] |
 | OC-SORT − ByteTrack | Oracle | −0.024 | [−0.046, −0.006] | [−0.049, −0.003] |
 
+**Note added on 23 Dec 2026: ByteTrack's extra frame.** The numbers above are unchanged. At the same lifetime setting, the official ByteTrack keeps a lost track one frame longer than SORT and OC-SORT do, and a track found again on that extra frame is lost at its next gap (`docs/v2_boxmot_pin.md`, Section 4). So "matched life" was not fully matched. ByteTrack was therefore run again on the same 12 videos with that extra frame removed:
+
+| Comparison | Input | ByteTrack as published | Extra frame removed |
+|---|---|---|---|
+| ByteTrack − SORT | YOLOv8 | +0.019 [−0.020, +0.074] | +0.019 [−0.020, +0.074] |
+| ByteTrack − SORT | Oracle | +0.032 [+0.017, +0.052] | +0.025 [+0.010, +0.045] |
+| OC-SORT − ByteTrack | YOLOv8 | −0.002 [−0.066, +0.052] | −0.002 [−0.066, +0.052] |
+| OC-SORT − ByteTrack | Oracle | −0.024 [−0.049, −0.003] | −0.017 [−0.042, +0.003] |
+
+- **With real detections nothing changes:** there is no clear difference either way.
+- **With perfect boxes, ByteTrack still beats SORT, by a little less.** Its lead over OC-SORT is no longer clear, because the interval now includes zero.
+- **Few events decide this.** With perfect boxes, removing the extra frame costs ByteTrack 13 kept events and gives it 6 others.
+- **The ride-along test is not affected.** Its primary comparison is OC-SORT with ride-along against plain OC-SORT, with no ByteTrack in it.
+- This check is exploratory: it was made after the results were known. `tools/byte_extra_frame.py` makes the table, and first reproduces all 1,986 saved ByteTrack outcomes.
+
 v1's SORT with a 1-frame life and its ByteTrack without the second round were not rerun, so predictions P1 and P4 are not rechecked yet.
 
 **The UVH-26 class map is fixed** (commit a47c192). v1 looked for "2-Wheeler", "3-Wheeler" and "Cycle", but UVH-26 calls these classes "Two-wheeler", "Three-wheeler" and "Bicycle". As a result, 65% of the validation boxes were grouped as "other". An unknown class name now stops the run instead of being guessed.

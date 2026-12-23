@@ -58,6 +58,8 @@ Written on 23 Dec 2026, before any clip of ours existed. The FastTracker protoco
 ## 6. Trackers and settings: nothing is tuned on our clips
 
 - **Track lifetime: 1 s** (10 frames at 10 fps) for every tracker in the main table. This is the protocol's default, ByteTrack's public default.
+  - **ByteTrack's extra frame.** At a setting of L frames, the official ByteTrack also keeps a track through a gap of L + 1 frames; SORT and OC-SORT do not (`docs/v2_boxmot_pin.md`, Section 4). We leave its code and setting alone.
+  - So every comparison with ByteTrack is given twice: with ByteTrack as published, and with "ByteTrack (exact)", the same code without the extra frame. This was fixed on 23 Dec 2026, before any clip of ours existed.
 - **Lifetime sweep, reported in full as a secondary result:** 0.5, 1, 2, 3 and 5 s.
   - No value is chosen from it on our clips.
   - Protocol §6 explains why: the longer lifetime that looked better on FastTracker was found on test data, so it cannot be chosen there either.

@@ -111,10 +111,10 @@ def the_whole_run_on_the_oracle():
     clips = clip_dir("run"); out = os.path.join(TMP, "run_out")
     te, E, S, info = T.evaluate(clips, None, out, wanted=["oracle"], lifetimes=[1.0])
     assert info["T"]["perfect_pass"] and info["T"]["swap_pass"] and info["T"]["targets"] == 1, info
-    assert len(E) == 3 * 2 and E.outcome.isin(["kept", "switched", "lost", "untracked"]).all(), E
-    assert set(E[E.target].track) == {1} and E.target.sum() == 3
-    assert set(te[te.seq == "ALL"].tracker) == {f"oracle__{t}__1s" for t in ("SORT", "ByteTrack", "OC-SORT")}, te
-    assert len(S) == 3 * 2 and set(S.events) == {"all", "target"}
+    assert len(E) == 4 * 2 and E.outcome.isin(["kept", "switched", "lost", "untracked"]).all(), E
+    assert set(E[E.target].track) == {1} and E.target.sum() == 4
+    assert set(te[te.seq == "ALL"].tracker) == {f"oracle__{t}__1s" for t in ("SORT", "ByteTrack", "ByteTrack (exact)", "OC-SORT")}, te
+    assert len(S) == 4 * 2 and set(S.events) == {"all", "target"}
     for f in ("trackeval.csv", "events.csv", "survival.csv", "checks.json"):
         assert os.path.exists(os.path.join(out, f)), f
     assert json.load(open(os.path.join(out, "checks.json")))["events_from"].startswith("people")
@@ -149,6 +149,38 @@ def detector_inputs_need_their_caches_on_every_frame():
     assert "every frame" in refuses(lambda: T.inputs_for(seq, "T", dets, ["COCO"]))
     json.dump({"k": 1}, open(os.path.join(TMP, "detrun", "timing.json"), "w"))
     assert "no detection caches" in refuses(lambda: T.inputs_for(seq, "T", dets, ["COCO"]))
+
+
+@test
+def a_lifetime_means_the_same_up_to_its_last_frame():
+    """docs/v2_boxmot_pin.md, Section 4: at L frames every tracker keeps a track through L missing frames and no more,
+    except the published ByteTrack, which also keeps it through L + 1 but then loses it at the next missed frame.
+    A fresh tracker runs for every case."""
+    C.setup_public_code(os.path.join(ROOT, "data/ext"))
+
+    def ids_around(fn, gaps):
+        """One box hidden for each of `gaps` frames, 12 visible frames before each; the ID shown before and after each."""
+        hidden, spells, f = set(), [], 1
+        for g in gaps:
+            spells.append((f + 12, f + 12 + g)); hidden |= set(range(f + 12, f + 12 + g)); f += 12 + g
+        n = f + 8
+        dets = {i: np.array(([] if i in hidden else [[100, 100, 160, 220, 0.9]]) + [[400, 300, 450, 400, 0.85]], float)
+                for i in range(1, n + 1)}
+        shown = {int(r[0]): int(r[1]) for r in fn(dets, 1, n) if r[2] < 300}
+        assert not hidden & set(shown), "a box was output while its object was hidden"
+        ends = [a for a, _ in spells[1:]] + [n + 1]
+        return [(shown[a - 1], next(shown[i] for i in range(b, e) if i in shown)) for (a, b), e in zip(spells, ends)]
+
+    for L in (5, 10, 20):
+        for name, fn in T.trackers(10.0, L).items():
+            extra = 1 if name == "ByteTrack" else 0
+            for gap in (1, L - 1, L, L + 1, L + 2):
+                (before, after), = ids_around(fn, [gap])
+                assert (before == after) == (gap <= L + extra), (name, L, gap)
+            (_, _), (before, after) = ids_around(fn, [L, 1])
+            assert before == after, (name, L, "breaks after a gap of L frames")
+        (_, _), (before, after) = ids_around(T.trackers(10.0, L)["ByteTrack"], [L + 1, 1])
+        assert before != after, (L, "ByteTrack no longer breaks after its extra frame: update the note")
 
 
 if __name__ == "__main__":

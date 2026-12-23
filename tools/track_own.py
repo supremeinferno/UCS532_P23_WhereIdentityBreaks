@@ -129,9 +129,31 @@ def inputs_for(seq, name, dets, wanted):
 # ----------------------------------------------------------------------------
 # trackers (Section 6): each at its published defaults, with the lifetime given in frames
 # ----------------------------------------------------------------------------
+def run_byte_exact(dets, f0, f1, fps, life):
+    """The official ByteTrack without its extra frame. Its code leaves a track it has just removed matchable for one
+    more frame, and a track found again that way is dropped the next time it is lost (docs/v2_boxmot_pin.md, Section 4).
+    Here each removed track leaves the lost list at once, so `life` means what it means for SORT and OC-SORT.
+    The official file is not changed."""
+    from pubcode.byte import byte_tracker as B
+    from pubcode.byte.basetrack import TrackState
+
+    class Exact(B.BYTETracker):
+        def update(self, *a):
+            out = super().update(*a)
+            self.lost_stracks = [t for t in self.lost_stracks if t.state != TrackState.Removed]
+            return out
+
+    keep, B.BYTETracker = B.BYTETracker, Exact
+    try:
+        return C.run_byte(dets, f0, f1, fps, C._byte_buffer(life, fps))
+    finally:
+        B.BYTETracker = keep
+
+
 def trackers(fps, life):
     return {"SORT": lambda d, a, b: C.run_sort(d, a, b, max_age=life),
             "ByteTrack": lambda d, a, b: C.run_byte(d, a, b, fps, C._byte_buffer(life, fps)),
+            "ByteTrack (exact)": lambda d, a, b: run_byte_exact(d, a, b, fps, life),
             "OC-SORT": lambda d, a, b: C.run_ocsort(d, a, b, max_age=life)}
 
 
