@@ -1,6 +1,5 @@
 """p23/util.py - configuration, seeds, logging and timing (every run leaves a full record)."""
-import os, sys, json, time, random, logging, platform, subprocess, contextlib
-import numpy as np
+import os, sys, json, platform, subprocess
 
 
 def load_config(path, overrides=None):
@@ -16,31 +15,6 @@ def load_config(path, overrides=None):
         if isinstance(v, dict):
             v["_data_dir"] = cfg["data_dir"]
     return cfg
-
-
-def set_seed(seed):
-    """Fix every random number generator we use, and say so in the log."""
-    random.seed(seed)
-    np.random.seed(seed)
-    os.environ["PYTHONHASHSEED"] = str(seed)
-    try:
-        import torch
-        torch.manual_seed(seed)
-        torch.cuda.manual_seed_all(seed)
-    except Exception:
-        pass
-
-
-def get_logger(log_dir, name="run"):
-    os.makedirs(log_dir, exist_ok=True)
-    log = logging.getLogger("p23")
-    log.setLevel(logging.INFO)
-    log.handlers.clear()
-    fmt = logging.Formatter("%(asctime)s  %(message)s", "%Y-%m-%d %H:%M:%S")
-    for h in (logging.FileHandler(os.path.join(log_dir, f"{name}.log"), mode="w"), logging.StreamHandler(sys.stdout)):
-        h.setFormatter(fmt)
-        log.addHandler(h)
-    return log
 
 
 def _cmd(c):
@@ -68,20 +42,6 @@ def environment():
     mem = _cmd("free -g | awk '/Mem:/{print $2}'")
     env["ram_gb"] = mem or "unknown"
     return env
-
-
-class Timer:
-    """Wall-clock time per stage, written to results/logs/runtime.json."""
-    def __init__(self, log):
-        self.log, self.t = log, {}
-
-    @contextlib.contextmanager
-    def stage(self, name):
-        t0 = time.time()
-        self.log.info(f"=== {name} ===")
-        yield
-        self.t[name] = round(time.time() - t0, 1)
-        self.log.info(f"=== {name} done in {self.t[name]:.0f} s ===")
 
 
 def dump(obj, path):

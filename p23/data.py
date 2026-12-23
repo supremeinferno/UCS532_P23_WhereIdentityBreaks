@@ -1,80 +1,23 @@
 """
-p23/data.py - getting the three data sources onto disk, the same way on every machine.
+p23/data.py - getting the data onto disk, the same way on every machine.
 
-  1. DanceTrack (CVPR 2022), validation split, public ground truth. A fixed subset
-     (the first N sequences in name order) is used; the list is written to the log.
-  1b. FastTracker-MOT (Hashempoor & Hwang 2025): 12 dense urban-traffic CCTV videos with
-     public ground truth (track IDs, 9 traffic classes), our dense-traffic evaluation set.
-  2. Our own Indian intersection clip: a video plus the CVAT "MOT 1.1" export of
-     its annotations. Frames are extracted by extract_frames(), which the
-     annotation tool (tools/pre_annotate.py) also uses, so frame numbers match.
-  3. UVH-26 (IISc 2025, Bengaluru CCTV): only the validation annotation file is
-     downloaded (no images), for occlusion statistics; optionally its released
-     YOLO11-X detector weights, for the Indian-detector comparison.
+  1. FastTracker-MOT (Hashempoor et al., 2025): 12 dense traffic-camera videos with public ground truth. Its version is
+     pinned, and a ground-truth file with another sha256 stops the run.
+  2. Our own clips: cutting a video into the frames that are labelled (tools/pre_annotate.py uses extract_frames).
+  3. UVH-26 (Sharma et al., 2025): its label file, for occlusion counts, and the weights of its YOLO11-X detector.
 
-Datasets are never committed to the repository; they are downloaded into data/.
+Data is never committed: it is downloaded into data/.
 """
-import os, re, io, json, glob, shutil, zipfile, tarfile, hashlib
+import os, io, json, glob, zipfile, hashlib
 import pandas as pd
 
-from .core import Sequence, load_mot_txt, load_mot_sequence, GT_COLS
+from .core import Sequence, load_mot_sequence, GT_COLS
 
 # Labels used for our own clip (and pre-loaded into CVAT). Order = class id 1..6.
 OWN_LABELS = ["pedestrian", "cycle", "two-wheeler", "auto-rickshaw", "e-rickshaw", "car", "lcv", "mini-bus", "bus",
               "truck", "animal", "other", "ignore_region"]   # v2 guide, Step 3 (same list as p23/cvat.py)
 # COCO -> our labels, used only to pre-draw boxes for the annotators.
 COCO_TO_OWN = {0: "pedestrian", 1: "cycle", 2: "car", 3: "two-wheeler", 5: "bus", 7: "truck"}
-
-
-# ----------------------------------------------------------------------------
-# DanceTrack
-# ----------------------------------------------------------------------------
-def _seq_names(names):
-    return sorted({m.group(0) for n in names for m in [re.search(r"dancetrack\d{4}", n)] if m})
-
-
-def get_dancetrack(cfg, log):
-    """Return the chosen DanceTrack validation sequences as Sequence objects."""
-    root = cfg.get("local_dir") or os.path.join(cfg["_data_dir"], "dancetrack")
-    n = int(cfg["n_seqs"])
-
-    def found():
-        out = []
-        for g in sorted(glob.glob(f"{root}/**/gt/gt.txt", recursive=True)):
-            d = os.path.dirname(os.path.dirname(g))
-            if os.path.isdir(f"{d}/img1") and os.path.exists(f"{d}/seqinfo.ini"):
-                out.append(d)
-        val = [d for d in out if f"{os.sep}{cfg['split']}{os.sep}" in d] or out
-        return sorted(val, key=os.path.basename)[:n]
-
-    if len(found()) < n and not (cfg.get("local_dir") and found()):
-        from huggingface_hub import list_repo_files, hf_hub_download
-        repo = cfg["hf_repo"]
-        files = list_repo_files(repo, repo_type="dataset")
-        log.info(f"DanceTrack repository {repo}: {len(files)} files, e.g. {files[:12]}")
-        split = cfg["split"]
-        arch = [f for f in files if f.lower().endswith((".zip", ".tar", ".tar.gz", ".tgz"))
-                and re.search(rf"(^|[/_-]){split}([._/-]|$)", f.lower())]
-        os.makedirs(root, exist_ok=True)
-        if arch:
-            for f in arch:
-                log.info(f"downloading {repo}/{f} (several GB; a few minutes) ...")
-                p = hf_hub_download(repo, f, repo_type="dataset", local_dir=os.path.join(cfg["_data_dir"], "hf"))
-                _extract_subset(p, root, n, split, log)
-                os.remove(p)
-        else:
-            seqs = _seq_names([f for f in files if f"/{split}/" in "/" + f])[:n]
-            if not seqs:
-                raise RuntimeError(f"No '{split}' archive or folder found in {repo}. Files: {files[:50]}")
-            from huggingface_hub import snapshot_download
-            log.info(f"downloading folders {seqs}")
-            snapshot_download(repo, repo_type="dataset", local_dir=root,
-                              allow_patterns=[f"*{s}/*" for s in seqs] + [f"*{s}/**" for s in seqs])
-    dirs = found()
-    if not dirs:
-        raise RuntimeError(f"DanceTrack sequences not found under {root}")
-    log.info(f"DanceTrack subset used ({len(dirs)} sequences): {[os.path.basename(d) for d in dirs]}")
-    return [load_mot_sequence(d) for d in dirs]
 
 
 def get_traffic(cfg, log):
@@ -160,24 +103,6 @@ def load_traffic_sequence(seq_dir, log=None):
     return q
 
 
-def _extract_subset(path, root, n, split, log):
-    """Extract only the first n sequences (name order) of the split from a zip or tar."""
-    if zipfile.is_zipfile(path):
-        with zipfile.ZipFile(path) as z:
-            names = z.namelist()
-            keep = _seq_names(names)[:n]
-            members = [m for m in names if any(f"{k}/" in m for k in keep)]
-            log.info(f"extracting {keep} ({len(members)} files)")
-            z.extractall(root, members)
-    else:
-        with tarfile.open(path) as t:
-            members = t.getmembers()
-            keep = _seq_names([m.name for m in members])[:n]
-            sel = [m for m in members if any(f"{k}/" in m.name for k in keep)]
-            log.info(f"extracting {keep} ({len(sel)} files)")
-            t.extractall(root, sel)
-
-
 # ----------------------------------------------------------------------------
 # Our own clip
 # ----------------------------------------------------------------------------
@@ -226,64 +151,6 @@ def sha256(path, chunk=1 << 20):
         for b in iter(lambda: f.read(chunk), b""):
             h.update(b)
     return h.hexdigest()
-
-
-def _download_video(url, dst, log):
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    if "drive.google.com" in url or "docs.google.com" in url:
-        import gdown
-        gdown.download(url, dst, quiet=False, fuzzy=True)
-    else:
-        import urllib.request
-        urllib.request.urlretrieve(url, dst)
-    log.info(f"downloaded the clip to {dst}")
-
-
-def get_own_clip(cfg, log):
-    """Our annotated Indian intersection clip, or None if it is not in the repository yet."""
-    meta_p, ann_p = cfg["meta"], cfg["annotations"]
-    if not (os.path.exists(meta_p) and os.path.exists(ann_p)):
-        log.info(f"own clip: {meta_p} or {ann_p} not found -> skipped")
-        return None
-    meta = json.load(open(meta_p))
-    video = cfg.get("video_path") or "data/own_clip/video.mp4"
-    if not os.path.exists(video):
-        url = meta.get("video_url") or cfg.get("video_url")
-        if not url:
-            raise RuntimeError("own clip: no video at data/own_clip/video.mp4 and no video_url in "
-                               f"{meta_p}. Put the video there or add its share link.")
-        _download_video(url, video, log)
-    if meta.get("video_sha256") and sha256(video) != meta["video_sha256"]:
-        raise RuntimeError("own clip: the video differs from the one that was annotated (sha256 mismatch)")
-    fdir = os.path.join(cfg["_data_dir"], "own_clip", "img1")
-    if len(glob.glob(f"{fdir}/*.jpg")) != meta["n_frames"]:
-        shutil.rmtree(fdir, ignore_errors=True)
-        got = extract_frames(video, fdir, meta["start_s"], meta["duration_s"], meta["fps"], meta.get("max_side", 1920))
-        if got["n_frames"] != meta["n_frames"]:
-            raise RuntimeError(f"own clip: extracted {got['n_frames']} frames, annotations expect {meta['n_frames']}")
-    gt, labels = _read_cvat_mot(ann_p)
-    names = {i + 1: n for i, n in enumerate(labels)}
-    gt = gt[(gt.flag != 0) & (gt.frame >= 1) & (gt.frame <= meta["n_frames"])].copy()
-    seq = Sequence(meta.get("name", "OWN-INTERSECTION"), gt, gt.copy(), meta["n_frames"], meta["fps"],
-                   meta["width"], meta["height"], fdir, "{:06d}.jpg", names, False)
-    log.info(f"own clip: {seq.n_frames} frames at {seq.fps} fps, {gt['id'].nunique()} tracks, "
-             f"{len(gt)} boxes, classes {gt.cls.map(names).value_counts().to_dict()}")
-    return seq
-
-
-def _read_cvat_mot(path):
-    """Read gt/gt.txt and gt/labels.txt from a CVAT MOT 1.1 export (zip or folder)."""
-    if zipfile.is_zipfile(path):
-        with zipfile.ZipFile(path) as z:
-            gtn = [n for n in z.namelist() if n.endswith("gt/gt.txt")][0]
-            labn = [n for n in z.namelist() if n.endswith("gt/labels.txt")]
-            gt = load_mot_txt(io.BytesIO(z.read(gtn)))
-            labels = z.read(labn[0]).decode().split() if labn else OWN_LABELS
-    else:
-        gt = load_mot_txt(os.path.join(path, "gt", "gt.txt"))
-        lp = os.path.join(path, "gt", "labels.txt")
-        labels = open(lp).read().split() if os.path.exists(lp) else OWN_LABELS
-    return gt, labels
 
 
 def write_cvat_mot(path, rows, labels=OWN_LABELS):
