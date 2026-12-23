@@ -9,7 +9,7 @@ import os, io, zipfile, hashlib
 
 from .core import load_mot_sequence
 
-# Labels used for our own clip (and pre-loaded into CVAT). Order = class id 1..6.
+# Labels used for our own clips (and pre-loaded into CVAT). Order = class id 1..13.
 OWN_LABELS = ["pedestrian", "cycle", "two-wheeler", "auto-rickshaw", "e-rickshaw", "car", "lcv", "mini-bus", "bus",
               "truck", "animal", "other", "ignore_region"]   # v2 guide, Step 3 (same list as p23/cvat.py)
 # COCO -> our labels, used only to pre-draw boxes for the annotators.

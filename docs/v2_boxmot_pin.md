@@ -130,7 +130,7 @@ The rule has three parts:
 - **What BoxMOT uses by default:** `osnet_x0_25_msmt17.pt`, an OSNet model trained on MSMT17, which is a dataset of people.
   - BoxMOT downloads it from Google Drive (file id `1sSwXSUlj4_tHZequ_iZ8w_Jh0VaRQMqF`) and checks no hash.
 - **Pinned:** sha256 `6f57607fed9f502b9efed546108132ee715df5a5b6e6932c6269bacb47f59f99`, 3,057,863 bytes, downloaded 23 Dec 2026.
-  - Kept at `data/weights_reid/osnet_x0_25_msmt17.pt`. The `data/` folder is not in git, so keep a copy in the team drive too: the Drive link may disappear one day, and the hash only helps while a copy exists.
+  - Kept at `data/weights_reid/osnet_x0_25_msmt17.pt`. The `data/` folder is not in git, so keep a second copy somewhere safe: the Drive link may disappear one day, and the hash only helps while a copy exists.
 - **Why the file needs care.**
   - BoxMOT opens ReID files with `torch.load(weights_only=False)`, which runs any code hidden in the file.
   - PyTorch's safe mode cannot open this file at all, because it uses the format from before PyTorch 1.6.

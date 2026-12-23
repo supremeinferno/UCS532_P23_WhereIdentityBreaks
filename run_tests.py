@@ -6,7 +6,7 @@ OC-SORT and TrackEval at fixed versions (git and an internet connection are need
 
     python run_tests.py --jobs 2                       # fewer at the same time (default 4)
     python run_tests.py --boxmot PATH/TO/PYTHON        # also test the newer trackers, which need their own environment
-                                                       # (docs/v2_boxmot_pin.md, Section 2)
+                                                       # (docs/v2_boxmot_pin.md, Sections 1 and 5)
 """
 import argparse, glob, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
