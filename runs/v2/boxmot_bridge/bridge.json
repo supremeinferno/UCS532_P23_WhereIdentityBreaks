@@ -1,0 +1,88 @@
+{
+ "rule": "|HOTA| and |IDF1| differences of at most 1 point on every video",
+ "passed": true,
+ "videos": 7,
+ "largest_difference": {
+  "ByteTrack": {
+   "HOTA_diff": 0.176,
+   "IDF1_diff": 0.136
+  },
+  "OC-SORT": {
+   "HOTA_diff": 0.004,
+   "IDF1_diff": 0.001
+  }
+ },
+ "matched_settings": {
+  "OC-SORT": {
+   "tracker": "ocsort",
+   "options": {
+    "det_thresh": 0.5,
+    "inertia": 0.2
+   }
+  },
+  "ByteTrack": {
+   "tracker": "bytetrack",
+   "options": {
+    "track_thresh": 0.5,
+    "match_thresh": 0.8
+   }
+  }
+ },
+ "occlusions": 1120,
+ "same_outcome": 1117,
+ "versions": {
+  "python": "3.12.15",
+  "boxmot": "26.0.0",
+  "torch": "2.16.0",
+  "torchvision": "0.29.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "opencv-python": "4.11.0.86",
+  "pandas": "2.3.3"
+ },
+ "settings": {
+  "OC-SORT": {
+   "max_age": 30,
+   "max_obs": 50,
+   "min_hits": 3,
+   "iou_threshold": 0.3,
+   "asso_func": "iou",
+   "centroid_max_distance": 0.05,
+   "min_conf": 0.1,
+   "delta_t": 3,
+   "inertia": 0.2,
+   "use_byte": false,
+   "det_thresh": 0.5,
+   "motion_fusion": "off",
+   "motion_fusion_lambda": 0.98,
+   "motion_fusion_only_position": false,
+   "fuse_detection_score": false,
+   "use_cmc": false,
+   "cmc_method": "sof",
+   "cmc_min_conf": null
+  },
+  "ByteTrack": {
+   "max_age": 30,
+   "max_obs": 50,
+   "min_hits": 3,
+   "iou_threshold": 0.3,
+   "asso_func": "iou",
+   "centroid_max_distance": 0.05,
+   "min_conf": 0.1,
+   "track_thresh": 0.5,
+   "match_thresh": 0.8,
+   "second_match_thresh": 0.5,
+   "unconfirmed_match_thresh": 0.7,
+   "max_lost_frames": 30,
+   "fuse_first_associate": true,
+   "fuse_unconfirmed_associate": true,
+   "motion_fusion": "off",
+   "motion_fusion_lambda": 0.98,
+   "motion_fusion_only_position": false,
+   "duplicate_distance_thresh": 0.15,
+   "use_cmc": false,
+   "cmc_method": "sof",
+   "cmc_min_conf": null
+  }
+ }
+}

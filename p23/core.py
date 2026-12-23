@@ -1,15 +1,11 @@
 """
-p23/core.py - the evaluation core of "Where Identity Breaks" (UCS532, Topic P23).
+p23/core.py - occlusions, trackers and scores (UCS532, topic P23).
 
-What lives here (and what does not):
-  * REUSED, not re-implemented: the trackers SORT (Bewley 2016), ByteTrack (Zhang 2022)
-    and OC-SORT (Cao 2023), and the metrics MOTA / IDF1 / HOTA (official TrackEval).
-    setup_public_code() clones each at a pinned commit and applies only the small,
-    listed compatibility patches plus ONE behavioural switch (ByteTrack's 2nd round).
-  * IMPLEMENTED by us: the occlusion measure (Eq. 1), occlusion events and the
-    kept/switched/lost outcome (Eq. 2), the oracle detector, the controlled gap
-    sweep and k50 (Eq. 3), switch attribution, the case-study draw, the negative
-    controls and the cluster bootstrap.
+  * REUSED: the trackers SORT (Bewley 2016), ByteTrack (Zhang 2022) and OC-SORT (Cao 2023), and the metrics MOTA, IDF1
+    and HOTA (official TrackEval). setup_public_code() clones each at a pinned commit and applies only small, listed
+    changes: compatibility patches and one switch, which can turn off ByteTrack's second round.
+  * OURS: the hidden share (Eq. 1), occlusion events, their outcome (kept, switched, lost, untracked), the perfect
+    detector ("oracle"), the controls and the intervals that resample whole videos.
 """
 import os, re, sys, io, glob, shutil, subprocess, contextlib, importlib
 from dataclasses import dataclass, field
@@ -389,12 +385,6 @@ def outcome(match, gid, start, end, w=5, lookback=5):
     return "switched" if seen_other else "lost"
 
 
-def score_events(events, match, w=5):
-    e = events.copy()
-    e["outcome"] = [outcome(match, r.gt_id, r.start, r.end, w) for r in e.itertuples()]
-    return e
-
-
 # ----------------------------------------------------------------------------
 # 5. Detections
 # ----------------------------------------------------------------------------
@@ -414,19 +404,6 @@ def load_detections(path):
         return {}
     d = pd.read_csv(path, header=None)
     return {int(f): np.c_[to_xyxy(g[[2, 3, 4, 5]].values), g[6].values] for f, g in d.groupby(0)}
-
-
-def drop_target(dets, seq_gt, gid, frames, thr=0.5):
-    """Delete the detections that sit on object `gid` during `frames` (the injected gap)."""
-    out = dict(dets)
-    boxes = seq_gt[(seq_gt["id"] == gid) & (seq_gt.frame.isin(list(frames)))]
-    for r in boxes.itertuples():
-        d = out.get(r.frame)
-        if d is None or len(d) == 0:
-            continue
-        iou = iou_matrix(to_xyxy([[r.x, r.y, r.w, r.h]]), d[:, :4])[0]
-        out[r.frame] = d[iou < thr]
-    return out
 
 
 # ----------------------------------------------------------------------------
@@ -499,45 +476,6 @@ def _byte_buffer(life, fps):
 def byte_default_life(fps):
     """Frames ByteTrack keeps a lost track at its public default (track_buffer = 30)."""
     return int(fps / 30.0 * 30)
-
-
-ARM_A, ARM_AP, ARM_B, ARM_C, ARM_O = ("a  SORT", "a' SORT, matched lifetime", "b  ByteTrack",
-                                      "c  ByteTrack, no 2nd round", "o  OC-SORT")
-ARM_CODE = {ARM_A: "a", ARM_AP: "ap", ARM_B: "b", ARM_C: "c", ARM_O: "o"}
-
-
-def make_arms(fps=30.0):
-    """The five arms of the study (Table 2 of the report).
-
-    a   SORT, public default: a lost track is deleted after 1 missed frame.
-    a'  SORT holding a lost track as long as ByteTrack does (the proposal's
-        primary comparison: it removes 'ByteTrack simply waits longer').
-    b   ByteTrack, public default (track_buffer = 30).
-    c   ByteTrack with the low-score second association switched off (ablation).
-    o   OC-SORT (2023), the modern SORT successor, same lifetime as ByteTrack.
-    """
-    L = byte_default_life(fps)
-    return {
-        ARM_A:  lambda d, a, b: run_sort(d, a, b, max_age=1),
-        ARM_AP: lambda d, a, b: run_sort(d, a, b, max_age=L),
-        ARM_B:  lambda d, a, b: run_byte(d, a, b, fps, 30),
-        ARM_C:  lambda d, a, b: run_byte(d, a, b, fps, 30, no_second=True),
-        ARM_O:  lambda d, a, b: run_ocsort(d, a, b, max_age=L),
-    }
-
-
-def make_sweep_arms(fps=30.0, long_life=90):
-    """Gap-sweep arms: each tracker at its default lifetime and at one longer than any gap."""
-    L = byte_default_life(fps)
-    tb_long = _byte_buffer(long_life, fps)
-    return {
-        "SORT, default (1 frame)":             lambda d, a, b: run_sort(d, a, b, max_age=1),
-        f"ByteTrack, default ({L} frames)":    lambda d, a, b: run_byte(d, a, b, fps, 30),
-        f"OC-SORT, matched ({L} frames)":       lambda d, a, b: run_ocsort(d, a, b, max_age=L),
-        f"SORT, {long_life} frames":           lambda d, a, b: run_sort(d, a, b, max_age=long_life),
-        f"ByteTrack, {long_life} frames":      lambda d, a, b: run_byte(d, a, b, fps, tb_long),
-        f"OC-SORT, {long_life} frames":        lambda d, a, b: run_ocsort(d, a, b, max_age=long_life),
-    }
 
 
 # ----------------------------------------------------------------------------
@@ -637,208 +575,8 @@ def fast_cluster_boot(kept, cluster, n=10000, seed=0, kept_b=None):
     return tuple(np.percentile(v, [2.5, 97.5]))
 
 
-def mcnemar(a_kept, b_kept):
-    """Paired test on event outcomes. Descriptive only: it assumes independent pairs."""
-    from scipy.stats import chi2, binomtest
-    a = np.asarray(a_kept, bool); b = np.asarray(b_kept, bool)
-    n10 = int((a & ~b).sum()); n01 = int((~a & b).sum())
-    if n10 + n01 == 0:
-        return dict(only_a=0, only_b=0, p=1.0, test="none discordant")
-    if n10 + n01 < 25:
-        return dict(only_a=n10, only_b=n01, p=float(binomtest(n10, n10 + n01, 0.5).pvalue), test="exact binomial")
-    x2 = (abs(n10 - n01) - 1) ** 2 / (n10 + n01)
-    return dict(only_a=n10, only_b=n01, p=float(chi2.sf(x2, 1)), test="McNemar chi2")
-
-
-def k50(ks, S):
-    """Eq. 3: gap length at which S crosses 0.5 (linear interpolation; gaps with no data skipped)."""
-    pts = [(k, s) for k, s in zip(ks, S) if s == s]
-    if not pts:
-        return "n/a"
-    for (ka, sa), (kb, sb) in zip(pts, pts[1:]):
-        if sa >= 0.5 > sb:
-            return round(ka + (sa - 0.5) / (sa - sb) * (kb - ka), 1)
-    if pts[0][1] < 0.5:
-        return f"<{pts[0][0]}"
-    return f">{pts[-1][0]}"
-
-
 # ----------------------------------------------------------------------------
-# 9. Controlled gap sweep
-# ----------------------------------------------------------------------------
-def pick_gap_targets(seq, ks, n_total=50, per_class=10, pre=10, post=10, seed=0, clear=0.1):
-    """One start frame per GT track, stratified by class.
-
-    Needs `pre` clearly visible frames before the gap. Visibility after the gap is
-    checked per k, because the gap's boxes are deleted anyway.
-    """
-    rng = np.random.default_rng(seed)
-    kmax = max(ks)
-    cand = []
-    for gid, tr in seq.gt.groupby("id"):
-        tr = tr.sort_values("frame")
-        fr = tr.frame.values; ok = dict(zip(fr, tr.occ.values < clear))
-        starts = [s for s in fr if all(ok.get(f, False) for f in range(s - pre, s))
-                  and (s + kmax + post - 1) in ok]
-        if not starts:
-            continue
-        s = int(rng.choice(starts))
-        valid = {k: all(ok.get(f, False) for f in range(s + k, s + k + post)) for k in ks}
-        if valid.get(0, True) and any(valid.values()):    # every target also runs the zero-gap control
-            cand.append(dict(seq=seq.name, gt_id=int(gid), cls=int(tr.cls.iloc[0]), start=s, valid=valid))
-    c = pd.DataFrame(cand)
-    if len(c) == 0:
-        return c
-    classes = sorted(c.cls.unique())
-    quota = per_class if len(classes) > 1 else n_total
-    out = [g.sample(min(quota, len(g)), random_state=seed) for _, g in c.groupby("cls")]
-    return pd.concat(out).head(n_total).reset_index(drop=True)
-
-
-def gap_sweep(seq, dets, arms, targets, ks, w=5, warm=60, tail=15, progress=None):
-    """For every target, gap length and arm: delete the target's boxes and re-track.
-
-    Each run covers a window around the gap (warm-up frames before it), which is
-    enough because only the identity just before and just after matters.
-    """
-    rows = []
-    gt = seq.gt
-    for ti, t in enumerate(targets.itertuples()):
-        for k in ks:
-            if not t.valid[k]:
-                continue
-            a = max(1, t.start - warm); b = min(seq.n_frames, t.start + k + w + tail)
-            d = {f: dets[f] for f in range(a, b + 1) if f in dets}
-            if k > 0:
-                d = drop_target(d, gt, t.gt_id, range(t.start, t.start + k))
-            sub = gt[(gt.frame >= a) & (gt.frame <= b)]
-            for name, fn in arms.items():
-                m = match_frames(sub, fn(d, a, b))
-                rows.append(dict(seq=seq.name, gt_id=t.gt_id, cls=t.cls, k=k, arm=name,
-                                 outcome=outcome(m, t.gt_id, t.start, t.start + k - 1, w)))
-        if progress:
-            progress(ti + 1, len(targets))
-    return pd.DataFrame(rows)
-
-
-# ----------------------------------------------------------------------------
-# 10. Identity switches and the case study
-# ----------------------------------------------------------------------------
-def find_switches(seq, match, dets, events, w=5):
-    """Every change of tracker id on a GT object, with a rule-based cause.
-
-    Causes (automatic, to be confirmed by eye):
-      occlusion      the object was hidden (occ >= 0.5) between the two identities
-      detector miss  it was visible but had no detection (IoU >= 0.5) in some frame
-      association    it was visible and detected in every frame, yet the id changed
-    """
-    rows = []
-    ev = {g: d for g, d in events.groupby("gt_id")} if len(events) else {}
-    for gid, tr in seq.gt.groupby("id"):
-        tr = tr.sort_values("frame")
-        last_id, last_f = None, None
-        for r in tr.itertuples():
-            t = match.get(r.frame, {}).get(gid)
-            if t is None:
-                continue
-            if last_id is not None and t != last_id:
-                span = tr[(tr.frame > last_f) & (tr.frame <= r.frame)]
-                hidden = bool((span.occ >= 0.5).any()) or (r.frame - last_f > len(span))
-                missed = False
-                for s in span[span.occ < 0.5].itertuples():
-                    d = dets.get(s.frame)
-                    if d is None or len(d) == 0 or \
-                            iou_matrix(to_xyxy([[s.x, s.y, s.w, s.h]]), d[:, :4]).max() < 0.5:
-                        missed = True
-                        break
-                e = ev.get(gid)
-                # inside an event = some occlusion event overlaps the two identities
-                inside = bool(((e.start <= r.frame) & (e.end >= last_f)).any()) if e is not None else False
-                rows.append(dict(seq=seq.name, gt_id=int(gid), cls=int(r.cls), from_frame=int(last_f),
-                                 frame=int(r.frame), old_id=int(last_id), new_id=int(t),
-                                 gap=int(r.frame - last_f - 1), in_event=inside,
-                                 cause="occlusion" if hidden else ("detector miss" if missed else "association")))
-            last_id, last_f = t, r.frame
-    return pd.DataFrame(rows)
-
-
-def pick_case_study(sw, n=10, seed=0):
-    """Stratified, seeded draw: every cause with >= 2 switches is represented."""
-    if len(sw) <= n:
-        return sw.copy()
-    sw = sw.sample(frac=1.0, random_state=seed)
-    picked = []
-    causes = [c for c, g in sw.groupby("cause") if len(g) >= 2]
-    while len(picked) < n:
-        added = False
-        for c in causes or list(sw.cause.unique()):
-            pool = sw[(sw.cause == c) & (~sw.index.isin(picked))]
-            if len(pool) and len(picked) < n:
-                picked.append(pool.index[0]); added = True
-        if not added:
-            rest = sw[~sw.index.isin(picked)]
-            picked += list(rest.index[: n - len(picked)])
-    return sw.loc[picked].sort_values(["cause", "seq", "frame"])
-
-
-PROPOSED_FIX = {
-    "occlusion": "Keep the lost track alive longer and re-match on a prediction anchored "
-                 "to the last observation (longer lifetime; observation-centric re-update).",
-    "detector miss": "Fix the detector, not the tracker: lower the score threshold for existing "
-                     "tracks or use a detector trained on this domain.",
-    "association": "The boxes were there: tighten matching (add appearance or motion-direction "
-                   "cost) so a neighbour cannot take the identity.",
-}
-
-
-def _pixelate(img, block=10):
-    """Coarse pixelation: road users stay recognisable as vehicles, faces and plates do not."""
-    import cv2
-    h, w = img.shape[:2]
-    small = cv2.resize(img, (max(1, w // block), max(1, h // block)), interpolation=cv2.INTER_AREA)
-    return cv2.resize(small, (w, h), interpolation=cv2.INTER_NEAREST)
-
-
-def draw_strip(seq, sw_row, trk, out_png, pad=2, anonymise=False):
-    """Frames around one switch: GT box in white, old identity blue, new identity orange."""
-    import cv2
-    frames = sorted(set([sw_row.from_frame, (sw_row.from_frame + sw_row.frame) // 2, sw_row.frame,
-                         min(seq.n_frames, sw_row.frame + pad)]))
-    g = seq.gt[seq.gt["id"] == sw_row.gt_id].set_index("frame")
-    box = g.loc[[f for f in frames if f in g.index], ["x", "y", "w", "h"]].values
-    if len(box) == 0:
-        return None
-    x1 = max(0, int(box[:, 0].min() - 160)); y1 = max(0, int(box[:, 1].min() - 120))
-    x2 = min(seq.width, int((box[:, 0] + box[:, 2]).max() + 160))
-    y2 = min(seq.height, int((box[:, 1] + box[:, 3]).max() + 120))
-    tiles = []
-    for f in frames:
-        img = cv2.imread(seq.frame_path(f)) if seq.img_dir else None
-        if img is None:
-            img = np.full((seq.height, seq.width, 3), 40, np.uint8)
-        if anonymise:
-            img = _pixelate(img)
-        for r in trk[trk[:, 0] == f]:
-            hit = int(r[1]) in (sw_row.old_id, sw_row.new_id)
-            # OpenCV colours are BGR: old identity blue, new identity orange
-            col = (214, 120, 42) if int(r[1]) == sw_row.old_id else (52, 104, 235) if hit else (150, 150, 150)
-            p = (int(r[2]), int(r[3])); q = (int(r[2] + r[4]), int(r[3] + r[5]))
-            cv2.rectangle(img, p, q, col, 3 if hit else 1)
-            if hit:
-                cv2.putText(img, f"id {int(r[1])}", (p[0], max(18, p[1] - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.8, col, 2)
-        if f in g.index:
-            r = g.loc[f]
-            cv2.rectangle(img, (int(r.x), int(r.y)), (int(r.x + r.w), int(r.y + r.h)), (255, 255, 255), 1)
-        t = img[y1:y2, x1:x2].copy()
-        cv2.putText(t, f"frame {f}", (8, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
-        tiles.append(t)
-    os.makedirs(os.path.dirname(out_png), exist_ok=True)
-    cv2.imwrite(out_png, np.hstack(tiles))
-    return out_png
-
-
-# ----------------------------------------------------------------------------
-# 11. Negative controls
+# 9. Controls
 # ----------------------------------------------------------------------------
 def gt_as_tracker(seq):
     g = seq.gt
@@ -859,5 +597,3 @@ def swapped_tracker(seq):
     ia = late & (t[:, 1] == a); ib = late & (t[:, 1] == b)
     t[ia, 1] = b; t[ib, 1] = a
     return t
-
-

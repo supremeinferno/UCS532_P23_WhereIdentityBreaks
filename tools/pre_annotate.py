@@ -1,26 +1,51 @@
 """
 tools/pre_annotate.py - give the annotators a head start on our own clip.
 
-  python tools/pre_annotate.py VIDEO.mp4 --start 5 --duration 30 --fps 15
+  python tools/pre_annotate.py VIDEO.mp4 --start 5 --duration 30
 
 Writes
   annotate_kit/frames.zip              the exact frames to create the CVAT task from
   annotate_kit/preannotations_mot.zip  boxes + track ids to upload into that task ("MOT 1.1")
-  data_annotations/own_clip.json       how the frames were cut (+ the video's sha256)
+  annotate_kit/own_clip.json           how the frames were cut (+ the video's sha256)
 
-The boxes come from RT-DETR-L (COCO) + ByteTrack, i.e. NOT from YOLOv8, the detector
-under evaluation: if YOLOv8 seeded the ground truth, objects YOLOv8 misses would tend
-to be missing from the ground truth too, and YOLOv8 would look better than it is.
+The boxes come from RT-DETR-L (COCO) + ByteTrack, i.e. NOT from a detector under evaluation
+(v2 compares YOLO11-X with COCO weights and with UVH-26 weights): if one of them seeded the
+ground truth, objects it misses would tend to be missing from the ground truth too, and it
+would look better than it is. RT-DETR-L shares COCO's training data with one of them, so
+data/own/<clip>/clip.json records whether these pre-labels were used ("prelabels"), and the
+detection study reports clips with and without them apart (docs/v2_detection_own_clips.md).
 These boxes are only a starting point: every track must be checked by a person
-(see ANNOTATION_GUIDE.md). Auto-assigned classes are a guess; three-wheelers are
-never auto-labelled because COCO has no auto-rickshaw class.
+(see docs/v2_annotation_guide.md). Auto-assigned classes are a guess; auto-rickshaws,
+e-rickshaws, LCVs, mini-buses and animals are never auto-labelled (COCO has no such classes).
+COCO boxes a rider apart from the two-wheeler or cycle; the guide puts riders inside the
+vehicle's box, so person boxes that ride one (the rule in p23/detstudy.join_riders) are
+folded into the vehicle box before tracking.
 """
 import os, sys, json, argparse, zipfile, glob
 from collections import Counter
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from p23 import core as C, data as D
+from p23 import core as C, data as D, detstudy as DS
+
+RIDDEN = {1, 3}      # COCO bicycle, motorcycle
+PERSON = 0
+
+
+def fold_riders(b, s, c):
+    """Fold COCO person boxes that ride a bicycle or motorcycle into that vehicle's box.
+    b: (n, 4) xyxy, s: scores, c: COCO class ids. Returns the kept boxes, scores and classes."""
+    b = np.asarray(b, float).reshape(-1, 4); c = np.asarray(c, int); s = np.asarray(s, float)
+    veh, per = np.flatnonzero(np.isin(c, list(RIDDEN))), np.flatnonzero(c == PERSON)
+    if not len(veh) or not len(per):
+        return b, s, c
+    joined = DS.join_riders(b[veh], b[per])
+    out = b.copy(); out[veh] = joined
+    rides = np.zeros(len(b), bool)
+    for j in per:      # a rider's top is above the vehicle's (rule 3), so riding always changes the box
+        rides[j] = bool((DS.join_riders(b[veh], b[[j]]) != b[veh]).any())
+    keep = ~rides
+    return out[keep], s[keep], c[keep]
 
 
 def main():
@@ -28,10 +53,10 @@ def main():
     ap.add_argument("video")
     ap.add_argument("--start", type=float, default=0.0, help="seconds to skip at the start")
     ap.add_argument("--duration", type=float, default=30.0, help="seconds to keep")
-    ap.add_argument("--fps", type=float, default=15.0, help="frames per second to keep")
+    ap.add_argument("--fps", type=float, default=10.0, help="frames per second to keep (the guide: 10)")
     ap.add_argument("--out", default="annotate_kit")
-    ap.add_argument("--meta", default="data_annotations/own_clip.json")
-    ap.add_argument("--name", default="OWN-PATIALA-01")
+    ap.add_argument("--meta", default="annotate_kit/own_clip.json")
+    ap.add_argument("--name", default="OWN-CLIP-01")
     ap.add_argument("--weights", default="rtdetr-l.pt")
     ap.add_argument("--conf", type=float, default=0.35)
     ap.add_argument("--video-url", default="", help="share link of the video (Google Drive 'anyone with the link')")
@@ -60,6 +85,7 @@ def main():
         for p, r in zip(paths[i:i + 16], res):
             f = int(os.path.splitext(os.path.basename(p))[0])
             b = r.boxes.xyxy.cpu().numpy(); s = r.boxes.conf.cpu().numpy(); c = r.boxes.cls.cpu().numpy().astype(int)
+            b, s, c = fold_riders(b, s, c)
             dets[f] = np.c_[b, s] if len(b) else np.empty((0, 5))
             cls_of_box[f] = (b, c)
 
@@ -92,7 +118,7 @@ def main():
               f"the corrected annotations usually have more)")
     except Exception as e:
         print(f"(could not count occlusion events: {e!r})")
-    print("next: follow ANNOTATION_GUIDE.md (create the CVAT task from frames.zip, upload the pre-annotations, correct).")
+    print("next: follow docs/v2_annotation_guide.md (create the CVAT task from frames.zip, upload the pre-annotations, correct).")
 
 
 if __name__ == "__main__":

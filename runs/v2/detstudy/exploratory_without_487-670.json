@@ -1,0 +1,410 @@
+{
+ "note": "Exploratory, not pre-registered (docs/v2_detection_deviations.md, deviation 1). No verdict: the pre-registered rule is applied for comparison only.",
+ "left_out": {
+  "video": "task_night_right_turn_pedestrian_occlusion",
+  "frames": [
+   487,
+   670
+  ]
+ },
+ "imgsz_640": {
+  "boxes_left_out": 0,
+  "near_boxes_left_out": 0,
+  "detections_left_out": {
+   "COCO": 10,
+   "UVH-26": 636
+  },
+  "result": {
+   "precision": {
+    "COCO": 0.3497476163768929,
+    "UVH-26": 0.23562653562653563
+   },
+   "primary": {
+    "boxes_all_frames": 1198,
+    "boxes": 1198,
+    "videos": 3,
+    "objects": 10,
+    "recall_a": 0.31552587646076796,
+    "recall_b": 0.11101836393989983,
+    "videos_a_higher": 3,
+    "videos_b_higher": 0,
+    "sign_p": 0.25,
+    "per_video": {
+     "task_day_occlusion": {
+      "n_all_frames": 308,
+      "n": 308,
+      "recall_a": 0.29545454545454547,
+      "recall_b": 0.14285714285714285
+     },
+     "task_day_right_turn": {
+      "n_all_frames": 669,
+      "n": 669,
+      "recall_a": 0.3153961136023916,
+      "recall_b": 0.10164424514200299
+     },
+     "task_night_right_turn_pedestrian_occlusion": {
+      "n_all_frames": 221,
+      "n": 221,
+      "recall_a": 0.3438914027149321,
+      "recall_b": 0.09502262443438914
+     }
+    },
+    "diff": 0.20450751252086813,
+    "ci_videos": [
+     0.15259740259740262,
+     0.248868778280543
+    ],
+    "ci_objects": [
+     0.0,
+     0.32591768631813123
+    ],
+    "testable": true,
+    "rule_applied_for_comparison": "no clear difference"
+   },
+   "near_visible": {
+    "boxes_all_frames": 803,
+    "boxes": 803,
+    "videos": 3,
+    "objects": 10,
+    "recall_a": 0.42963885429638854,
+    "recall_b": 0.15317559153175592,
+    "videos_a_higher": 3,
+    "videos_b_higher": 0,
+    "sign_p": 0.25,
+    "per_video": {
+     "task_day_occlusion": {
+      "n_all_frames": 175,
+      "n": 175,
+      "recall_a": 0.48,
+      "recall_b": 0.22285714285714286
+     },
+     "task_day_right_turn": {
+      "n_all_frames": 424,
+      "n": 424,
+      "recall_a": 0.4528301886792453,
+      "recall_b": 0.14858490566037735
+     },
+     "task_night_right_turn_pedestrian_occlusion": {
+      "n_all_frames": 204,
+      "n": 204,
+      "recall_a": 0.3382352941176471,
+      "recall_b": 0.10294117647058823
+     }
+    },
+    "diff": 0.2764632627646326,
+    "ci_videos": [
+     0.23529411764705885,
+     0.30424528301886794
+    ],
+    "ci_objects": [
+     0.0,
+     0.38864673019465024
+    ],
+    "testable": true,
+    "rule_applied_for_comparison": "no clear difference"
+   },
+   "near_partly": {
+    "boxes_all_frames": 378,
+    "boxes": 378,
+    "videos": 2,
+    "objects": 7,
+    "recall_a": 0.06878306878306878,
+    "recall_b": 0.026455026455026454,
+    "videos_a_higher": 2,
+    "videos_b_higher": 0,
+    "sign_p": 0.5,
+    "per_video": {
+     "task_day_occlusion": {
+      "n_all_frames": 133,
+      "n": 133,
+      "recall_a": 0.05263157894736842,
+      "recall_b": 0.03759398496240601
+     },
+     "task_day_right_turn": {
+      "n_all_frames": 245,
+      "n": 245,
+      "recall_a": 0.07755102040816327,
+      "recall_b": 0.02040816326530612
+     }
+    },
+    "diff": 0.042328042328042326,
+    "ci_videos": [
+     0.015037593984962405,
+     0.05714285714285715
+    ],
+    "ci_objects": [
+     0.0,
+     0.12804878048780488
+    ],
+    "testable": false,
+    "rule_applied_for_comparison": "too few boxes or videos: descriptive only"
+   },
+   "far": {
+    "boxes_all_frames": 12849,
+    "boxes": 12849,
+    "videos": 7,
+    "objects": 21,
+    "recall_a": 0.19277764806599734,
+    "recall_b": 0.22982333255506265,
+    "videos_a_higher": 4,
+    "videos_b_higher": 2,
+    "sign_p": 0.6875,
+    "per_video": {
+     "task_day_occlusion": {
+      "n_all_frames": 3179,
+      "n": 3179,
+      "recall_a": 0.4290657439446367,
+      "recall_b": 0.3516829191569676
+     },
+     "task_day_right_turn": {
+      "n_all_frames": 6181,
+      "n": 6181,
+      "recall_a": 0.013428247856333926,
+      "recall_b": 0.0493447662190584
+     },
+     "task_day_right_turn_occlusion": {
+      "n_all_frames": 60,
+      "n": 60,
+      "recall_a": 0.9833333333333333,
+      "recall_b": 0.9666666666666667
+     },
+     "task_night_far_objects": {
+      "n_all_frames": 958,
+      "n": 958,
+      "recall_a": 0.08350730688935282,
+      "recall_b": 0.04801670146137787
+     },
+     "task_night_occlusion": {
+      "n_all_frames": 407,
+      "n": 407,
+      "recall_a": 0.0,
+      "recall_b": 0.0
+     },
+     "task_night_right_turn_pedestrian": {
+      "n_all_frames": 1605,
+      "n": 1605,
+      "recall_a": 0.394392523364486,
+      "recall_b": 0.7850467289719626
+     },
+     "task_night_right_turn_pedestrian_occlusion": {
+      "n_all_frames": 459,
+      "n": 459,
+      "recall_a": 0.5620915032679739,
+      "recall_b": 0.3616557734204793
+     }
+    },
+    "diff": -0.03704568448906531,
+    "ci_videos": [
+     -0.2105519686601612,
+     0.08152616990053807
+    ],
+    "ci_objects": [
+     -0.14045193464970035,
+     0.043453293230272985
+    ],
+    "testable": true,
+    "rule_applied_for_comparison": "no clear difference"
+   }
+  }
+ },
+ "imgsz_1280": {
+  "boxes_left_out": 0,
+  "near_boxes_left_out": 0,
+  "detections_left_out": {
+   "COCO": 0,
+   "UVH-26": 564
+  },
+  "result": {
+   "precision": {
+    "COCO": 0.4872187458394355,
+    "UVH-26": 0.2668188041989959
+   },
+   "primary": {
+    "boxes_all_frames": 1198,
+    "boxes": 1198,
+    "videos": 3,
+    "objects": 10,
+    "recall_a": 0.5166944908180301,
+    "recall_b": 0.3589315525876461,
+    "videos_a_higher": 2,
+    "videos_b_higher": 1,
+    "sign_p": 1.0,
+    "per_video": {
+     "task_day_occlusion": {
+      "n_all_frames": 308,
+      "n": 308,
+      "recall_a": 0.3051948051948052,
+      "recall_b": 0.5357142857142857
+     },
+     "task_day_right_turn": {
+      "n_all_frames": 669,
+      "n": 669,
+      "recall_a": 0.6307922272047832,
+      "recall_b": 0.30194319880418535
+     },
+     "task_night_right_turn_pedestrian_occlusion": {
+      "n_all_frames": 221,
+      "n": 221,
+      "recall_a": 0.4660633484162896,
+      "recall_b": 0.2850678733031674
+     }
+    },
+    "diff": 0.157762938230384,
+    "ci_videos": [
+     -0.2305194805194805,
+     0.3288490284005979
+    ],
+    "ci_objects": [
+     -0.22045696260023423,
+     0.4527455084659128
+    ],
+    "testable": true,
+    "rule_applied_for_comparison": "no clear difference"
+   },
+   "near_visible": {
+    "boxes_all_frames": 803,
+    "boxes": 803,
+    "videos": 3,
+    "objects": 10,
+    "recall_a": 0.6836861768368617,
+    "recall_b": 0.48318804483188044,
+    "videos_a_higher": 2,
+    "videos_b_higher": 1,
+    "sign_p": 1.0,
+    "per_video": {
+     "task_day_occlusion": {
+      "n_all_frames": 175,
+      "n": 175,
+      "recall_a": 0.4857142857142857,
+      "recall_b": 0.92
+     },
+     "task_day_right_turn": {
+      "n_all_frames": 424,
+      "n": 424,
+      "recall_a": 0.8797169811320755,
+      "recall_b": 0.39622641509433965
+     },
+     "task_night_right_turn_pedestrian_occlusion": {
+      "n_all_frames": 204,
+      "n": 204,
+      "recall_a": 0.44607843137254904,
+      "recall_b": 0.28921568627450983
+     }
+    },
+    "diff": 0.2004981320049813,
+    "ci_videos": [
+     -0.43428571428571433,
+     0.4834905660377359
+    ],
+    "ci_objects": [
+     -0.3937056288363589,
+     0.532052752293578
+    ],
+    "testable": true,
+    "rule_applied_for_comparison": "no clear difference"
+   },
+   "near_partly": {
+    "boxes_all_frames": 378,
+    "boxes": 378,
+    "videos": 2,
+    "objects": 7,
+    "recall_a": 0.15343915343915343,
+    "recall_b": 0.10052910052910052,
+    "videos_a_higher": 2,
+    "videos_b_higher": 0,
+    "sign_p": 0.5,
+    "per_video": {
+     "task_day_occlusion": {
+      "n_all_frames": 133,
+      "n": 133,
+      "recall_a": 0.06766917293233082,
+      "recall_b": 0.03007518796992481
+     },
+     "task_day_right_turn": {
+      "n_all_frames": 245,
+      "n": 245,
+      "recall_a": 0.2,
+      "recall_b": 0.13877551020408163
+     }
+    },
+    "diff": 0.05291005291005291,
+    "ci_videos": [
+     0.03759398496240601,
+     0.06122448979591838
+    ],
+    "ci_objects": [
+     -0.05578512396694215,
+     0.20983606557377052
+    ],
+    "testable": false,
+    "rule_applied_for_comparison": "too few boxes or videos: descriptive only"
+   },
+   "far": {
+    "boxes_all_frames": 12849,
+    "boxes": 12849,
+    "videos": 7,
+    "objects": 21,
+    "recall_a": 0.4038446571717643,
+    "recall_b": 0.5329597634057125,
+    "videos_a_higher": 2,
+    "videos_b_higher": 4,
+    "sign_p": 0.6875,
+    "per_video": {
+     "task_day_occlusion": {
+      "n_all_frames": 3179,
+      "n": 3179,
+      "recall_a": 0.49292230261088393,
+      "recall_b": 0.8282478766907833
+     },
+     "task_day_right_turn": {
+      "n_all_frames": 6181,
+      "n": 6181,
+      "recall_a": 0.2641967319204012,
+      "recall_b": 0.37016663970231356
+     },
+     "task_day_right_turn_occlusion": {
+      "n_all_frames": 60,
+      "n": 60,
+      "recall_a": 0.9,
+      "recall_b": 0.9833333333333333
+     },
+     "task_night_far_objects": {
+      "n_all_frames": 958,
+      "n": 958,
+      "recall_a": 0.1440501043841336,
+      "recall_b": 0.06784968684759916
+     },
+     "task_night_occlusion": {
+      "n_all_frames": 407,
+      "n": 407,
+      "recall_a": 0.0,
+      "recall_b": 0.0
+     },
+     "task_night_right_turn_pedestrian": {
+      "n_all_frames": 1605,
+      "n": 1605,
+      "recall_a": 0.956386292834891,
+      "recall_b": 0.9775700934579439
+     },
+     "task_night_right_turn_pedestrian_occlusion": {
+      "n_all_frames": 459,
+      "n": 459,
+      "recall_a": 0.5708061002178649,
+      "recall_b": 0.5098039215686274
+     }
+    },
+    "diff": -0.12911510623394817,
+    "ci_videos": [
+     -0.2564621291125814,
+     0.031433126139441464
+    ],
+    "ci_objects": [
+     -0.36795720138568133,
+     0.056156110994304426
+    ],
+    "testable": true,
+    "rule_applied_for_comparison": "no clear difference"
+   }
+  }
+ }
+}

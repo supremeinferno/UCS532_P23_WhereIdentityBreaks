@@ -1,0 +1,7 @@
+prereg hashes, recorded 2026-12-22T16:03:36Z before the first ride-along run
+ebfec602da547bf65d81c78e4c94b5fc9fc82d33210795e9109c958753e4ff81  docs/v2_ridealong_preregistration.md
+1b122c86ca9e015a20946f7e5705614c331d4dc6a10988101645742f51c0b864  p23/ridealong.py
+ebf4c96371e53fe87dd98a964d0dc3939e8642c656e98282dde12269da46632a  tools/ridealong_test.py
+fb496d8847269079bccd9c91ddcbe5de4b9c9004aef5cd8ff32fcce4a1654e73  p23/core.py
+860dfe3a18f82655c2f5ee5ed3b49a0f2761edde805d364bb7fb3feecf518522  p23/data.py
+git HEAD 9c511e3f9f9c8e4b8506b1232a6bbdfd3db182da on branch v2-fixes-ridealong, uncommitted changes in core.py data.py pipeline.py default.yaml

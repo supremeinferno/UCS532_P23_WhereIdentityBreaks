@@ -1,0 +1,20 @@
+{
+ "device": "mps",
+ "mps_matches_cpu": {
+  "COCO": true,
+  "UVH-26": true
+ },
+ "seconds_per_frame": {
+  "COCO@640": 0.07772785425186157,
+  "COCO@1280": 0.3186779022216797,
+  "UVH-26@640": 0.07378259897232056,
+  "UVH-26@1280": 0.28702296018600465
+ },
+ "study_frames": 11416,
+ "hours_at_k1": 2.4012012164592744,
+ "k": 1,
+ "torch": "2.16.0",
+ "ultralytics": "8.4.254",
+ "python": "3.12.15",
+ "machine": "macOS-27.4-arm64-arm-64bit"
+}

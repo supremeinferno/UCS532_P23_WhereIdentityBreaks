@@ -1,165 +1,128 @@
-# Where Identity Breaks: occlusion-anchored evaluation of SORT, ByteTrack and OC-SORT
+# Hidden Behind the Bus
 
-**UCS532 Computer Vision · Topic P23 (Multi-Object Tracking in Dense Traffic)**
-Pranav Garg (1024170298) · Jiya Mahajan (1024170296) · Thapar Institute of Engineering and Technology
-Under the guidance of Dr. Shailendra Tiwari · Academic Session 2026–27
+**An occlusion-labelled tracking benchmark for Indian junctions, and a pre-registered study of detection near large vehicles**
 
-## Problem
+**Pranav Garg** · UCS532 Computer Vision, topic P23 (Multi-Object Tracking in Dense Traffic) · Thapar Institute of Engineering and Technology
 
-Tracking-by-detection is usually compared with MOTA and IDF1, which are summed over a whole video.
-They do not say **where** a tracker loses an object's identity. Indian intersections are full of
-occlusions (a two-wheeler passing behind a bus), so we score trackers **per occlusion event**:
-does the object come out of the occlusion with the identity it went in with?
+On Indian roads, two-wheelers, cycles and pedestrians keep disappearing behind buses and trucks. When a tracker loses someone there, they come out with a new identity, and every count or path built on it is wrong. This project asks why that happens, and builds the data to measure it.
 
-We compare **SORT** (the topic's baseline), **ByteTrack** (2022) and **OC-SORT** (2023) on:
+```mermaid
+flowchart LR
+  A["Film a busy junction"] --> B["Label boxes and identities"]
+  B --> C["List every occlusion: who was hidden, and by what"]
+  C --> D["Detection test: is the two-wheeler found?"]
+  C --> E["Tracking test: does it keep its identity?"]
+```
 
-1. **FastTracker-MOT** (2025), 12 dense urban-traffic CCTV videos (about 43 objects per frame) with public
-   ground truth: our dense-traffic evaluation set;
-2. **DanceTrack** (CVPR 2022), a public benchmark built around occlusion and erratic motion;
-3. **UVH-26** (IISc 2025, Bengaluru CCTV) for Indian occlusion statistics.
+**Where it stands (23 December 2026).** The method, the rules and the code are ready, and there is a first result on public data. The main result needs our own junction clips, which wait for ethics approval and permission to film.
 
-The pipeline also accepts our own annotated Indian clip (`ANNOTATION_GUIDE.md`); it was not recorded for
-this submission (see the report, "Changes from the proposal").
+## What we have found so far
 
-We report MOTA, IDF1 and HOTA, identity survival *S* per occlusion event, a controlled gap sweep,
-one ablation (ByteTrack's second association), and a 10-switch failure analysis.
+All three findings come from FastTracker-MOT (2025), 12 public traffic-camera videos.
 
-## Results
+1. **Most of these road users are lost before they are hidden.** A pedestrian, cycle or two-wheeler passed behind a bus or truck 64 times. In 37 of those, the tracker had no track of it beforehand, and in 31 of the 37 that was because the detector had missed it or was unsure of it. This finding is exploratory. ([details](docs/v2_ridealong_result.md))
+2. **Carrying a hidden track along with the bus does not help.** The basic idea goes back to Huang and Essa (CVPR 2005); we built our own version of it. In a test whose rules were fixed in advance, it kept 9 of 27 identities and the plain tracker kept 16. We dropped it and report it as a negative result. ([details](docs/v2_ridealong_result.md))
+3. **Does a detector trained on Indian traffic find more two-wheelers near buses and trucks?** <!-- one-line result -->In a first look at the 3 videos that have enough of them (10 two-wheelers), the detector trained on Indian traffic (UVH-26) found 31.6% of the boxes near a bus or truck, and the same detector trained on everyday photos (COCO) found 11.1%. UVH-26 was higher in 3 of the 3 videos, and COCO in 0. Precision was 23.5% for UVH-26 and 35.0% for COCO. So few videos cannot settle the question.<!-- end --> By the rule fixed in advance, this counts as "no clear difference". The Indian detector's lower precision alone would have ruled out a win, even with more videos. ([details](docs/v2_detection_result.md))
 
-<!-- RESULTS:START -->
-Detector boxes: YOLOv8m (COCO), cached in `results/detections/`. S = share of occlusion events after which the object keeps its identity.
+![Recall of both detectors in every video, in four groups of two-wheelers](runs/v2/detstudy/fig_recall_by_video.png)
 
-| Data | Arm | MOTA | IDF1 | HOTA | IDSW | S (event survival) [95% CI] |
-|---|---|---|---|---|---|---|
-| DanceTrack (val subset) | SORT (default) | 82.7 | 33.9 | 36.1 | 364 | 0.62 [0.57, 0.66] |
-| DanceTrack (val subset) | SORT, matched lifetime | 83.1 | 33.8 | 36.1 | 280 | 0.72 [0.68, 0.75] |
-| DanceTrack (val subset) | ByteTrack | 85.0 | 40.3 | 39.0 | 287 | 0.75 [0.71, 0.79] |
-| DanceTrack (val subset) | ByteTrack, no 2nd round | 84.1 | 38.1 | 38.0 | 287 | 0.75 [0.71, 0.78] |
-| DanceTrack (val subset) | OC-SORT | 83.1 | 38.9 | 40.8 | 253 | 0.74 [0.70, 0.78] |
-| Dense traffic (FastTracker) | SORT (default) | 37.6 | 42.1 | 40.4 | 2896 | 0.37 [0.30, 0.43] |
-| Dense traffic (FastTracker) | SORT, matched lifetime | 38.2 | 49.8 | 44.3 | 692 | 0.61 [0.56, 0.67] |
-| Dense traffic (FastTracker) | ByteTrack | 44.3 | 56.8 | 48.9 | 518 | 0.58 [0.53, 0.63] |
-| Dense traffic (FastTracker) | ByteTrack, no 2nd round | 38.2 | 50.8 | 44.7 | 554 | 0.61 [0.55, 0.66] |
-| Dense traffic (FastTracker) | OC-SORT | 38.1 | 50.3 | 44.9 | 691 | 0.63 [0.57, 0.68] |
+*Each line is one video, from the detector trained on everyday photos (COCO) to the one trained on Indian traffic (UVH-26). Blue lines rise: UVH-26 found more. The two panels on the left, near a bus or truck, are the ones the question is about.*
 
-**Hardware:** Tesla T4 GPU, 2 CPU cores, 12 GB RAM; Python 3.13.16, PyTorch 2.14.1+cu130, Ultralytics 8.4.220.  
-**Runtime of `bash run_all.sh`:** 126 min in total (per stage: `results/logs/runtime.json`). **Seed:** 0 (printed at the top of `results/logs/run_all.log`).
-<!-- RESULTS:END -->
+The third question is the heart of the project, and public data cannot settle it. Only 3 of the 12 videos have enough two-wheelers near a bus or truck. The closest Indian dataset, TrafficMOT (ACM MM 2024), has released 27 clips of 30 frames, without occlusion labels. So the deciding test will run on our own clips.
 
-Full tables: [`results/RESULTS.md`](results/RESULTS.md), `results/*/tables/*.csv`.
-Every number traces to a log in `results/logs/` and a table in `results/`.
+## Find your way around
 
-## Reproduce everything with one command
+| Folder | What is inside |
+|---|---|
+| [`docs/`](docs) | The result, the paper draft, the rules fixed before each test, and the annotation guide |
+| [`tools/`](tools) | Every command, with its tests |
+| [`p23/`](p23) | The project's own code |
+| [`runs/`](runs) | Saved results, so that every number can be checked |
+| [`configs/`](configs/default.yaml) | All settings, in one file |
+| [`results/`](results) | Version 1's detections on the public videos, which two tools still read |
+
+Every folder except `configs` opens with a short guide to its files. **With only five minutes,** read the [detection result](docs/v2_detection_result.md), then the [paper draft](docs/v2_paper_draft.md).
+
+## Run it
+
+You need Python 3.12 and git. Tested on macOS.
+
+**1. Install**
 
 ```bash
 git clone https://github.com/supremeinferno/UCS532_P23_WhereIdentityBreaks.git
 cd UCS532_P23_WhereIdentityBreaks
+python3.12 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-bash run_all.sh
 ```
 
-This downloads the data, runs every experiment and rewrites `results/`, including the results block above.
-It takes about 30–45 minutes on a free Colab T4 GPU. In Colab, open
-[`colab/P23_run_all.ipynb`](colab/P23_run_all.ipynb) and choose *Run all*.
+**2. Check that everything works** (about a minute; no videos and no GPU needed)
 
-* `bash run_all.sh --smoke` is a few-minute self-test on stand-in data. Its numbers are **not** results.
-* **Viva demo (offline):** after one full run, `python tools/demo.py` writes `demo/own_clip_a_vs_b.mp4`, SORT and
-  ByteTrack side by side on our clip, with each identity switch flashed in red. It needs no network.
-* YOLOv8 detections are cached in `results/detections/`, so tracking numbers reproduce exactly. To re-run the
-  detector too, delete that folder first; a different GPU can shift a few boxes slightly.
+```bash
+python run_tests.py
+```
 
-## Data
+**3. Remake the result tables and the figure** from the saved results
 
-| Source | Link | Subset used | Licence |
-|---|---|---|---|
-| DanceTrack (Sun et al., CVPR 2022) | [huggingface.co/datasets/noahcao/dancetrack](https://huggingface.co/datasets/noahcao/dancetrack) | validation split, the first 5 videos in name order (names printed in `results/logs/pipeline.log`) | annotations CC BY 4.0, non-commercial research |
-| FastTracker-MOT dense traffic (Hashempoor & Hwang, 2025) | [huggingface.co/datasets/Fleyderer/FastTracker-Benchmark-MOT](https://huggingface.co/datasets/Fleyderer/FastTracker-Benchmark-MOT) | all 12 urban-traffic CCTV videos (day, night, tunnel, intersections, crosswalks; 9 classes) | bigscience-openrail-m |
-| Own clip, Patiala intersection (2026) | video: link in `data_annotations/own_clip.json`; annotations: `data_annotations/own_clip_mot.zip` | the whole annotated clip (length and frame rate in `own_clip.json`) | ours; faces and plates are pixelated in every figure |
-| UVH-26 (Sharma et al., IISc 2025) | [huggingface.co/datasets/iisc-aim/UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26) | validation annotation file only (`UVH-26-MV-Val.json`), no images; YOLO11-X weights | CC BY 4.0 (data); AGPL-3.0 (YOLO weights) |
+```bash
+python tools/detstudy_report.py
+python tools/detstudy_figure.py
+```
 
-No data, frames or checkpoints are committed. Everything is downloaded into `data/`, which is ignored by git.
+**4. Repeat the analysis on the public videos** (15 GB to download; no GPU needed, because the detectors' boxes are saved here)
 
-**Why not a public Indian tracking dataset?** We searched for one from 2022 or later with track identities.
-TrafficMOT (2023) has them, but its data has not been released. TrafficCAM (2023) is public but has no track
-identities and one frame per second. IDD-X and IDD-3D need an approval form. UVH-26 has single images only.
-So our Indian tracking ground truth is our own annotated clip (see [`ANNOTATION_GUIDE.md`](ANNOTATION_GUIDE.md)).
+```bash
+python tools/get_data.py                  # download and check everything
+python tools/detstudy_run.py prepare      # unpack the videos
+python tools/detstudy_run.py analyse      # about 8 minutes
+```
 
-## Method: what we implemented and what we reused
+To run the detectors again as well, delete `runs/v2/detstudy/dets` and run the `timing` and `detect` stages first (about 3 hours on an Apple M4). Every tool states its commands at the top of its file.
 
-| Reused (credited below) | Implemented by us (`p23/`) |
+## How the results are protected
+
+- **Rules first.** The question, the data and the decision rule are written down and hash-stamped before a test runs. The detection study's code refuses to run if any of them has changed.
+- **Labels.** Every result is marked as pre-registered or exploratory.
+- **Controls.** A perfect tracker must score 100, and one swapped identity must show up as exactly two switches in each video.
+- **Newer trackers.** They run from one library. For the two trackers that we also run from official code, OC-SORT and ByteTrack, the library agrees with it within 0.2 points on seven videos with perfect boxes. The other four were not compared ([details](docs/v2_boxmot_pin.md)).
+
+## What changed since version 1
+
+| Version 1 | This version |
 |---|---|
-| SORT, ByteTrack, OC-SORT tracking code (public repos, pinned commits, cloned at run time) | occlusion measure, Eq. 1 (`core.add_occlusion`) |
-| TrackEval for MOTA, IDF1, HOTA | occlusion events and kept / switched / lost outcome, Eq. 2 (`core.extract_events`, `core.outcome`) |
-| YOLOv8m (COCO) detector; RT-DETR-L only to pre-draw boxes for annotation | oracle detector that hides occluded objects (`core.oracle_detections`) |
-| UVH-26 YOLO11-X detector weights | controlled gap sweep and the occlusion ceiling k50, Eq. 3 (`core.gap_sweep`, `core.k50`) |
-| CVAT for annotation | negative controls, cluster bootstrap, McNemar, switch attribution, rule-based case study, figures |
+| Compared three known trackers on public videos | Asks one question, and fixes the test before seeing the data |
+| The planned Indian clip was not recorded | Indian junction clips are the core, with checked identities and a label for who hid whom |
+| Six code errors, found when Claude reviewed the code | Five are fixed, and scores moved by about 1 point. The sixth was in an experiment this version does not use |
+| One of the six: error bars treated every track as independent | Whole videos are resampled, which makes the bars 1.5 to 1.8 times wider |
+| SORT (2016), ByteTrack (2022) and OC-SORT (2023) | Five trackers published from 2023 to 2025, at one pinned software version |
 
-Changes to the reused code are limited to compatibility shims (numpy 2, no compiled IoU, no GUI) plus
-**one behavioural switch**, `no_second`, which removes ByteTrack's low-score second association for the
-ablation. All of them are listed in `p23/core.py::setup_public_code`.
+Version 1, with its report, slides, authors and credits, is kept under the tag [`v1`](https://github.com/supremeinferno/UCS532_P23_WhereIdentityBreaks/tree/v1). Its numbers are from before the fixes.
 
-**Tracker arms** (`p23/core.py::make_arms`): a = SORT default (1-frame lifetime); a′ = SORT holding a lost
-track as long as ByteTrack does (the proposal's primary comparison); b = ByteTrack default; c = ByteTrack without
-its 2nd association (**the ablation**); o = OC-SORT with the same lifetime. Every arm sees the same cached boxes.
+## What is left
 
-**Nothing is tuned.** Every threshold is the value fixed in the proposal (`configs/default.yaml`). The two "fixes"
-for ByteTrack (a 3x longer track lifetime; a stricter high-score threshold) were decided in advance, are each run once,
-and are both reported, including when they make things worse.
+1. **Ethics approval** (or a written exemption) and **permission for the filming spots**. Drafts are in [docs/ethics](docs/ethics).
+2. **A pilot clip.** It tells us how much video the test needs.
+3. **Filming and annotation.** A second person annotates about 10% again, so that we can report agreement.
+4. **The deciding detection test** on our clips, then the tracker comparison. The code for both is written and tested.
+5. **The paper.** The target is ICVGIP 2027.
 
-## Repository layout
+## AI use
 
-```
-run_all.sh               one command: every table and figure
-configs/default.yaml     every setting (fixed before any result was seen)
-p23/                     our code: core.py (evaluation), data.py, pipeline.py, figures.py, export.py
-tools/pre_annotate.py    pre-draws boxes for annotating our clip in CVAT
-tools/demo.py            offline viva demo: two trackers side by side, switches in red
-tools/check_submission.py  checks the repository against the submission rules
-tools/make_zip.sh        builds UCS532_P23_<roll1>_<roll2>.zip (report, slides, results, repo link)
-tests/make_standin.py    stand-in data for `bash run_all.sh --smoke`
-data_annotations/        our clip's annotations (CVAT export, no images) and how its frames were cut
-results/                 tables, figures, logs, cached detections (committed)
-report/                  the CVPR-format report (LaTeX); tables and numbers are \input from results/tables/
-slides/                  make_slides.py builds the 10-slide deck from results/summary.json
-colab/                   notebooks that run the steps above in Google Colab
-```
+Claude (Anthropic), an AI assistant, wrote most of version 1's code, all of this version's code and the documents in `docs/`. It also searched the literature with AI research agents. The author approved the project's direction and the one departure from the detection study's rules ([deviations](docs/v2_detection_deviations.md)). All annotation will be done or corrected by people.
 
-## Seeds
+## Licence and credits
 
-One seed (`seed: 0` in `configs/default.yaml`, or `SEED=1 bash run_all.sh`) fixes `random`, `numpy` and `torch`,
-the gap-sweep target draw, the case-study draw and every bootstrap. It is printed on the first lines of
-`results/logs/pipeline.log`.
-
-## Credits
+Our code is under the MIT licence ([LICENSE](LICENSE)). Reused code, data and weights are downloaded, not copied here, and keep their own licences:
 
 | What | Source | Licence |
 |---|---|---|
-| SORT (Bewley et al., ICIP 2016) | [github.com/abewley/sort](https://github.com/abewley/sort) @ `2236dff` | GPL-3.0 |
-| ByteTrack (Zhang et al., ECCV 2022) | [github.com/ifzhang/ByteTrack](https://github.com/ifzhang/ByteTrack) @ `d1bf019` | MIT |
-| OC-SORT (Cao et al., CVPR 2023) | [github.com/noahcao/OC_SORT](https://github.com/noahcao/OC_SORT) @ `8462e7e` | MIT |
-| TrackEval (Luiten et al.) | [github.com/JonathonLuiten/TrackEval](https://github.com/JonathonLuiten/TrackEval) @ `12c8791` | MIT |
-| YOLOv8m, RT-DETR-L, YOLO11 code | [github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | AGPL-3.0 |
-| DanceTrack | [github.com/DanceTrack/DanceTrack](https://github.com/DanceTrack/DanceTrack) | CC BY 4.0 (annotations) |
-| FastTracker-MOT benchmark | [huggingface.co/datasets/Fleyderer/FastTracker-Benchmark-MOT](https://huggingface.co/datasets/Fleyderer/FastTracker-Benchmark-MOT) | bigscience-openrail-m |
-| UVH-26 data and YOLO11-X weights | [huggingface.co/datasets/iisc-aim/UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26) | CC BY 4.0 / AGPL-3.0 |
-| CVAT | [cvat.ai](https://www.cvat.ai) | MIT |
-
-The tracker and metric repositories are cloned at run time and are not redistributed here.
-
-## AI declaration
-
-<!-- Edit this so that it is TRUE for your team before you submit. -->
-We used **Claude (Anthropic)** as an assistant throughout this project. It helped design the evaluation, wrote
-most of the code in `p23/`, `tools/` and `tests/`, analysed public tracking leaderboards for the proposal, searched for datasets,
-and drafted the report and slides. We read and ran all of the code ourselves; every number in the report comes
-from `bash run_all.sh` and its committed logs. We checked each citation
-against the original paper. We can explain every part of the code.
-
-## Contribution statement
-
-* **Pranav Garg:** wrote the proposal, ran the Colab experiments, checked the results.
-* **Jiya Mahajan:** wrote the proposal, prepared the slides, checked the citations.
-
-## Licence
-
-Our code in this repository is MIT-licensed (see `LICENSE`). Reused code keeps its own licence (see Credits).
+| SORT (Bewley et al., 2016) | [abewley/sort](https://github.com/abewley/sort) | GPL-3.0 |
+| ByteTrack (Zhang et al., 2022) | [ifzhang/ByteTrack](https://github.com/ifzhang/ByteTrack) | MIT |
+| OC-SORT (Cao et al., 2023) | [noahcao/OC_SORT](https://github.com/noahcao/OC_SORT) | MIT |
+| TrackEval | [JonathonLuiten/TrackEval](https://github.com/JonathonLuiten/TrackEval) | MIT |
+| BoxMOT, the newer trackers | [PyPI, version 26.0.0](https://pypi.org/project/boxmot/26.0.0/) | AGPL-3.0 |
+| YOLO11, RT-DETR | [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | AGPL-3.0 |
+| FastTracker-MOT videos | [Hamidreza-Hashemp/FastTracker-Benchmark](https://huggingface.co/datasets/Hamidreza-Hashemp/FastTracker-Benchmark) | bigscience-openrail-m |
+| UVH-26 detector | [iisc-aim/UVH-26](https://huggingface.co/iisc-aim/UVH-26) | Apache-2.0 on its page; the file itself carries an AGPL-3.0 mark |
+| CVAT, the labelling program | [cvat.ai](https://www.cvat.ai) | MIT |

@@ -1,0 +1,41 @@
+{
+ "primary": {
+  "input": "YOLOv8",
+  "host": "ocsort",
+  "L": 90,
+  "variant": "ride",
+  "set": "target"
+ },
+ "verdict": "NO-GO",
+ "guards_failed": "all-events survival drop <= 0.01; IDSW rise <= 2%; target 'switched' rise <= max(1, 5% of paired)",
+ "target": {
+  "events": 27,
+  "videos": 6,
+  "S_variant": 0.3333333333333333,
+  "S_base": 0.5925925925925926,
+  "diff": -0.25925925925925924,
+  "lo": -0.42857142857142855,
+  "hi": 0.0,
+  "only_variant": 0,
+  "only_base": 7,
+  "p": 0.015625,
+  "test": "exact binomial",
+  "switched_variant": 8,
+  "switched_base": 2
+ },
+ "all_events": {
+  "events": 445,
+  "S_variant": 0.6449438202247191,
+  "S_base": 0.6764044943820224,
+  "diff": -0.03146067415730336,
+  "lo": -0.07218939452075818,
+  "hi": -0.004166234439834016
+ },
+ "HOTA_diff": -0.14464374952773085,
+ "IDSW_variant": 518,
+ "IDSW_base": 499,
+ "events_total": 993,
+ "target_events": 64,
+ "target_videos": 7,
+ "minutes": 4.4
+}

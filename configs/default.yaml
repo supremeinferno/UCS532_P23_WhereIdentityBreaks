@@ -1,47 +1,91 @@
-# Every setting of the study. Values were fixed in the proposal (October 2026) and
-# are NOT tuned on the evaluation data. Change nothing here before a reported run.
+# Every setting. The detection_study section is stamped: the code refuses to run if it changes.
 
-seed: 0
-results_dir: results          # committed: tables, figures, logs, cached detections
-data_dir: data                # NOT committed: datasets, frames, cloned public code
+data_dir: data                # not committed: videos, frames, weights, cloned public code
 
-dancetrack:                   # Sun et al., CVPR 2022 - public ground truth
-  hf_repo: noahcao/dancetrack
-  split: val
-  n_seqs: 5                   # subset: the first 5 validation videos in name order
-  local_dir: null             # set to a folder that already holds the extracted videos
+traffic:                      # FastTracker-MOT (Hashempoor et al., 2025), official release 7e16fad
+  gt_sha256:                  # sha256 of each video's gt/gt.txt; another file stops the run
+    task_day_left_turn: "d061e084186ac50a41dcf38b688817281186e3263b8f981b1c0589bbc2c8e002"
+    task_day_occlusion: "ea8f82e5c8e551d39533c2e93ad55672ce3f83baacdac8f0066def69eefb2523"
+    task_day_pedestrian_crossing: "09eb16646caca3b85a86d5c8a3e710941c8522131a16259b5c777c6dad7f03bf"
+    task_day_right_turn: "5c391ef775d8bcf356df2afce4e720ade0b09343b32f0e3808a34222fb12d2d7"
+    task_day_right_turn_occlusion: "cee24c878342dbd201bcfe474e8ba688b196f0d404cb2ee83c07d659bd2e403b"
+    task_day_right_turn_pedestrian: "83a7c3413247e8d308c73adbca5d1af2112aad2fd89e6ee716f9fb66cbdbbe2f"
+    task_night_far_objects: "b562c361bf458f91691d995833cb190e65f38f6d36e6699a425eaa06e0e2f786"
+    task_night_occlusion: "10ae8b9ea54db4a1a475d280ba49b3a21133ff351e7fb626ccaadc8808ed7c69"
+    task_night_occlusion_far_objects: "80e5a7a0b982cf769bae9d0340597a7dd15b9ca4a64eb93b2ce5c10e6bf27b7a"
+    task_night_right_turn_pedestrian: "3c2401dad33fb376812347ff657250530d5e71690030eb1a559f8b0c35967854"
+    task_night_right_turn_pedestrian_occlusion: "436da68b6faf4b8ca384266699b6ad22b54ec0ef61f7c4bfa925f218b5fd3340"
+    task_tunnel: "4b96c3be696735245827370dbf073e55041cffe03bae931b40fe11f64bcfd4b3"
 
-traffic:                      # FastTracker-MOT, Hashempoor & Hwang 2025 - dense urban-traffic CCTV, public GT
-  enabled: true
-  hf_repo: Fleyderer/FastTracker-Benchmark-MOT
-  subdir: FastTracker-Benchmark-MOT/train
-  revision: null
-  sequences: []               # empty = all 12 videos (about 13 GB); list names to use a subset
-  local_dir: null
-
-own_clip:                     # our Indian intersection clip (see ANNOTATION_GUIDE.md)
-  enabled: true               # runs only when both files below exist
-  meta: data_annotations/own_clip.json          # written by tools/pre_annotate.py
-  annotations: data_annotations/own_clip_mot.zip  # CVAT export, format "MOT 1.1", no images
-  video_path: data/own_clip/video.mp4           # downloaded from video_url in own_clip.json
-  reannotation: data_annotations/own_clip_reannot_mot.zip  # optional: blind 2nd annotation of ~10 s (agreement)
-
-uvh26:                        # Sharma et al., IISc 2025 - Bengaluru CCTV, CC BY 4.0
-  enabled: true
+uvh26:                        # Sharma et al., IISc 2025: a detector trained on Bengaluru traffic cameras
   hf_repo: iisc-aim/UVH-26
-  revision: v1.0
-  ann_pattern: MV-Val.json    # validation annotations only (no images are downloaded)
+  detector_revision: "50cab97469c74773624426ec6c61fce4196dbbeb"   # model repository commit (its v1.0 branch on 23 Dec 2026), Apache-2.0
   detector_weights: weights/YOLOv11-X/UVH-26-MV-YOLOv11-X.pt
 
-detector:                     # Ultralytics YOLOv8 (2023), COCO weights, run once and cached
-  weights: yolov8m.pt
-  conf: 0.1                   # keeps ByteTrack's low-score tier (0.1-0.5) in the cache
-  imgsz: 1280
-
-evaluation:
-  occ_thr: 0.5                # hidden fraction that counts as occluded (Eq. 1)
-  w_after: 5                  # frames after an event in which the identity must return
-  gap_ks: [0, 2, 5, 10, 20, 30, 60]   # injected gap lengths; k = 0 is the zero-gap control
-  n_targets: 50               # gap-sweep targets (up to 10 per class)
-  sweep_long_life: 90         # lifetime used for the motion-only curves, longer than any gap
-  n_boot: 10000               # cluster-bootstrap resamples (whole videos; v1 resampled whole tracks)
+detection_study:              # v2: are two-wheelers near buses and trucks missed more often, and does UVH-26 miss fewer?
+                              # Pre-registered in docs/v2_detection_preregistration.md; run with tools/detstudy_run.py
+  videos: [task_day_occlusion, task_day_right_turn, task_day_right_turn_occlusion, task_night_far_objects,
+           task_night_occlusion, task_night_right_turn_pedestrian, task_night_right_turn_pedestrian_occlusion]
+  timing_video: task_tunnel   # no two-wheelers: the only video any detector sees before the stamp
+  frames:                     # frames from the official release, not the mirror
+    source: Hamidreza-Hashemp/FastTracker-Benchmark
+    revision: "7e16fad855e64fae3fe7754f1bec8c8fbb50fd87"
+    zip_sha256:
+      task_day_left_turn: "18c060aec288d8790ecfbd89bb7c1068f16427672da6f9ea6e0c4138dcd38560"
+      task_day_occlusion: "33ab4cd7986c360968836b8a99a9603c8acee433abc186c155064eb7b8530dad"
+      task_day_pedestrian_crossing: "0e5b9d960b8966ffd2e65a880983cdd249a37522184f081477da20a0276c324a"
+      task_day_right_turn: "0d06ac3702da134f9f4bf6d1d306b1eb530ab09a3be256e6d24784ec440b5afe"
+      task_day_right_turn_occlusion: "63d16f864e72e62e52773cb2f303c55a88fed831099055739f0f5d07b982ae6f"
+      task_day_right_turn_pedestrian: "4fc0f44e5b2f927c6ebb56c8ae853f874c55c533253aef2e56bf634944102947"
+      task_night_far_objects: "7229a4d32d05d0c9079075fe0c1e0fe8e189a6a41ec291c5231ddeff6bf5b5d3"
+      task_night_occlusion: "e94fd05089bc276768224d2571b8aab84cdf3506e0a5e2c15043e904c3aca192"
+      task_night_occlusion_far_objects: "1cd4ecd2e6dd52986812930666a02adad1541a9c3484094a3552509de5a2a026"
+      task_night_right_turn_pedestrian: "8a7c71cbbe7aa7b4a3908d227a77600d0c03bea2b330b6d7da6234df35f0556c"
+      task_night_right_turn_pedestrian_occlusion: "b84978f21611a54b96548991effea467ae9064ff967939c9b0640197fb65018e"
+      task_tunnel: "5daa3c2ad1cff3a7681b7ce28d6a4c176aaaa4e9282bd6fbb4de5401738e6a5a"
+  detectors:                  # same architecture (YOLO11-X), different training data
+    COCO:
+      weights: data/weights_coco/yolo11x.pt
+      url: https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt
+      sha256: "7bc158aa95c0ebfdd87f70f01653c1131b93e92522dbe15c228bcd742e773a24"
+      tw: [bicycle, motorcycle]
+      person: [person]
+    UVH-26:
+      weights: data/uvh26/weights/YOLOv11-X/UVH-26-MV-YOLOv11-X.pt   # uvh26.detector_revision
+      sha256: "60a619d2c75078d8075623ce8bc128ed7efdde97356659e3c02b788cbc021e44"
+      tw: [Two-wheeler, bicycle]
+      person: []
+  imgsz: 640                  # both checkpoints were trained at 640 (train_args)
+  imgsz_secondary: 1280
+  min_conf: 0.05              # every box down to this score is cached
+  conf: 0.25                  # operating point of the primary test
+  nms_iou: 0.7
+  max_det: 300
+  batch: 8
+  match_iou: 0.5
+  rider_conf: 0.25            # person detections used to join riders to a detected two-wheeler
+  rider_min_overlap: 0.5
+  rider_below: 0.1
+  near_mult: 1.0              # near = within 1 x the two-wheeler's box height of a bus or truck box
+  vis_edges: [0.25, 0.9]      # hidden share (Eq. 1): visible < 0.25 <= partly < 0.9 <= mostly
+  min_boxes_per_video: 50
+  min_cell_boxes: 200
+  min_cell_videos: 3
+  alpha: 0.05
+  precision_margin: 0.05
+  n_boot: 10000
+  seed: 0
+  time_budget_h: 12           # k = smallest step whose estimated run time (both detectors, both sizes) fits
+  datasets:
+    fasttracker: {tw: [bike, motorbike], big: [bus_small, bus_big, truck_small, truck_big, heavy_equipment],
+                  person: [person], skip: [pm]}
+    own: {tw: [two-wheeler, cycle], big: [bus, truck, mini-bus], person: [], skip: []}   # riders are inside our boxes
+  alignment:                  # frames vs ground truth, car/bus/truck boxes only
+    det: [car, bus, truck]
+    gt: [car, bus_small, bus_big, truck_small, truck_big]
+    segments: 8
+    per_segment: 5
+    margin: 30
+    max_shift: 30
+    min_contrast: 0.05
+    max_segment_shift: 2

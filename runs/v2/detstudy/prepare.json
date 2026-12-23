@@ -1,0 +1,50 @@
+{
+ "task_day_left_turn": {
+  "zip_sha256": "18c060aec288d8790ecfbd89bb7c1068f16427672da6f9ea6e0c4138dcd38560",
+  "files": 1965
+ },
+ "task_day_occlusion": {
+  "zip_sha256": "33ab4cd7986c360968836b8a99a9603c8acee433abc186c155064eb7b8530dad",
+  "files": 1783
+ },
+ "task_day_pedestrian_crossing": {
+  "zip_sha256": "0e5b9d960b8966ffd2e65a880983cdd249a37522184f081477da20a0276c324a",
+  "files": 1682
+ },
+ "task_day_right_turn": {
+  "zip_sha256": "0d06ac3702da134f9f4bf6d1d306b1eb530ab09a3be256e6d24784ec440b5afe",
+  "files": 1831
+ },
+ "task_day_right_turn_occlusion": {
+  "zip_sha256": "63d16f864e72e62e52773cb2f303c55a88fed831099055739f0f5d07b982ae6f",
+  "files": 1798
+ },
+ "task_day_right_turn_pedestrian": {
+  "zip_sha256": "4fc0f44e5b2f927c6ebb56c8ae853f874c55c533253aef2e56bf634944102947",
+  "files": 1738
+ },
+ "task_night_far_objects": {
+  "zip_sha256": "7229a4d32d05d0c9079075fe0c1e0fe8e189a6a41ec291c5231ddeff6bf5b5d3",
+  "files": 898
+ },
+ "task_night_occlusion": {
+  "zip_sha256": "e94fd05089bc276768224d2571b8aab84cdf3506e0a5e2c15043e904c3aca192",
+  "files": 1570
+ },
+ "task_night_occlusion_far_objects": {
+  "zip_sha256": "1cd4ecd2e6dd52986812930666a02adad1541a9c3484094a3552509de5a2a026",
+  "files": 891
+ },
+ "task_night_right_turn_pedestrian": {
+  "zip_sha256": "8a7c71cbbe7aa7b4a3908d227a77600d0c03bea2b330b6d7da6234df35f0556c",
+  "files": 1713
+ },
+ "task_night_right_turn_pedestrian_occlusion": {
+  "zip_sha256": "b84978f21611a54b96548991effea467ae9064ff967939c9b0640197fb65018e",
+  "files": 1844
+ },
+ "task_tunnel": {
+  "zip_sha256": "5daa3c2ad1cff3a7681b7ce28d6a4c176aaaa4e9282bd6fbb4de5401738e6a5a",
+  "files": 1803
+ }
+}
