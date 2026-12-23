@@ -50,7 +50,7 @@ This fixes the paper's story and its result sentences **before** the detection s
 | 1 | Abstract | Five sentences from Section 1 above, plus the primary result sentence (Section 4) | this doc | write last |
 | 2 | Introduction | The problem; why junctions in India; the story; contributions C1–C4 | Sections 1–2 above | can start now |
 | 3 | Related work | Closest work, all of it discussed; Indian and South Asian data; benchmarks; trackers; detectors and annotation | `docs/v2_related_work.md` §A–E | can start now |
-| 4 | The benchmark | Filming (raised spots, 10 fps); the 12 labels plus `ignore_region`; riders inside the vehicle box; ID rules; the `scene_hidden` tick; the occluder sheet; quality checks and the second annotation; a dataset table (clips, minutes, boxes and tracks per label, events, target events, R) | `docs/v2_annotation_guide.md`; the dataset table from a script still to write (Section 9) | method can be written now; numbers wait for annotation |
+| 4 | The benchmark | Filming (raised spots, 10 fps); the 12 labels plus `ignore_region`; riders inside the vehicle box; ID rules; the `scene_hidden` tick; the occluder sheet; quality checks and the second annotation; a dataset table (clips, minutes, boxes and tracks per label, events, target events, R) | `docs/v2_annotation_guide.md`; the dataset table from `tools/dataset_table.py` | method can be written now; numbers wait for annotation |
 | 5 | Evaluation protocol | Hidden share (Eq. 1); hidden frames and events; dropped events; target events; per-event outcome (kept, switched, lost, untracked) and survival; TrackEval settings; statistics (video bootstrap, exact McNemar) | protocol §3–§7 | can be written now |
 | 6 | Detection study | Q1 and Q2; the detectors table; rider joining; near and far; hidden-share bands; the primary test and its verdict rule; the secondary analyses; FastTracker as a first look; our clips as the confirmatory test; the deviation | pre-registration §1–§11; deviations doc; `report_tables.md` | method now; FastTracker numbers after `analyse`; confirmatory after our clips |
 | 7 | Tracker baselines | 2023+ trackers at a pinned BoxMOT version, on three inputs (oracle, COCO, UVH-26 with the same pedestrians), at published defaults with a 1 s lifetime, plus the full lifetime sweep; HOTA, IDF1 and MOTA, and survival on all events and on targets | `docs/v2_protocol_own_clips.md`; related work §D | rules and code ready (`tools/track_own.py`); BoxMOT trackers still to pin; numbers after the dataset |
@@ -156,7 +156,8 @@ DanceTrack is not used in v2, so it is not cited.
 - [ ] The AI-use statement matches what happened.
 
 **Still to build (Claude):**
-- a script for the dataset table (clips, minutes, boxes and tracks per label, events, target events, R), counting events with `tools/own_events.py` as the evaluation does;
 - the tracker baselines at a pinned BoxMOT version.
 
-Done on 23 Dec 2026: the link from CVAT exports to the tracking evaluation, `tools/track_own.py`, with its rules in `docs/v2_protocol_own_clips.md`.
+Done on 23 Dec 2026:
+- the link from CVAT exports to the tracking evaluation, `tools/track_own.py`, with its rules in `docs/v2_protocol_own_clips.md`;
+- the dataset table, `tools/dataset_table.py`: clips, minutes, boxes and tracks per label, occlusions, targets, R and near two-wheeler boxes. It counts events with `tools/own_events.py`, as the evaluation does.
