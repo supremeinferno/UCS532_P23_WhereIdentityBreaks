@@ -60,7 +60,7 @@ v1's SORT with a 1-frame life and its ByteTrack without the second round were no
 
 **The UVH-26 class map is fixed** (commit a47c192). v1 looked for "2-Wheeler", "3-Wheeler" and "Cycle", but UVH-26 calls these classes "Two-wheeler", "Three-wheeler" and "Bicycle". As a result, 65% of the validation boxes were grouped as "other". An unknown class name now stops the run instead of being guessed.
 
-The overall numbers are unchanged: 63,497 boxes, 8.08% at least half hidden. Only the per-class split changes. That split shows up in `summary.json` once the pipeline is rerun. The committed `results/summary.json` from v1 still shows the old, wrong split.
+The overall numbers are unchanged: 63,497 boxes, 8.08% at least half hidden. Only the per-class split changes. Version 1's own summary, under the tag `v1`, still shows the old, wrong split.
 
 Corrected split on the UVH-26 validation set. The 95% intervals come from resampling whole images 2,000 times.
 

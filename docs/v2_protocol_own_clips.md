@@ -107,7 +107,7 @@ Image size 1280 is not used for tracking, because both detectors were trained at
 - **How each pair is computed:**
   - an event counts only if both runs track the object when it starts. The events that either run does not track are reported next to it;
   - a paired clip bootstrap that resamples the same clips for both runs (`core.fast_cluster_boot` with `kept_b`);
-  - an exact binomial test on the discordant pairs (`scipy.stats.binomtest`). `core.mcnemar` is not used, because it switches to a chi-squared test at 25 or more discordant pairs;
+  - an exact binomial test on the discordant pairs (`scipy.stats.binomtest`). It stays exact however many pairs there are;
   - both shown as descriptive, because events in one clip are not independent.
 - **No verdicts.** The baselines describe. A test planned later gets its own pre-registration before it runs.
 

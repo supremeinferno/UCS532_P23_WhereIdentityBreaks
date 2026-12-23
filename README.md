@@ -22,9 +22,11 @@ All three findings come from FastTracker-MOT (2025), 12 public traffic-camera vi
 
 1. **Most of these road users are lost before they are hidden.** A pedestrian, cycle or two-wheeler passed behind a bus or truck 64 times. In 37 of those, the tracker had no track of it beforehand, and in 31 of the 37 that was because the detector had missed it or was unsure of it. This finding is exploratory. ([details](docs/v2_ridealong_result.md))
 2. **Carrying a hidden track along with the bus does not help.** The basic idea goes back to Huang and Essa (CVPR 2005); we built our own version of it. In a test whose rules were fixed in advance, it kept 9 of 27 identities and the plain tracker kept 16. We dropped it and report it as a negative result. ([details](docs/v2_ridealong_result.md))
-3. **Does a detector trained on Indian traffic find more two-wheelers near buses and trucks?** <!-- one-line result -->Not run yet.<!-- end --> ([details](docs/v2_detection_result.md))
+3. **Does a detector trained on Indian traffic find more two-wheelers near buses and trucks?** <!-- one-line result -->In a first look at the 3 videos that have enough of them (10 two-wheelers), the detector trained on Indian traffic (UVH-26) found 31.6% of the boxes near a bus or truck, and the same detector trained on everyday photos (COCO) found 11.1%. UVH-26 was higher in 3 of the 3 videos, and COCO in 0. Precision was 23.5% for UVH-26 and 35.0% for COCO. So few videos cannot settle the question.<!-- end --> By the rule fixed in advance, this counts as "no clear difference". The Indian detector's lower precision alone would have ruled out a win, even with more videos. ([details](docs/v2_detection_result.md))
 
-FIGURE
+![Recall of both detectors in every video, in four groups of two-wheelers](runs/v2/detstudy/fig_recall_by_video.png)
+
+*Each line is one video, from the detector trained on everyday photos (COCO) to the one trained on Indian traffic (UVH-26). Blue lines rise: UVH-26 found more. The two panels on the left, near a bus or truck, are the ones the question is about.*
 
 The third question is the heart of the project, and public data cannot settle it. Only 3 of the 12 videos have enough two-wheelers near a bus or truck. The closest Indian dataset, TrafficMOT (ACM MM 2024), has released 27 clips of 30 frames, without occlusion labels. So the deciding test will run on our own clips.
 
@@ -37,9 +39,9 @@ The third question is the heart of the project, and public data cannot settle it
 | [`p23/`](p23) | The project's own code |
 | [`runs/`](runs) | Saved results, so that every number can be checked |
 | [`configs/`](configs/default.yaml) | All settings, in one file |
-| [`results/`](results/detections/traffic) | Version 1's detections on the public videos, which one test still reads |
+| [`results/`](results) | Version 1's detections on the public videos, which two tools still read |
 
-The first four folders open with a short guide to their files. **With only five minutes,** read the [detection result](docs/v2_detection_result.md), then the [paper draft](docs/v2_paper_draft.md).
+Every folder except `configs` opens with a short guide to its files. **With only five minutes,** read the [detection result](docs/v2_detection_result.md), then the [paper draft](docs/v2_paper_draft.md).
 
 ## Run it
 
@@ -83,7 +85,7 @@ To run the detectors again as well, delete `runs/v2/detstudy/dets` and run the `
 - **Rules first.** The question, the data and the decision rule are written down and hash-stamped before a test runs. The detection study's code refuses to run if any of them has changed.
 - **Labels.** Every result is marked as pre-registered or exploratory.
 - **Controls.** A perfect tracker must score 100, and one swapped identity must show up as exactly two switches in each video.
-- **Newer trackers.** They run through our own hand-over, which agrees with the official code within 0.2 points on seven videos ([details](docs/v2_boxmot_pin.md)).
+- **Newer trackers.** They run from one library. For the two trackers that we also run from official code, OC-SORT and ByteTrack, the library agrees with it within 0.2 points on seven videos with perfect boxes. The other four were not compared ([details](docs/v2_boxmot_pin.md)).
 
 ## What changed since version 1
 

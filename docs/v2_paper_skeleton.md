@@ -2,6 +2,8 @@
 
 This fixes the paper's story and its result sentences **before** the detection study's numbers exist, so the numbers cannot shape the story. When it was written, the analysis stage had not run: `runs/v2/detstudy/results.json` did not exist, and no one had read the detection caches. The detectors' runs on FastTracker were still going. Each section says what goes in it, which file supplies it, and whether that file exists yet.
 
+Updated later on 23 Dec 2026, after the analysis: status lines, the author and the to-do list only. Section 4, the result sentences, is unchanged since commit 663b1ff.
+
 **Working title:** *Hidden Behind the Bus: an occlusion-labelled tracking benchmark for Indian junctions, and a pre-registered study of detection near large vehicles.*
 **Author:** Pranav Garg. **Affiliation:** [Institute].
 

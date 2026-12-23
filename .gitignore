@@ -8,6 +8,7 @@ annotate_kit/
 *.mov
 # results are added one by one, with "git add -f"
 runs/
+.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

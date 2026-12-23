@@ -575,19 +575,6 @@ def fast_cluster_boot(kept, cluster, n=10000, seed=0, kept_b=None):
     return tuple(np.percentile(v, [2.5, 97.5]))
 
 
-def mcnemar(a_kept, b_kept):
-    """Paired test on event outcomes. Descriptive only: it assumes independent pairs."""
-    from scipy.stats import chi2, binomtest
-    a = np.asarray(a_kept, bool); b = np.asarray(b_kept, bool)
-    n10 = int((a & ~b).sum()); n01 = int((~a & b).sum())
-    if n10 + n01 == 0:
-        return dict(only_a=0, only_b=0, p=1.0, test="none discordant")
-    if n10 + n01 < 25:
-        return dict(only_a=n10, only_b=n01, p=float(binomtest(n10, n10 + n01, 0.5).pvalue), test="exact binomial")
-    x2 = (abs(n10 - n01) - 1) ** 2 / (n10 + n01)
-    return dict(only_a=n10, only_b=n01, p=float(chi2.sf(x2, 1)), test="McNemar chi2")
-
-
 # ----------------------------------------------------------------------------
 # 9. Controls
 # ----------------------------------------------------------------------------
@@ -610,5 +597,3 @@ def swapped_tracker(seq):
     ia = late & (t[:, 1] == a); ib = late & (t[:, 1] == b)
     t[ia, 1] = b; t[ib, 1] = a
     return t
-
-

@@ -7,6 +7,6 @@
 | `cvat.py` | Reads our labels from CVAT, the labelling program |
 | `detstudy.py` | The detection study's matching, groups and tests |
 | `ridealong.py` | The idea that failed: moving a hidden track with the vehicle in front |
-| `util.py` | Settings, logging and software versions |
+| `util.py` | Reads the settings and writes json files |
 
 All settings are in [`configs/default.yaml`](../configs/default.yaml).

@@ -6,6 +6,7 @@ Run every command from the project's main folder. Each file says at its top what
 
 | Tool | What it does |
 |---|---|
+| `get_data.py` | Downloads the public videos and both detectors, and checks every file |
 | `detstudy_run.py` | Runs the two detectors on the public videos, then the pre-registered analysis |
 | `detstudy_report.py` | Makes the result tables from the saved results |
 | `detstudy_figure.py` | Draws the figure from the saved results |
@@ -37,5 +38,7 @@ Run every command from the project's main folder. Each file says at its top what
 | `boxmot_bridge.py` | Checks that they agree with the official code |
 | `ridealong_test.py` | The test of the idea that failed |
 | `byte_extra_frame.py` | A side check on how long ByteTrack keeps a lost track |
+
+`ridealong_test.py` and `byte_extra_frame.py` look for the public videos in `data/traffic`. After `python tools/detstudy_run.py prepare`, make that name with `ln -s fasttracker data/traffic`. The pre-registered run of `ridealong_test.py` used commit 2d43f08.
 
 Files named `test_*.py` are the tests. `cvat_fixtures.py` is the made-up clip they share.
