@@ -84,6 +84,8 @@ The stricter measure asks for the same identity within 5 frames on each side.
 
 Of the 64, 16 had no identity in the 3 seconds before hiding. Another 11 came out with another one. In 7 of these 11, OC-SORT had moved the old identity to someone or something close by, so it never came to our list. In 3, our list gave it to somebody else. In 1 it waited and was not chosen. The last 2 were not found again within 3 seconds.
 
+**Two that look the same.** A road user who never had an identity can take one that belongs to somebody else. Say bike 103 goes behind a truck, and a bike that looks just like it, but never had an identity, comes out where and when 103 was expected. Then it gets 103, the real 103 gets a new identity when it comes out, and nothing corrects this later. We replayed this with made-up boxes on 26 December 2026, and it happened as described. If the other bike comes out much earlier than 103 could, it usually gets a new identity, as it should. In the 12 videos, 1 of the 16 identities given to a wrong road user went to somebody who had not been tracked before. With many similar two-wheelers, as in Indian traffic, we expect this more often, but have not measured it.
+
 ## What we tried and left out
 
 | Idea | What happened |
@@ -92,6 +94,8 @@ Of the 64, 16 had no identity in the 3 seconds before hiding. Another 11 came ou
 | DINOv2 features (TMLR 2024) for the look | No better than those of YOLO11-X |
 | Boxes from three detectors together, 8 videos | More of the other occlusions kept (330 of 555, not 305), but no more behind buses (33, not 35) |
 | Notice from the look that an identity was stolen | It found 16 of 182, with 17 false alarms |
+| Take an identity back when somebody who fits it better turns up later (26 December) | It did so 3 times: 2 were wrong, 1 could not be checked. The identities kept did not change (35 and 506) |
+| Give an identity back only above 70%, not 50% (26 December) | Wrong ones fell from 16 to 5, but right ones from 51 to 20, and fewer identities were kept (33 and 488) |
 | Move the hidden track along with the bus | Failed its test earlier ([result](v2_ridealong_result.md)) |
 
 ## What is new, and what is not
